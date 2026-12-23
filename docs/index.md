@@ -62,6 +62,7 @@ Core concepts and common workflows:
 - **[Preprocessing Text](user-guide/text-preprocessing.md)** – Splitting and relevance scoring strategies
 - **[Cost Management](user-guide/cost-management.md)** – Estimate, track, and limit API costs
 - **[Caching](user-guide/caching.md)** – Reduce costs with automatic result caching
+- **[OpenAI Batch API](user-guide/batch-api.md)** – Run large jobs at half price
 - **[Evaluation](user-guide/evaluation.md)** – Measure extraction quality with precision/recall
 - **[Output Data](user-guide/output-data.md)** – Understanding and transforming results
 
@@ -70,6 +71,7 @@ Core concepts and common workflows:
 Power user features for large-scale deployments:
 
 - **[Large Jobs & Checkpointing](advanced/large-jobs.md)** – Robust extraction for 100K+ records
+- **[Prompt Refinement](advanced/prompt-refinement.md)** – Iterate on a prompt until labels are stable
 - **[Configuration Files](advanced/config-files.md)** – YAML-based configuration for reproducibility
 - **[Logging & Debugging](advanced/logging.md)** – Control logging output and verbosity
 - **[Two-Stage Processing](advanced/two-stage.md)** – Separate preprocessing from extraction

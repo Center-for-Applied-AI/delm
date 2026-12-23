@@ -21,6 +21,9 @@ DELM is a Python toolkit for extracting structured data from unstructured text u
 - **Multiple LLM providers**: OpenAI, Anthropic, Google, Groq, Together AI, Fireworks AI
 - **Cost management**: Automatic cost tracking, caching, and budget limits
 - **Built for scale**: Batch processing with parallel execution and checkpointing
+- **OpenAI Batch API**: Submit large jobs at half price with [`submit_batch`](https://center-for-applied-ai.github.io/delm/user-guide/batch-api/)
+- **Independent labeling**: Mark a variable `independent=True` to extract it in its own request
+- **Label stability**: Measure how consistently a prompt labels with [`measure_stability`](https://center-for-applied-ai.github.io/delm/reference/stability/)
 
 ## Installation
 

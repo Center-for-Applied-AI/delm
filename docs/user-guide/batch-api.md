@@ -38,6 +38,8 @@ if status["ready"]:
 !!! warning
     Do not set `overwrite_experiment=True` in a script you will re-run to collect a job. It deletes the batch IDs, while the batches keep running and are still billed.
 
+With [independent variables](schemas.md), each chunk has one request per independent variable plus one for the rest, and fails as a whole if any of them fails.
+
 ## Job Status
 
 | Key | Meaning |
