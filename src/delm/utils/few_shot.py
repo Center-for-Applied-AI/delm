@@ -91,10 +91,18 @@ class FewShotExampleSelector:
             return self._rng.sample(self.examples, self.num_examples)
         return self.examples[: self.num_examples]
 
-    def build_examples_block(self) -> str:
-        """Render the selected examples as a text block for the prompt."""
+    def build_examples_block(
+        self, examples: Optional[List[Dict[str, Any]]] = None
+    ) -> str:
+        """Render examples as a text block for the prompt.
+
+        Args:
+            examples: Examples to render. ``None`` selects them from the pool.
+        """
+        if examples is None:
+            examples = self.select_examples()
         lines: List[str] = ["Examples:"]
-        for i, example in enumerate(self.select_examples(), start=1):
+        for i, example in enumerate(examples, start=1):
             text = self._truncate(str(example["text"]))
             output = example["output"]
             output_json = output if isinstance(output, str) else json.dumps(output)
@@ -103,16 +111,19 @@ class FewShotExampleSelector:
             lines.append(f"Output: {output_json}")
         return "\n".join(lines)
 
-    def prepend_to_prompt(self, prompt: str) -> str:
+    def prepend_to_prompt(
+        self, prompt: str, examples: Optional[List[Dict[str, Any]]] = None
+    ) -> str:
         """Prepend the rendered examples block to a fully formatted prompt.
 
         Args:
             prompt: The final extraction prompt (after template formatting).
+            examples: Examples to render. ``None`` selects them from the pool.
 
         Returns:
             The prompt with the examples block prepended once.
         """
-        return f"{self.build_examples_block()}\n\n{prompt}"
+        return f"{self.build_examples_block(examples)}\n\n{prompt}"
 
     def _truncate(self, text: str) -> str:
         if self.truncate_length is None:

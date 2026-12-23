@@ -201,6 +201,8 @@ prompt = delm.preview_prompt(text: str | None = None) -> str
 
 **Returns:** Formatted user prompt string
 
+With [independent variables](../user-guide/schemas.md#independent-variables), the string contains every request's prompt, each under a `=== Request i of n ===` header.
+
 ---
 
 ### from_config()

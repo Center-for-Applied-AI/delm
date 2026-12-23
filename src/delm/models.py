@@ -38,6 +38,9 @@ class ExtractionVariable:
             "string", [1, 2, 3] for "integer"). For list types, each entry is an
             allowed list element. Enforced as an enum in the response schema.
         validate_in_text: Whether to require the exact value of the variable appears in text.
+        independent: Whether to extract the variable in its own LLM request, so the
+            model's answers for other variables cannot influence it (and vice versa).
+            Not supported for variables of a nested schema.
     """
 
     name: str
@@ -46,8 +49,15 @@ class ExtractionVariable:
     required: bool = False
     allowed_values: Optional[List[Any]] = None
     validate_in_text: bool = False
+    independent: bool = False
 
     def __post_init__(self) -> None:
+        if not isinstance(self.independent, bool):
+            raise ValueError(
+                f"independent must be a boolean. variable: {self.name}, "
+                f"independent: {self.independent!r}"
+            )
+
         if self.allowed_values is None:
             return
         if not isinstance(self.allowed_values, list) or not self.allowed_values:
@@ -85,6 +95,7 @@ class ExtractionVariable:
             required=data.get("required", False),
             allowed_values=data.get("allowed_values"),
             validate_in_text=data.get("validate_in_text", False),
+            independent=data.get("independent", False),
         )
 
     def to_dict(self) -> Dict[str, Any]:
@@ -96,6 +107,7 @@ class ExtractionVariable:
             "required": self.required,
             "allowed_values": self.allowed_values,
             "validate_in_text": self.validate_in_text,
+            "independent": self.independent,
         }
 
     def is_list(self) -> bool:
