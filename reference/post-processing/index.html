@@ -1533,36 +1533,36 @@
 <h2 id="behavior-by-schema-type">Behavior by Schema Type<a class="headerlink" href="#behavior-by-schema-type" title="Permanent link">&para;</a></h2>
 <h3 id="simple-schema">Simple Schema<a class="headerlink" href="#simple-schema" title="Permanent link">&para;</a></h3>
 <p>Each record becomes one row with columns for each variable.</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Input</span>
-<span class="n">delm_file_name</span> <span class="o">|</span> <span class="n">delm_extracted_data_json</span>
-<span class="s2">"doc1.txt"</span>     <span class="o">|</span> <span class="p">{</span><span class="s2">"company"</span><span class="p">:</span> <span class="s2">"Apple"</span><span class="p">,</span> <span class="s2">"price"</span><span class="p">:</span> <span class="mf">150.0</span><span class="p">}</span>
+<div class="highlight"><pre><span></span><code># Input
+delm_file_name | delm_extracted_data_json
+"doc1.txt"     | {"company": "Apple", "price": 150.0}
 
-<span class="c1"># Output</span>
-<span class="n">delm_file_name</span> <span class="o">|</span> <span class="n">company</span>  <span class="o">|</span> <span class="n">price</span>
-<span class="s2">"doc1.txt"</span>     <span class="o">|</span> <span class="s2">"Apple"</span>  <span class="o">|</span> <span class="mf">150.0</span>
+# Output
+delm_file_name | company  | price
+"doc1.txt"     | "Apple"  | 150.0
 </code></pre></div>
 <h3 id="nested-schema">Nested Schema<a class="headerlink" href="#nested-schema" title="Permanent link">&para;</a></h3>
 <p>Each item in the container list becomes its own row.</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Input</span>
-<span class="n">delm_file_name</span> <span class="o">|</span> <span class="n">delm_extracted_data_json</span>
-<span class="s2">"doc1.txt"</span>     <span class="o">|</span> <span class="p">{</span><span class="s2">"products"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Widget"</span><span class="p">,</span> <span class="s2">"price"</span><span class="p">:</span> <span class="mf">10.0</span><span class="p">},</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Gadget"</span><span class="p">,</span> <span class="s2">"price"</span><span class="p">:</span> <span class="mf">20.0</span><span class="p">}]}</span>
+<div class="highlight"><pre><span></span><code># Input
+delm_file_name | delm_extracted_data_json
+"doc1.txt"     | {"products": [{"name": "Widget", "price": 10.0}, {"name": "Gadget", "price": 20.0}]}
 
-<span class="c1"># Output</span>
-<span class="n">delm_file_name</span> <span class="o">|</span> <span class="n">name</span>      <span class="o">|</span> <span class="n">price</span>
-<span class="s2">"doc1.txt"</span>     <span class="o">|</span> <span class="s2">"Widget"</span>  <span class="o">|</span> <span class="mf">10.0</span>
-<span class="s2">"doc1.txt"</span>     <span class="o">|</span> <span class="s2">"Gadget"</span>  <span class="o">|</span> <span class="mf">20.0</span>
+# Output
+delm_file_name | name      | price
+"doc1.txt"     | "Widget"  | 10.0
+"doc1.txt"     | "Gadget"  | 20.0
 </code></pre></div>
 <h3 id="multiple-schema">Multiple Schema<a class="headerlink" href="#multiple-schema" title="Permanent link">&para;</a></h3>
 <p>Each sub-schema is exploded separately with <code>schema_name</code> column.</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Input</span>
-<span class="n">delm_file_name</span> <span class="o">|</span> <span class="n">delm_extracted_data_json</span>
-<span class="s2">"doc1.txt"</span>     <span class="o">|</span> <span class="p">{</span><span class="s2">"products"</span><span class="p">:</span> <span class="p">[</span><span class="o">...</span><span class="p">],</span> <span class="s2">"companies"</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">}}</span>
+<div class="highlight"><pre><span></span><code># Input
+delm_file_name | delm_extracted_data_json
+"doc1.txt"     | {"products": [...], "companies": {...}}
 
-<span class="c1"># Output</span>
-<span class="n">delm_file_name</span> <span class="o">|</span> <span class="n">schema_name</span> <span class="o">|</span> <span class="n">name</span>      <span class="o">|</span> <span class="n">price</span>
-<span class="s2">"doc1.txt"</span>     <span class="o">|</span> <span class="s2">"products"</span>  <span class="o">|</span> <span class="s2">"Widget"</span>  <span class="o">|</span> <span class="mf">10.0</span>
-<span class="s2">"doc1.txt"</span>     <span class="o">|</span> <span class="s2">"products"</span>  <span class="o">|</span> <span class="s2">"Gadget"</span>  <span class="o">|</span> <span class="mf">20.0</span>
-<span class="s2">"doc1.txt"</span>     <span class="o">|</span> <span class="s2">"companies"</span> <span class="o">|</span> <span class="s2">"Apple"</span>   <span class="o">|</span> <span class="kc">None</span>
+# Output
+delm_file_name | schema_name | name      | price
+"doc1.txt"     | "products"  | "Widget"  | 10.0
+"doc1.txt"     | "products"  | "Gadget"  | 20.0
+"doc1.txt"     | "companies" | "Apple"   | None
 </code></pre></div>
 <h2 id="missing-fields">Missing Fields<a class="headerlink" href="#missing-fields" title="Permanent link">&para;</a></h2>
 <p>Missing fields appear as <code>None</code>:</p>
@@ -1580,7 +1580,7 @@
 <span class="p">)</span>
 
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span><span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span> <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">)</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">"data.csv"</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">"documents/"</span><span class="p">)</span>  <span class="c1"># text files, so rows have delm_file_name</span>
 
 <span class="c1"># Flatten nested results</span>
 <span class="n">exploded</span> <span class="o">=</span> <span class="n">explode_json_results</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">schema</span><span class="p">)</span>
@@ -1601,13 +1601,20 @@
 - <strong>Scalars</strong>: Majority vote (ties → first value)
 - <strong>Lists</strong>: Concatenate all values</p>
 <p><strong>Example:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="n">jsons</span> <span class="o">=</span> <span class="p">[</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">delm.utils.post_processing</span><span class="w"> </span><span class="kn">import</span> <span class="n">merge_jsons_for_record</span>
+
+<span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">(</span>
+    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="s2">"price"</span><span class="p">,</span> <span class="s2">"Price"</span><span class="p">,</span> <span class="s2">"number"</span><span class="p">),</span>
+    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="s2">"tags"</span><span class="p">,</span> <span class="s2">"Tags"</span><span class="p">,</span> <span class="s2">"[string]"</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="n">jsons</span> <span class="o">=</span> <span class="p">[</span>
     <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mf">10.0</span><span class="p">,</span> <span class="s2">"tags"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"tech"</span><span class="p">]},</span>
     <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mf">10.0</span><span class="p">,</span> <span class="s2">"tags"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"gadgets"</span><span class="p">]},</span>
     <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mf">15.0</span><span class="p">,</span> <span class="s2">"tags"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"home"</span><span class="p">]}</span>
 <span class="p">]</span>
 
-<span class="n">merged</span> <span class="o">=</span> <span class="n">merge_jsons_for_record</span><span class="p">(</span><span class="n">jsons</span><span class="p">,</span> <span class="n">schema</span><span class="p">)</span>
+<span class="n">merged</span> <span class="o">=</span> <span class="n">merge_jsons_for_record</span><span class="p">(</span><span class="n">jsons</span><span class="p">,</span> <span class="n">schema</span><span class="o">.</span><span class="n">schema</span><span class="p">)</span>
 <span class="c1"># {"price": 10.0, "tags": ["tech", "gadgets", "home"]}</span>
 <span class="c1"># price: 10.0 wins (2 votes vs 1)</span>
 <span class="c1"># tags: all concatenated</span>

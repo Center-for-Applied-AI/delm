@@ -1569,7 +1569,7 @@
 <span class="p">)</span>
 
 <span class="c1"># Or with list:</span>
-<span class="n">variables</span> <span class="o">=</span> <span class="p">[</span><span class="o">...</span><span class="p">]</span>
+<span class="n">variables</span> <span class="o">=</span> <span class="p">[</span><span class="n">ExtractionVariable</span><span class="p">(</span><span class="s2">"company"</span><span class="p">,</span> <span class="s2">"Company name"</span><span class="p">,</span> <span class="s2">"string"</span><span class="p">)]</span>
 <span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">(</span><span class="n">variables_list</span><span class="o">=</span><span class="n">variables</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="nested-schema">Nested Schema<a class="headerlink" href="#nested-schema" title="Permanent link">&para;</a></h2>
@@ -1590,8 +1590,12 @@
 </code></pre></div>
 <h2 id="multiple-schema">Multiple Schema<a class="headerlink" href="#multiple-schema" title="Permanent link">&para;</a></h2>
 <p>Extract multiple independent structures from the same text.</p>
-<div class="highlight"><pre><span></span><code><span class="n">products_schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">nested</span><span class="p">(</span><span class="s2">"products"</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
-<span class="n">companies_schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">products_schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">nested</span><span class="p">(</span>
+    <span class="s2">"products"</span><span class="p">,</span> <span class="n">ExtractionVariable</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"Product name"</span><span class="p">,</span> <span class="s2">"string"</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">companies_schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">(</span>
+    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="s2">"industry"</span><span class="p">,</span> <span class="s2">"Industry"</span><span class="p">,</span> <span class="s2">"string"</span><span class="p">)</span>
+<span class="p">)</span>
 
 <span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">multiple</span><span class="p">(</span>
     <span class="n">products</span><span class="o">=</span><span class="n">products_schema</span><span class="p">,</span>

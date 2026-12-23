@@ -1396,8 +1396,8 @@
 <h2 id="delm-extraction">DELM Extraction<a class="headerlink" href="#delm-extraction" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">delm</span><span class="w"> </span><span class="kn">import</span> <span class="n">DELM</span><span class="p">,</span> <span class="n">Schema</span><span class="p">,</span> <span class="n">ExtractionVariable</span>
 
-<span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">([</span>
-    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">)</span>
+<span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">(</span><span class="n">variables_list</span><span class="o">=</span><span class="p">[</span>
+    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Price"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">)</span>
 <span class="p">])</span>
 
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>

@@ -2161,8 +2161,9 @@
 - <code>input_tokens</code> (int)
 - <code>output_tokens</code> (int)
 - <code>total_cost</code> (float)
-- <code>cached_tokens</code> (int)
-- <code>cached_cost</code> (float)</p>
+- <code>batch_input_tokens</code>, <code>batch_output_tokens</code> (int): tokens billed at the Batch API price
+- <code>provider</code>, <code>model</code>
+- <code>model_input_cost_per_1M_tokens</code>, <code>model_output_cost_per_1M_tokens</code> (float)</p>
 <p><strong>Raises:</strong> <code>ValueError</code> if <code>track_cost=False</code></p>
 <hr />
 <h3 id="preview_prompt">preview_prompt()<a class="headerlink" href="#preview_prompt" title="Permanent link">&para;</a></h3>
@@ -2178,12 +2179,12 @@
 <p>Create DELM instance from configuration object or file.</p>
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="o">.</span><span class="n">from_config</span><span class="p">(</span>
     <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="n">DELMConfig</span><span class="p">,</span>
-    <span class="o">**</span><span class="n">overrides</span>
+    <span class="o">**</span><span class="n">experiment_and_logging_settings</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DELM</span>
 </code></pre></div>
 <p><strong>Parameters:</strong>
 - <code>config</code>: Config object or path to YAML
-- <code>**overrides</code>: Override specific parameters (same as constructor)</p>
+- <code>**experiment_and_logging_settings</code>: <code>use_disk_storage</code>, <code>experiment_path</code>, <code>overwrite_experiment</code>, <code>auto_checkpoint_and_resume_experiment</code> and the logging settings. Extraction settings come from <code>config</code> and cannot be overridden here.</p>
 <p><strong>Returns:</strong> DELM instance</p>
 
 

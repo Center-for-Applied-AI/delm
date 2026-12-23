@@ -1430,8 +1430,8 @@
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span>
     <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">,</span>
-    <span class="n">splitting_strategy</span><span class="o">=</span><span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"paragraph"</span><span class="p">},</span>
-    <span class="n">relevance_scorer</span><span class="o">=</span><span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"fuzzy"</span><span class="p">,</span> <span class="s2">"target_phrases"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"quarterly earnings"</span><span class="p">]}</span>
+    <span class="n">splitting_strategy</span><span class="o">=</span><span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"ParagraphSplit"</span><span class="p">},</span>
+    <span class="n">relevance_scorer</span><span class="o">=</span><span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"FuzzyScorer"</span><span class="p">,</span> <span class="s2">"keywords"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"quarterly earnings"</span><span class="p">]}</span>
 <span class="p">)</span>
 
 <span class="c1"># Stage 1: Preprocess (slow - only run once)</span>
@@ -1444,11 +1444,11 @@
 <p>Preprocess once, extract many times with different configurations.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Step 1: Preprocess with first config (saves to disk)</span>
 <span class="n">config1</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
-    <span class="n">schema</span><span class="o">=</span><span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">([</span><span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">)]),</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">(</span><span class="n">variables_list</span><span class="o">=</span><span class="p">[</span><span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Price"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">)]),</span>
     <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span>
     <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">,</span>
-    <span class="n">splitting_strategy</span><span class="o">=</span><span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"paragraph"</span><span class="p">},</span>
-    <span class="n">relevance_scorer</span><span class="o">=</span><span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"keyword"</span><span class="p">,</span> <span class="s2">"keywords"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"price"</span><span class="p">,</span> <span class="s2">"cost"</span><span class="p">]},</span>
+    <span class="n">splitting_strategy</span><span class="o">=</span><span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"ParagraphSplit"</span><span class="p">},</span>
+    <span class="n">relevance_scorer</span><span class="o">=</span><span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"KeywordScorer"</span><span class="p">,</span> <span class="s2">"keywords"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"price"</span><span class="p">,</span> <span class="s2">"cost"</span><span class="p">]},</span>
     <span class="n">use_disk_storage</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">experiment_path</span><span class="o">=</span><span class="s2">"experiments/run1"</span>
 <span class="p">)</span>
@@ -1457,7 +1457,7 @@
 
 <span class="c1"># Step 2: Use preprocessed data with different config</span>
 <span class="n">config2</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
-    <span class="n">schema</span><span class="o">=</span><span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">([</span><span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"revenue"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">)]),</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">(</span><span class="n">variables_list</span><span class="o">=</span><span class="p">[</span><span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"revenue"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Revenue"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">)]),</span>
     <span class="n">provider</span><span class="o">=</span><span class="s2">"anthropic"</span><span class="p">,</span>
     <span class="n">model</span><span class="o">=</span><span class="s2">"claude-3-5-sonnet-20241022"</span><span class="p">,</span>
     <span class="n">use_disk_storage</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>

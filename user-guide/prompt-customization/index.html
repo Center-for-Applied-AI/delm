@@ -1850,7 +1850,7 @@
 <h3 id="basic-example">Basic Example<a class="headerlink" href="#basic-example" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">delm</span><span class="w"> </span><span class="kn">import</span> <span class="n">DELM</span><span class="p">,</span> <span class="n">Schema</span><span class="p">,</span> <span class="n">ExtractionVariable</span>
 
-<span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">([</span>
+<span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">(</span><span class="n">variables_list</span><span class="o">=</span><span class="p">[</span>
     <span class="n">ExtractionVariable</span><span class="p">(</span>
         <span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="s2">"The numeric price value mentioned in the text"</span><span class="p">,</span>
@@ -2087,7 +2087,8 @@ key (expected extraction result as a dict or JSON string).</p>
 <ol>
 <li><strong>Adds JSON schema instructions</strong> to ensure the LLM returns valid structured data</li>
 <li><strong>Wraps your prompts</strong> in a messages array:
-   <div class="highlight"><pre><span></span><code><span class="n">messages</span> <span class="o">=</span> <span class="p">[</span>
+   <div class="highlight"><pre><span></span><code><span class="c1"># Sent by DELM and Instructor; you do not write this yourself</span>
+<span class="n">messages</span> <span class="o">=</span> <span class="p">[</span>
     <span class="p">{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"system"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">your_system_prompt</span><span class="p">},</span>
     <span class="p">{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">your_prompt_template_filled</span><span class="p">}</span>
 <span class="p">]</span>

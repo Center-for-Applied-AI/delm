@@ -1494,7 +1494,9 @@
 <h1 id="splitting-strategies">Splitting Strategies<a class="headerlink" href="#splitting-strategies" title="Permanent link">&para;</a></h1>
 <p>Text chunking strategies for preprocessing.</p>
 <h2 id="base-class">Base Class<a class="headerlink" href="#base-class" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">delm.strategies</span><span class="w"> </span><span class="kn">import</span> <span class="n">SplitStrategy</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">delm.strategies</span><span class="w"> </span><span class="kn">import</span> <span class="n">SplitStrategy</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">CustomSplitter</span><span class="p">(</span><span class="n">SplitStrategy</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">split</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
@@ -1502,7 +1504,7 @@
         <span class="k">return</span> <span class="n">chunks</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"CustomSplitter"</span><span class="p">,</span> <span class="o">...</span><span class="p">}</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"CustomSplitter"</span><span class="p">}</span>
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_dict</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"CustomSplitter"</span><span class="p">:</span>
@@ -1519,7 +1521,7 @@
 
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
-    <span class="n">splitting_strategy</span><span class="o">=</span><span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"paragraph"</span><span class="p">}</span>
+    <span class="n">splitting_strategy</span><span class="o">=</span><span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"ParagraphSplit"</span><span class="p">}</span>
 <span class="p">)</span>
 </code></pre></div>
 <p><strong>Output:</strong> One chunk per paragraph.</p>
@@ -1529,7 +1531,7 @@
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="n">splitting_strategy</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"fixed_window"</span><span class="p">,</span>
+        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"FixedWindowSplit"</span><span class="p">,</span>
         <span class="s2">"window"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>    <span class="c1"># 5 sentences per chunk</span>
         <span class="s2">"stride"</span><span class="p">:</span> <span class="mi">3</span>     <span class="c1"># Move 3 sentences (overlap = window - stride)</span>
     <span class="p">}</span>
@@ -1551,7 +1553,7 @@ window=3, stride=2:
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="n">splitting_strategy</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"regex"</span><span class="p">,</span>
+        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"RegexSplit"</span><span class="p">,</span>
         <span class="s2">"pattern"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"\n\s*---\s*\n"</span>  <span class="c1"># Split by "---" separator</span>
     <span class="p">}</span>
 <span class="p">)</span>
@@ -1575,7 +1577,7 @@ window=3, stride=2:
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">delm.strategies</span><span class="w"> </span><span class="kn">import</span> <span class="n">SPLITTER_REGISTRY</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">SPLITTER_REGISTRY</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
-<span class="c1"># dict_keys(['paragraph', 'fixed_window', 'regex', ...])</span>
+<span class="c1"># dict_keys(['ParagraphSplit', 'FixedWindowSplit', 'RegexSplit'])</span>
 </code></pre></div>
 
 

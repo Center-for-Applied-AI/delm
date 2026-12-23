@@ -1149,6 +1149,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-fields-are-scored" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How Fields Are Scored
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#matching-records" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1392,6 +1403,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-fields-are-scored" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How Fields Are Scored
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#matching-records" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1525,6 +1547,9 @@
 <span class="c1"># Inspect individual failures</span>
 <span class="n">comparison</span><span class="p">[</span><span class="n">comparison</span><span class="p">[</span><span class="s2">"extracted_dict"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">comparison</span><span class="p">[</span><span class="s2">"expected_dict"</span><span class="p">]]</span>
 </code></pre></div>
+<h2 id="how-fields-are-scored">How Fields Are Scored<a class="headerlink" href="#how-fields-are-scored" title="Permanent link">&para;</a></h2>
+<p>A field is scored whenever the expected or the extracted value is present, so a value invented where there is none counts as a false positive.</p>
+<p>For nested schemas, the container row (e.g. <code>books</code>) counts items that match exactly. Field rows (e.g. <code>books.price</code>) first pair each expected item with the extracted item that shares the earliest matching variable, then compare the pair field by field. <strong>Put the variable that identifies an item first in the schema</strong>, such as a name or title. Items with no partner count as missed or invented.</p>
 <h2 id="matching-records">Matching Records<a class="headerlink" href="#matching-records" title="Permanent link">&para;</a></h2>
 <h3 id="for-dataframes-with-ids">For DataFrames with IDs<a class="headerlink" href="#for-dataframes-with-ids" title="Permanent link">&para;</a></h3>
 <p>Use any existing ID column:</p>
@@ -1534,7 +1559,7 @@
 <p>Use <code>delm_file_name</code> (automatically generated):</p>
 <div class="highlight"><pre><span></span><code><span class="n">expected_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
     <span class="s2">"delm_file_name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"doc1.pdf"</span><span class="p">,</span> <span class="s2">"doc2.pdf"</span><span class="p">],</span>
-    <span class="s2">"expected_extraction"</span><span class="p">:</span> <span class="p">[</span><span class="o">...</span><span class="p">]</span>
+    <span class="s2">"expected_extraction"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mf">10.5</span><span class="p">},</span> <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mf">20.0</span><span class="p">}]</span>
 <span class="p">})</span>
 
 <span class="n">estimate_performance</span><span class="p">(</span>

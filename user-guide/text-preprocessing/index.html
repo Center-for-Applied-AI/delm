@@ -1714,6 +1714,7 @@
 
 <span class="c1"># 1. Initialize DELM with strategies</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="c1"># ... provider/model args ...</span>
     <span class="n">splitting_strategy</span><span class="o">=</span><span class="n">FixedWindowSplit</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span>
     <span class="n">relevance_scorer</span><span class="o">=</span><span class="n">KeywordScorer</span><span class="p">(</span><span class="n">keywords</span><span class="o">=</span><span class="p">[</span><span class="s2">"price"</span><span class="p">,</span> <span class="s2">"cost"</span><span class="p">]),</span>
@@ -1750,6 +1751,7 @@
 
 <span class="c1"># 2. Pass instance to DELM</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="c1"># ...</span>
     <span class="n">splitting_strategy</span><span class="o">=</span><span class="n">SentenceSplitter</span><span class="p">()</span>
 <span class="p">)</span>
@@ -1777,6 +1779,7 @@
 
 <span class="c1"># 2. Pass instance to DELM</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="c1"># ...</span>
     <span class="n">relevance_scorer</span><span class="o">=</span><span class="n">LengthScorer</span><span class="p">(),</span>
     <span class="n">score_filter</span><span class="o">=</span><span class="s2">"delm_score &gt; 0.5"</span>

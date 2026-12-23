@@ -1106,17 +1106,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#to_yaml" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        to_yaml()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#to_dict" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1483,17 +1472,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#to_yaml" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        to_yaml()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#to_dict" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1613,7 +1591,7 @@
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span>
     <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">,</span>
-    <span class="o">**</span><span class="n">kwargs</span>
+    <span class="c1"># ... any other DELM constructor argument</span>
 <span class="p">)</span>
 </code></pre></div>
 <p><strong>Parameters:</strong> Same as <a href="../delm/#constructor-parameters"><code>DELM</code> constructor</a></p>
@@ -1623,14 +1601,15 @@
 <div class="highlight"><pre><span></span><code><span class="n">config</span> <span class="o">=</span> <span class="n">DELMConfig</span><span class="o">.</span><span class="n">from_yaml</span><span class="p">(</span><span class="s2">"config.yaml"</span><span class="p">)</span>
 </code></pre></div>
 <hr />
-<h4 id="to_yaml">to_yaml()<a class="headerlink" href="#to_yaml" title="Permanent link">&para;</a></h4>
-<p>Save configuration to YAML file.</p>
-<div class="highlight"><pre><span></span><code><span class="n">config</span><span class="o">.</span><span class="n">to_yaml</span><span class="p">(</span><span class="s2">"config.yaml"</span><span class="p">)</span>
-</code></pre></div>
-<hr />
 <h4 id="to_dict">to_dict()<a class="headerlink" href="#to_dict" title="Permanent link">&para;</a></h4>
 <p>Convert to dictionary.</p>
 <div class="highlight"><pre><span></span><code><span class="n">config_dict</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+</code></pre></div>
+<p>To save a config to a file, write this dictionary as YAML. <code>from_yaml()</code> reads it back:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"config.yaml"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">yaml</span><span class="o">.</span><span class="n">safe_dump</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span> <span class="n">f</span><span class="p">,</span> <span class="n">sort_keys</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
 <hr />
 <h4 id="validate">validate()<a class="headerlink" href="#validate" title="Permanent link">&para;</a></h4>
@@ -1660,18 +1639,20 @@
 <h3 id="semanticcacheconfig">SemanticCacheConfig<a class="headerlink" href="#semanticcacheconfig" title="Permanent link">&para;</a></h3>
 <p>Caching settings.</p>
 <p><strong>Attributes:</strong>
-- <code>backend</code> (<code>"sqlite"</code>, <code>"lmdb"</code>, <code>"json"</code>)
+- <code>backend</code> (<code>"sqlite"</code>, <code>"lmdb"</code>, <code>"filesystem"</code>, or <code>None</code>)
 - <code>path</code>, <code>max_size_mb</code>, <code>synchronous</code></p>
 <h2 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">delm</span><span class="w"> </span><span class="kn">import</span> <span class="n">DELM</span><span class="p">,</span> <span class="n">DELMConfig</span>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">delm</span><span class="w"> </span><span class="kn">import</span> <span class="n">DELM</span><span class="p">,</span> <span class="n">DELMConfig</span>
 
 <span class="c1"># Create and save config</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span><span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">)</span>
-<span class="n">delm</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">to_yaml</span><span class="p">(</span><span class="s2">"experiment_config.yaml"</span><span class="p">)</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"experiment_config.yaml"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">yaml</span><span class="o">.</span><span class="n">safe_dump</span><span class="p">(</span><span class="n">delm</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span> <span class="n">f</span><span class="p">,</span> <span class="n">sort_keys</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
 <span class="c1"># Load and reuse config</span>
 <span class="n">config</span> <span class="o">=</span> <span class="n">DELMConfig</span><span class="o">.</span><span class="n">from_yaml</span><span class="p">(</span><span class="s2">"experiment_config.yaml"</span><span class="p">)</span>
-<span class="n">delm2</span> <span class="o">=</span> <span class="n">DELM</span><span class="o">.</span><span class="n">from_config</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"claude-3-5-sonnet-20241022"</span><span class="p">)</span>  <span class="c1"># Override model</span>
+<span class="n">delm2</span> <span class="o">=</span> <span class="n">DELM</span><span class="o">.</span><span class="n">from_config</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
 </code></pre></div>
 
 

@@ -1502,7 +1502,7 @@
         <span class="k">return</span> <span class="n">score</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"CustomScorer"</span><span class="p">,</span> <span class="o">...</span><span class="p">}</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"CustomScorer"</span><span class="p">}</span>
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_dict</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"CustomScorer"</span><span class="p">:</span>
@@ -1520,7 +1520,7 @@
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="n">relevance_scorer</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"keyword"</span><span class="p">,</span>
+        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"KeywordScorer"</span><span class="p">,</span>
         <span class="s2">"keywords"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"price"</span><span class="p">,</span> <span class="s2">"revenue"</span><span class="p">,</span> <span class="s2">"earnings"</span><span class="p">]</span>
     <span class="p">},</span>
     <span class="n">score_filter</span><span class="o">=</span><span class="s2">"delm_score &gt; 0"</span>  <span class="c1"># Keep only matching chunks</span>
@@ -1537,21 +1537,21 @@
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="n">relevance_scorer</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"fuzzy"</span><span class="p">,</span>
-        <span class="s2">"target_phrases"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"quarterly earnings report"</span><span class="p">,</span> <span class="s2">"financial statement"</span><span class="p">]</span>
+        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"FuzzyScorer"</span><span class="p">,</span>
+        <span class="s2">"keywords"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"quarterly earnings report"</span><span class="p">,</span> <span class="s2">"financial statement"</span><span class="p">]</span>
     <span class="p">},</span>
     <span class="n">score_filter</span><span class="o">=</span><span class="s2">"delm_score &gt; 0.7"</span>  <span class="c1"># Keep high-similarity chunks</span>
 <span class="p">)</span>
 </code></pre></div>
 <p><strong>Parameters:</strong>
-- <code>target_phrases</code> (List[str]): Phrases to fuzzy match against</p>
+- <code>keywords</code> (List[str]): Phrases to fuzzy match against</p>
 <p><strong>Score:</strong> Max fuzzy match score (0.0-1.0) across all target phrases</p>
 <p><strong>Requirements:</strong> <code>pip install rapidfuzz</code></p>
 <h2 id="filtering">Filtering<a class="headerlink" href="#filtering" title="Permanent link">&para;</a></h2>
 <p>Use <code>score_filter</code> with pandas query syntax:</p>
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
-    <span class="n">relevance_scorer</span><span class="o">=</span><span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"keyword"</span><span class="p">,</span> <span class="s2">"keywords"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"revenue"</span><span class="p">]},</span>
+    <span class="n">relevance_scorer</span><span class="o">=</span><span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"KeywordScorer"</span><span class="p">,</span> <span class="s2">"keywords"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"revenue"</span><span class="p">]},</span>
     <span class="n">score_filter</span><span class="o">=</span><span class="s2">"delm_score &gt; 0.5"</span>  <span class="c1"># Only process chunks with score &gt; 0.5</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -1565,7 +1565,7 @@
 
 <span class="n">scorer</span> <span class="o">=</span> <span class="n">KeywordScorer</span><span class="p">(</span><span class="n">keywords</span><span class="o">=</span><span class="p">[</span><span class="s2">"price"</span><span class="p">,</span> <span class="s2">"cost"</span><span class="p">])</span>
 <span class="c1"># Or</span>
-<span class="n">scorer</span> <span class="o">=</span> <span class="n">FuzzyScorer</span><span class="p">(</span><span class="n">target_phrases</span><span class="o">=</span><span class="p">[</span><span class="s2">"quarterly earnings"</span><span class="p">])</span>
+<span class="n">scorer</span> <span class="o">=</span> <span class="n">FuzzyScorer</span><span class="p">(</span><span class="n">keywords</span><span class="o">=</span><span class="p">[</span><span class="s2">"quarterly earnings"</span><span class="p">])</span>
 
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
@@ -1578,7 +1578,7 @@
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">delm.strategies</span><span class="w"> </span><span class="kn">import</span> <span class="n">SCORER_REGISTRY</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">SCORER_REGISTRY</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
-<span class="c1"># dict_keys(['keyword', 'fuzzy', ...])</span>
+<span class="c1"># dict_keys(['KeywordScorer', 'FuzzyScorer'])</span>
 </code></pre></div>
 
 

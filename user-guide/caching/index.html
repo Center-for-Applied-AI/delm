@@ -1860,6 +1860,7 @@
 <p><strong>To get variable results</strong>: If you want different outputs for the same input (e.g., for testing or exploration), you must <strong>disable caching</strong> for that run.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Same inputs = same cached result (even with temperature &gt; 0)</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="c1"># ...</span>
     <span class="n">temperature</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span>
     <span class="n">cache_backend</span><span class="o">=</span><span class="s2">"sqlite"</span>  <span class="c1"># Enabled</span>
@@ -1869,6 +1870,7 @@
 
 <span class="c1"># To get different results, disable cache</span>
 <span class="n">delm_no_cache</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="c1"># ...</span>
     <span class="n">temperature</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span>
     <span class="n">cache_backend</span><span class="o">=</span><span class="kc">None</span>  <span class="c1"># Disabled</span>
@@ -1878,6 +1880,7 @@
 <p>DELM supports multiple cache backends, each with different performance characteristics:</p>
 <h3 id="sqlite-default">SQLite (Default)<a class="headerlink" href="#sqlite-default" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="c1"># ...</span>
     <span class="n">cache_backend</span><span class="o">=</span><span class="s2">"sqlite"</span><span class="p">,</span>
     <span class="n">cache_path</span><span class="o">=</span><span class="s2">".delm/cache"</span><span class="p">,</span>
@@ -1888,6 +1891,7 @@
 <p><strong>Best for</strong>: Most use cases, good balance of performance and reliability</p>
 <h3 id="lmdb">LMDB<a class="headerlink" href="#lmdb" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="c1"># ...</span>
     <span class="n">cache_backend</span><span class="o">=</span><span class="s2">"lmdb"</span><span class="p">,</span>
     <span class="n">cache_path</span><span class="o">=</span><span class="s2">".delm/cache"</span><span class="p">,</span>
@@ -1898,6 +1902,7 @@
 <p><em>Note: Requires <code>pip install lmdb</code></em></p>
 <h3 id="filesystem">Filesystem<a class="headerlink" href="#filesystem" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="c1"># ...</span>
     <span class="n">cache_backend</span><span class="o">=</span><span class="s2">"filesystem"</span><span class="p">,</span>
     <span class="n">cache_path</span><span class="o">=</span><span class="s2">".delm/cache"</span><span class="p">,</span>
@@ -1908,6 +1913,7 @@
 <h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h2>
 <h3 id="basic-configuration">Basic Configuration<a class="headerlink" href="#basic-configuration" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="c1"># ...</span>
     <span class="n">cache_backend</span><span class="o">=</span><span class="s2">"sqlite"</span><span class="p">,</span>
     <span class="n">cache_path</span><span class="o">=</span><span class="s2">".delm/cache"</span><span class="p">,</span>
@@ -1916,6 +1922,7 @@
 </code></pre></div>
 <h3 id="disable-caching">Disable Caching<a class="headerlink" href="#disable-caching" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="c1"># ...</span>
     <span class="n">cache_backend</span><span class="o">=</span><span class="kc">None</span>  <span class="c1"># Disable caching</span>
 <span class="p">)</span>
@@ -1934,6 +1941,7 @@
 <h3 id="cache-size-management">Cache Size Management<a class="headerlink" href="#cache-size-management" title="Permanent link">&para;</a></h3>
 <p>The cache automatically prunes old entries when it exceeds <code>cache_max_size_mb</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="c1"># ...</span>
     <span class="n">cache_max_size_mb</span><span class="o">=</span><span class="mi">512</span>  <span class="c1"># Maximum cache size in megabytes</span>
 <span class="p">)</span>
@@ -1941,12 +1949,14 @@
 <h3 id="cache-location">Cache Location<a class="headerlink" href="#cache-location" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1"># Relative path (default)</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="c1"># ...</span>
     <span class="n">cache_path</span><span class="o">=</span><span class="s2">".delm/cache"</span>
 <span class="p">)</span>
 
 <span class="c1"># Absolute path</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="c1"># ...</span>
     <span class="n">cache_path</span><span class="o">=</span><span class="s2">"/shared/cache/delm_cache"</span>
 <span class="p">)</span>
@@ -1955,12 +1965,14 @@
 <p>You can share caches between experiments by using the same path:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Experiment 1</span>
 <span class="n">delm1</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="c1"># ...</span>
     <span class="n">cache_path</span><span class="o">=</span><span class="s2">".delm/shared_cache"</span>
 <span class="p">)</span>
 
 <span class="c1"># Experiment 2 (shares cache with experiment 1)</span>
 <span class="n">delm2</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="c1"># ...</span>
     <span class="n">cache_path</span><span class="o">=</span><span class="s2">".delm/shared_cache"</span>  <span class="c1"># Same path = shared cache</span>
 <span class="p">)</span>

@@ -1680,7 +1680,7 @@
 <span class="c1"># Columns: id, expected_extraction (as JSON string or dict)</span>
 
 <span class="c1"># 3. Define your schema</span>
-<span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">([</span>
+<span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">(</span><span class="n">variables_list</span><span class="o">=</span><span class="p">[</span>
     <span class="n">ExtractionVariable</span><span class="p">(</span>
         <span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="s2">"Price value mentioned"</span><span class="p">,</span>
@@ -1739,7 +1739,7 @@
 <span class="p">})</span>
 
 <span class="c1"># 2. Define schema and DELM config</span>
-<span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">([</span>
+<span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">(</span><span class="n">variables_list</span><span class="o">=</span><span class="p">[</span>
     <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Price value"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">),</span>
     <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"currency"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Currency"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">),</span>
     <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"commodity"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Commodity type"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">)</span>

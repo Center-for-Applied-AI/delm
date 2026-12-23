@@ -1504,6 +1504,7 @@
 
 <span class="c1"># 1. Configure your pipeline</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="c1"># ... provider/model ...</span>
     <span class="n">model_input_cost_per_1M_tokens</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span>  <span class="c1"># Custom pricing</span>
     <span class="n">splitting_strategy</span><span class="o">=</span><span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"ParagraphSplit"</span><span class="p">}</span>
@@ -1541,6 +1542,7 @@ limits from the tokencost database.</p>
 
 <span class="c1"># 1. Configure your pipeline with custom pricing</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="c1"># ... provider/model ...</span>
     <span class="n">model_input_cost_per_1M_tokens</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span>
     <span class="n">model_output_cost_per_1M_tokens</span><span class="o">=</span><span class="mf">0.60</span>
@@ -1562,6 +1564,7 @@ limits from the tokencost database.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">delm</span><span class="w"> </span><span class="kn">import</span> <span class="n">DELM</span>
 
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="c1"># ... other args ...</span>
     <span class="n">track_cost</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">max_budget</span><span class="o">=</span><span class="mf">50.0</span>  <span class="c1"># Stop processing if cost exceeds $50.00</span>

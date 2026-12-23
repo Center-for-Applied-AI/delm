@@ -1562,7 +1562,8 @@
 <h3 id="1-single-file">1. Single File<a class="headerlink" href="#1-single-file" title="Permanent link">&para;</a></h3>
 <p>Pass the path to a single file. DELM will detect the format and load it.</p>
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
-    <span class="o">...</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
+    <span class="c1"># ... provider/model ...</span>
 <span class="p">)</span>
 
 <span class="c1"># Load a single document</span>
@@ -1571,6 +1572,7 @@
 <p><strong>Specifying Text Columns</strong>:
 If your CSV/Excel/Parquet file has text in a specific column (e.g., "comments"), specify it:</p>
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="c1"># ...</span>
     <span class="n">target_column</span><span class="o">=</span><span class="s2">"comments"</span>
 <span class="p">)</span>
@@ -1585,6 +1587,8 @@ If your CSV/Excel/Parquet file has text in a specific column (e.g., "comments"),
 <h3 id="3-pandas-dataframe">3. Pandas DataFrame<a class="headerlink" href="#3-pandas-dataframe" title="Permanent link">&para;</a></h3>
 <p>If you already have data in memory, you can pass a pandas DataFrame directly.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span><span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span> <span class="n">target_column</span><span class="o">=</span><span class="s2">"text"</span><span class="p">)</span>
 
 <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
     <span class="s2">"text"</span><span class="p">:</span> <span class="p">[</span>
