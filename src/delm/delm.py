@@ -686,13 +686,14 @@ class DELM:
         else:
             self.cost_tracker = None
 
-        # Load cost tracker from experiment manager if resuming
-        if self.auto_checkpoint_and_resume_experiment:
+        # Restore only the token counts: budget and prices may change between runs
+        if self.cost_tracker is not None and self.auto_checkpoint_and_resume_experiment:
             log.debug("Checking for existing state to resume")
             loaded_cost_tracker = self.experiment_manager.load_state()
             if loaded_cost_tracker is not None:
-                self.cost_tracker = loaded_cost_tracker
-                log.debug("Resumed cost tracker from saved state")
+                self.cost_tracker.input_tokens = loaded_cost_tracker.input_tokens
+                self.cost_tracker.output_tokens = loaded_cost_tracker.output_tokens
+                log.debug("Resumed token counts from saved state")
             else:
                 log.debug("No saved state found, using fresh cost tracker")
 

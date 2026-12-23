@@ -17,6 +17,29 @@ log = logging.getLogger(__name__)
 
 T = TypeVar("T", bound="BaseConfig")
 
+# Settings that control how requests are sent and accounted for, not what is
+# extracted, so they may change when resuming an experiment. Any key not listed
+# must match, which keeps newly added settings strict by default.
+OPERATIONAL_CONFIG_KEYS = frozenset(
+    {
+        "base_url",
+        "max_workers",
+        "max_retries",
+        "base_delay",
+        "rate_limit_tokens",
+        "rate_limit_requests",
+        "rate_limit_period_seconds",
+        "track_cost",
+        "max_budget",
+        "model_input_cost_per_1M_tokens",
+        "model_output_cost_per_1M_tokens",
+        "cache_backend",
+        "cache_path",
+        "cache_max_size_mb",
+        "cache_synchronous",
+    }
+)
+
 from delm.strategies import RelevanceScorer
 from delm.strategies import SplitStrategy
 from delm.schemas import Schema

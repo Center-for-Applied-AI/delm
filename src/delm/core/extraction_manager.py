@@ -373,7 +373,9 @@ class ExtractionManager:
                 if auto_checkpoint:
                     log.debug("Saving batch checkpoint %d", batch_id)
                     experiment_manager.save_batch_checkpoint(batch_df, batch_id)
-                    experiment_manager.save_state(self.cost_tracker)
+                    # A run with tracking off must not erase earlier token counts
+                    if self.cost_tracker is not None:
+                        experiment_manager.save_state(self.cost_tracker)
                     log.debug(
                         "Successfully saved batch checkpoint %d and state", batch_id
                     )
