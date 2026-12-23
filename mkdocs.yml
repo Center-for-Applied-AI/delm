@@ -69,6 +69,7 @@ nav:
       - Preprocessing Text: user-guide/text-preprocessing.md
       - Cost Management: user-guide/cost-management.md
       - Caching: user-guide/caching.md
+      - OpenAI Batch API: user-guide/batch-api.md
       - Evaluation: user-guide/evaluation.md
       - Output Data: user-guide/output-data.md
 

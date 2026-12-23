@@ -30,6 +30,10 @@ class InstructorError(DELMError):
     """Raised when Instructor API calls fail."""
     pass
 
+class BatchJobError(DELMError):
+    """Raised when a Batch API job cannot be submitted, checked, or retrieved."""
+    pass
+
 class ProcessingError(DELMError):
     """Raised when LLM processing fails."""
     pass

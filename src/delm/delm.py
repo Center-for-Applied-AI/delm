@@ -20,6 +20,7 @@ from delm.core.experiment_manager import (
     InMemoryExperimentManager,
 )
 from delm.core.extraction_manager import ExtractionManager
+from delm.core.batch_manager import OpenAIBatchManager
 from delm.schemas import Schema
 from delm.logging import configure as _configure_logging
 from delm.constants import (
@@ -31,6 +32,7 @@ from delm.constants import (
     SYSTEM_DROPPED_VALUES_COLUMN,
     SYSTEM_LOG_FILE_SUFFIX,
 )
+from delm.exceptions import BatchJobError
 from delm.strategies import SplitStrategy, RelevanceScorer
 from delm.utils.cost_tracker import CostTracker
 from delm.utils.few_shot import FewShotExampleSelector
@@ -356,6 +358,17 @@ class DELM:
         Returns:
             A DataFrame containing chunked (and optionally scored) data ready for extraction.
         """
+        self._require_no_batch_job()
+        df = self._preprocess(data, sample_size)
+
+        log.debug("Saving preprocessed data to experiment manager")
+        self.experiment_manager.save_preprocessed_data(df)
+        log.debug("Data preprocessing completed: %d processed rows saved", len(df))
+        return df
+
+    def _preprocess(
+        self, data: str | Path | pd.DataFrame, sample_size: int
+    ) -> pd.DataFrame:
         log.debug("Starting data preprocessing")
         log.debug("Loading data from source: %s", data)
 
@@ -370,10 +383,6 @@ class DELM:
         log.debug("Processing dataframe with data processor")
         df = self.data_processor.process_dataframe(df)  # type: ignore
         log.info("Data processing completed: %d processed rows", len(df))
-
-        log.debug("Saving preprocessed data to experiment manager")
-        self.experiment_manager.save_preprocessed_data(df)
-        log.debug("Data preprocessing completed: %d processed rows saved", len(df))
         return df
 
     def process_via_llm(
@@ -388,13 +397,13 @@ class DELM:
             A DataFrame containing the extracted data.
         """
         log.debug("Starting LLM processing pipeline")
+        self._require_no_batch_job()
 
         # Load preprocessed data from the experiment manager
         log.debug("Loading preprocessed data from experiment manager")
         data = self.experiment_manager.load_preprocessed_data(preprocessed_file_path)
         log.debug("Loaded preprocessed data: %d rows", len(data))
 
-        meta_data = data.drop(columns=[SYSTEM_CHUNK_COLUMN])
         chunk_ids = data[SYSTEM_CHUNK_ID_COLUMN].tolist()
         text_chunks = data[SYSTEM_CHUNK_COLUMN].tolist()
         log.debug("Prepared %d chunks for LLM processing", len(text_chunks))
@@ -411,6 +420,98 @@ class DELM:
             auto_checkpoint=self.auto_checkpoint_and_resume_experiment,
         )
         log.debug("Batch processing completed: %d results", len(final_df))
+
+        return self._save_and_merge_results(final_df, data)
+
+    def submit_batch(
+        self,
+        data: Optional[str | Path | pd.DataFrame] = None,
+        sample_size: int = -1,
+    ) -> Dict[str, Any]:
+        """Submit an extraction job to the OpenAI Batch API.
+
+        Requires ``provider="openai"`` and ``use_disk_storage=True``. Returns as
+        soon as the requests are uploaded; use ``get_batch_status`` and
+        ``retrieve_batch_results`` later, from this or a new process.
+
+        Args:
+            data: The data source to extract data from. Omit to finish an
+                interrupted submission or to resubmit batches that OpenAI
+                rejected (status ``"failed"``).
+            sample_size: Same as in ``extract``.
+
+        Returns:
+            The job status, as returned by ``get_batch_status``.
+
+        Raises:
+            BatchJobError: If the configuration is unsupported, the job is
+                already submitted, or its worst-case cost exceeds ``max_budget``.
+        """
+        manager = self._batch_manager()
+        if manager.has_job():
+            if data is not None:
+                raise BatchJobError(
+                    "This experiment already has a batch job. Call submit_batch() "
+                    "without data to finish or resubmit it, or use a new experiment_path."
+                )
+        else:
+            if data is None:
+                raise BatchJobError("data is required to create a batch job.")
+            if not self.auto_checkpoint_and_resume_experiment:
+                raise BatchJobError(
+                    "Batch jobs require auto_checkpoint_and_resume_experiment=True "
+                    "so they can be retrieved after a restart."
+                )
+            if self.experiment_manager.list_batch_checkpoints():
+                raise BatchJobError(
+                    "This experiment has synchronous extraction checkpoints. "
+                    "Use a new experiment_path for the batch job."
+                )
+            df = self._preprocess(data, sample_size)
+            self.experiment_manager.save_preprocessed_data(df)
+            manager.create_job(
+                text_chunks=df[SYSTEM_CHUNK_COLUMN].tolist(),
+                text_chunk_ids=df[SYSTEM_CHUNK_ID_COLUMN].tolist(),
+            )
+        manager.submit()
+        return manager.status()
+
+    def get_batch_status(self) -> Dict[str, Any]:
+        """Get the status of this experiment's Batch API job.
+
+        Returns:
+            A dictionary with ``ready`` (results can be retrieved),
+            ``needs_submission`` (call ``submit_batch()``), chunk and request
+            counts, and one entry per provider batch under ``batches``.
+
+        Raises:
+            BatchJobError: If the experiment has no batch job.
+        """
+        return self._batch_manager().status()
+
+    def retrieve_batch_results(self) -> pd.DataFrame:
+        """Download, parse, and save the results of a finished Batch API job.
+
+        Failed, expired, and cancelled requests appear as rows with
+        ``delm_errors`` set.
+
+        Returns:
+            The same DataFrame layout as ``extract``.
+
+        Raises:
+            BatchJobError: If the job is not ready.
+        """
+        results_df = self._batch_manager().retrieve(
+            batch_size=self.config.llm_extraction_cfg.batch_size
+        )
+        self.experiment_manager.save_state(self.cost_tracker)
+        data = self.experiment_manager.load_preprocessed_data()
+        return self._save_and_merge_results(results_df, data)
+
+    def _save_and_merge_results(
+        self, final_df: pd.DataFrame, data: pd.DataFrame
+    ) -> pd.DataFrame:
+        meta_data = data.drop(columns=[SYSTEM_CHUNK_COLUMN])
 
         log.debug("Saving extracted data to experiment manager")
         self.experiment_manager.save_extracted_data(final_df)
@@ -517,6 +618,24 @@ class DELM:
         )
 
     ## ------------------------------ Private API ------------------------------- ##
+
+    def _batch_manager(self) -> OpenAIBatchManager:
+        if not self.use_disk_storage:
+            raise BatchJobError(
+                "Batch jobs can take 24 hours and require use_disk_storage=True."
+            )
+        return OpenAIBatchManager(
+            self.extraction_manager, self.experiment_manager.cache_dir
+        )
+
+    def _require_no_batch_job(self) -> None:
+        # Synchronous extraction here would pay twice and overwrite the data
+        # that the batch results are merged back onto.
+        if self.use_disk_storage and self._batch_manager().has_job():
+            raise BatchJobError(
+                "This experiment has a Batch API job; use retrieve_batch_results(), "
+                "or a new experiment_path."
+            )
 
     def _initialize_components(self) -> None:
         """Initialize all components using composition."""

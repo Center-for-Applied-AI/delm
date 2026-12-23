@@ -65,6 +65,20 @@ PREPROCESSED_DATA_FILE_NAME = (
 META_DATA_FILE_NAME = "meta_data.feather"  # File name for metadata files
 
 # =============================================================================
+# OPENAI BATCH API CONSTANTS
+# =============================================================================
+
+PROVIDER_BATCH_DIR_NAME = "provider_batch"  # Subdirectory of the processing cache
+PROVIDER_BATCH_JOB_FILE_NAME = "job.json"  # Submitted batch job manifest
+
+# Per input file limits documented by OpenAI
+OPENAI_BATCH_MAX_REQUESTS = 50_000
+OPENAI_BATCH_MAX_FILE_BYTES = 200_000_000
+
+# Batch requests are billed at half the synchronous price
+OPENAI_BATCH_PRICE_MULTIPLIER = 0.5
+
+# =============================================================================
 # LOGGING CONSTANTS
 # =============================================================================
 

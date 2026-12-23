@@ -103,6 +103,10 @@ delm = DELM(
 results_df = delm.extract("data/")
 ```
 
+## Batch API Discount
+
+Jobs run through the [OpenAI Batch API](batch-api.md) are billed, tracked, and budgeted at half the synchronous price.
+
 ## Cost Tracking
 
 DELM automatically tracks token usage and costs for every run. You can access a summary report after execution.

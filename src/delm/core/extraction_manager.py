@@ -543,16 +543,8 @@ class ExtractionManager:
             return response
 
         # Check semantic cache - hot path, minimal logging
-        provider_and_model = self.model_config.get_provider_string()
         try:
-            key = make_cache_key(
-                prompt_text=prompt,
-                system_prompt=system_prompt,
-                model_name=provider_and_model,
-                temperature=self.temperature,
-                mode=self.model_config.mode,
-                max_completion_tokens=self.model_config.max_completion_tokens,
-            )
+            key = self.cache_key(prompt)
             cached = self.semantic_cache.get(key)
             if cached:
                 loaded = json.loads(cached.decode("utf-8"))
@@ -594,6 +586,17 @@ class ExtractionManager:
         except Exception as e:
             log.error(f"Cache error {e}, did not cache result")
         return response
+
+    def cache_key(self, prompt: str) -> str:
+        """Return the semantic cache key for a rendered prompt."""
+        return make_cache_key(
+            prompt_text=prompt,
+            system_prompt=self.system_prompt,
+            model_name=self.model_config.get_provider_string(),
+            temperature=self.temperature,
+            mode=self.model_config.mode,
+            max_completion_tokens=self.model_config.max_completion_tokens,
+        )
 
     def _estimate_input_tokens(
         self,
