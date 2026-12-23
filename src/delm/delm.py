@@ -5,6 +5,7 @@ from delm.utils.rate_limiter import BucketRateLimiter, NoOpRateLimiter
 """DELM extraction pipeline core module.
 """
 from datetime import datetime
+import json
 import logging
 from pathlib import Path
 import pandas as pd
@@ -27,6 +28,7 @@ from delm.constants import (
     SYSTEM_RANDOM_SEED,
     SYSTEM_CHUNK_ID_COLUMN,
     SYSTEM_ERRORS_COLUMN,
+    SYSTEM_DROPPED_VALUES_COLUMN,
     SYSTEM_LOG_FILE_SUFFIX,
 )
 from delm.strategies import SplitStrategy, RelevanceScorer
@@ -422,11 +424,22 @@ class DELM:
         num_chunks_processed = len(final_df[SYSTEM_CHUNK_ID_COLUMN].unique())
         num_chunks_with_errors = len(final_df[final_df[SYSTEM_ERRORS_COLUMN].notna()])
 
+        # Read from the results, so that batches from a resumed run are included
+        drop_reasons = [
+            d["reason"]
+            for cell in final_df[SYSTEM_DROPPED_VALUES_COLUMN].dropna()
+            for d in json.loads(cell)
+        ]
+        num_missing_required = drop_reasons.count("missing_required")
+
         log.info(
-            "LLM processing completed: %d chunks (%d with errors) from %d records",
+            "LLM processing completed: %d chunks (%d with errors) from %d records; "
+            "post-filter dropped %d values and found %d required fields empty",
             num_chunks_processed,
             num_chunks_with_errors,
             num_records_processed,
+            len(drop_reasons) - num_missing_required,
+            num_missing_required,
         )
 
         return final_df

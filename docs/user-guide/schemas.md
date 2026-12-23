@@ -204,9 +204,20 @@ Each `ExtractionVariable` can be configured with these arguments.
 
 | Argument | Type | Default | Description |
 |----------|------|---------|-------------|
-| `required` | boolean | `False` | Whether field must be present |
-| `allowed_values` | list | `None` | List of valid string values (enums) |
+| `required` | boolean | `False` | Whether the model must return a value (non-nullable in the response schema) |
+| `allowed_values` | list | `None` | Valid values matching `data_type`; sent to the model as an enum |
 | `validate_in_text` | boolean | `False` | Only extract if value literally appears in text |
+
+### Required Fields and Allowed Values
+
+Both settings are part of the response schema sent to the model, so providers that support structured output or guided decoding (e.g. `mode="json_schema"` against vLLM) can enforce them.
+
+- `allowed_values` becomes a JSON Schema `enum` (for list types, on each element). Entries must match `data_type`: strings for `string`/`date`, integers for `integer`, integers or floats for `number`, booleans for `boolean`. Anything else raises `ValueError` when the variable is created.
+- `required=True` makes the field non-nullable. A required list may still be empty, in which case the record or nested item is discarded.
+- A response that violates the schema (possible when the provider does not enforce it) fails the whole chunk: it is retried up to `max_retries` times and then reported in `delm_errors`.
+
+!!! warning "Give the model a way to report absence"
+    A required scalar field must be filled even when the text does not contain it, which can lead to invented values. If absence is possible, use `required=False`, or add an explicit option such as `"not_mentioned"` to `allowed_values`.
 
 ### Supported Data Types
 

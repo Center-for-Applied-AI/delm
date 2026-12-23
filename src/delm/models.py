@@ -7,6 +7,15 @@ Shared data models to avoid circular imports.
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional
 
+# bool is a subclass of int, so numeric types must exclude it explicitly
+_ALLOWED_VALUE_TYPES = {
+    "string": (str,),
+    "number": (int, float),
+    "integer": (int,),
+    "boolean": (bool,),
+    "date": (str,),
+}
+
 
 @dataclass
 class ExtractionVariable:
@@ -25,8 +34,9 @@ class ExtractionVariable:
             True: Will only return the schema container result if the variable is present.
             False: Will return the schema containing this variable even if the variable is missing.
         allowed_values: The allowed values for the variable.
-            List of strings (e.g., ["oil", "gas", "copper", "gold", "silver", "steel", "aluminum"]).
-            If provided, the variable must be one of these values.
+            Non-empty list matching ``data_type`` (e.g., ["oil", "gas"] for
+            "string", [1, 2, 3] for "integer"). For list types, each entry is an
+            allowed list element. Enforced as an enum in the response schema.
         validate_in_text: Whether to require the exact value of the variable appears in text.
     """
 
@@ -34,8 +44,31 @@ class ExtractionVariable:
     description: str
     data_type: str
     required: bool = False
-    allowed_values: Optional[List[str]] = None
+    allowed_values: Optional[List[Any]] = None
     validate_in_text: bool = False
+
+    def __post_init__(self) -> None:
+        if self.allowed_values is None:
+            return
+        if not isinstance(self.allowed_values, list) or not self.allowed_values:
+            raise ValueError(
+                f"allowed_values for variable '{self.name}' must be a non-empty list, "
+                f"got {self.allowed_values!r}"
+            )
+        base_type = self.data_type[1:-1] if self.is_list() else self.data_type
+        # Unknown data types are extracted as strings
+        expected = _ALLOWED_VALUE_TYPES.get(base_type, (str,))
+        mismatched = [
+            x
+            for x in self.allowed_values
+            if not isinstance(x, expected)
+            or (isinstance(x, bool) and bool not in expected)
+        ]
+        if mismatched:
+            raise ValueError(
+                f"allowed_values for variable '{self.name}' do not match data_type "
+                f"'{self.data_type}': {mismatched!r}"
+            )
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "ExtractionVariable":

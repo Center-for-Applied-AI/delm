@@ -19,6 +19,7 @@ When you call `delm.extract()`, you get a DataFrame with:
 | `delm_score` | Relevance score (if scorer was used) |
 | `delm_batch_id` | Batch number for processing |
 | `delm_errors` | Error messages (if extraction failed) |
+| `delm_dropped_values` | JSON list of values removed by the post-filter (empty if none) |
 | `delm_extracted_data_json` | JSON string of extracted data |
 
 **Example:**
@@ -28,7 +29,7 @@ results_df = delm.extract("data.csv")
 print(results_df.columns)
 # Output: ['id', 'company', 'text', 'delm_chunk_id', 'delm_record_id', 
 #          'delm_text_chunk', 'delm_score', 'delm_batch_id', 'delm_errors',
-#          'delm_extracted_data_json']
+#          'delm_dropped_values', 'delm_extracted_data_json']
 ```
 
 ### From `delm.get_extraction_results()`
@@ -39,6 +40,7 @@ This method only returns the **core extraction columns** (no original data, no `
 - `delm_batch_id`
 - `delm_text_chunk`
 - `delm_errors`
+- `delm_dropped_values`
 - `delm_extracted_data_json`
 
 **Use case**: When you've saved results to disk with `use_disk_storage=True` and want to reload just the extraction data later.
@@ -58,6 +60,23 @@ results_df = delm.extract("data.csv")  # Returns all columns
 # Later, reload just extraction data
 extraction_only = delm.get_extraction_results()  # Returns only DELM columns
 ```
+
+## Post-filtered Values
+
+After the model responds, DELM removes null-like words (`"none"`, `"null"`, `"unknown"`, `"n/a"`, `""`) from text fields that have no `allowed_values`, and values that fail `validate_in_text`. If that leaves a `required` field empty, or the model returns an empty list for a required list field, the whole record (or nested item) is discarded.
+
+Each removal is recorded in `delm_dropped_values`:
+
+```json
+[
+  {"field": "company", "reason": "null_word", "value": "unknown"},
+  {"field": "company", "reason": "missing_required", "value": null}
+]
+```
+
+`reason` is `null_word`, `validate_in_text`, or `missing_required`. In multiple schemas, `field` is prefixed with the sub-schema name (e.g. `products.name`). Totals are logged per batch and in the run summary.
+
+A value outside `allowed_values` is not post-filtered: the response fails validation and the error appears in `delm_errors`.
 
 ## Transforming Results with `explode_json_results()`
 

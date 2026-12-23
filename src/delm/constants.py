@@ -23,6 +23,9 @@ SYSTEM_CHUNK_ID_COLUMN = "delm_chunk_id"  # Column for internal chunk IDs
 SYSTEM_SCORE_COLUMN = "delm_score"  # Column for relevance scores
 SYSTEM_BATCH_ID_COLUMN = "delm_batch_id"  # Column for batch IDs
 SYSTEM_ERRORS_COLUMN = "delm_errors"  # Column for error messages
+SYSTEM_DROPPED_VALUES_COLUMN = (
+    "delm_dropped_values"  # Column for JSON list of values removed by the post-filter
+)
 
 # Data Storage Columns
 SYSTEM_EXTRACTED_DATA_JSON_COLUMN = (

@@ -24,8 +24,8 @@ variable = ExtractionVariable(
 | `name` | `str` | **required** | Field name (JSON key) |
 | `description` | `str` | **required** | Field description (used in prompt) |
 | `data_type` | `str` | **required** | Data type (see below) |
-| `required` | `bool` | `False` | If `True`, extraction fails if field is missing |
-| `allowed_values` | `List[str] \| None` | `None` | Restrict to specific values |
+| `required` | `bool` | `False` | If `True`, the field is non-nullable in the response schema, and results without it are discarded |
+| `allowed_values` | `list \| None` | `None` | Restrict to specific values matching `data_type`; sent to the model as an enum |
 | `validate_in_text` | `bool` | `False` | If `True`, extracted value must appear in text |
 
 ## Data Types
@@ -68,7 +68,7 @@ ExtractionVariable(
     name="transaction_id",
     description="Unique transaction identifier",
     data_type="string",
-    required=True  # Extraction fails if missing
+    required=True  # Model must return a value
 )
 ```
 
@@ -81,7 +81,16 @@ ExtractionVariable(
     data_type="string",
     allowed_values=["oil", "gas", "gold", "silver"]
 )
+
+ExtractionVariable(
+    name="rating",
+    description="Rating from 1 to 5",
+    data_type="integer",
+    allowed_values=[1, 2, 3, 4, 5]  # ["1", "2"] would raise ValueError
+)
 ```
+
+See [Required Fields and Allowed Values](../user-guide/schemas.md#required-fields-and-allowed-values) for how these are enforced.
 
 ### Text Validation
 

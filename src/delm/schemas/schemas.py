@@ -15,11 +15,12 @@ from __future__ import annotations
 # Imports
 ###############################################################################
 from dataclasses import dataclass
+import json
 import logging
 from abc import ABC, abstractmethod
 from enum import Enum
 from pathlib import Path
-from typing import Any, Union, Optional, Dict, List, Sequence, Type
+from typing import Any, Union, Optional, Dict, List, Literal, Sequence, Type
 
 from pydantic import BaseModel, Field
 import yaml
@@ -42,24 +43,79 @@ _Mapping: Dict[str, type] = {
 }
 
 
-def _ann_and_field(dtype: str, required: bool, desc: str):
+def _ann_and_field(
+    dtype: str,
+    required: bool,
+    desc: str,
+    allowed_values: Optional[List[Any]] = None,
+):
     """Return (<annotation>, <FieldInfo>, <is_list_flag>)."""
     is_list = dtype.startswith("[") and dtype.endswith("]")
     base_key = dtype[1:-1] if is_list else dtype
     py_base = _Mapping.get(base_key, str)
+    # Literal puts an enum in the JSON schema, which guided decoding can enforce.
+    # Casting keeps a "number" field with integer allowed_values typed as float.
+    item = (
+        py_base
+        if allowed_values is None
+        else Literal[tuple(map(py_base, allowed_values))]
+    )
+    ann = List[item] if is_list else item  # noqa: F821 – Forward ref ok
 
-    ann = List[py_base] if is_list else py_base  # noqa: F821 – Forward ref ok
-    # Always make fields Optional in Pydantic schema to accept None from LLM
-    # We'll handle "required" logic in our cleaning phase
-    ann = Optional[ann]
-
-    # --- build FieldInfo
-    # Always allow None values from LLM, handle required logic in cleaning
+    if required:
+        return ann, Field(..., description=desc), is_list
     if is_list:
         fld = Field(default_factory=list, description=desc)
     else:
         fld = Field(default=None, description=desc)
-    return ann, fld, is_list
+    return Optional[ann], fld, is_list
+
+
+def _filter_item(
+    variables: List[ExtractionVariable],
+    raw_item: Dict[str, Any],
+    text_lwr: str,
+    dropped: List[Dict[str, Any]],
+) -> Optional[Dict[str, Any]]:
+    """Post-filter one extracted record or nested item.
+
+    Every removed value, and every required field left empty, is appended to
+    ``dropped``. Returns None if any required field is left empty.
+    """
+    cleaned: Dict[str, Any] = {}
+    missing_required = False
+
+    for v in variables:
+        raw = raw_item.get(v.name)
+        items = raw if isinstance(raw, list) else [raw]
+        items = [i for i in items if i is not None]
+        kept = []
+        for i in items:
+            # With allowed_values, a null-like word is only possible if the user listed it
+            if (
+                v.allowed_values is None
+                and isinstance(i, str)
+                and i.lower() in LLM_NULL_WORDS_LOWERCASE
+            ):
+                reason = "null_word"
+            elif v.validate_in_text and not (
+                isinstance(i, str) and i.lower() in text_lwr
+            ):
+                reason = "validate_in_text"
+            else:
+                kept.append(i)
+                continue
+            log.debug("Post-filter dropped %r from '%s' (%s)", i, v.name, reason)
+            dropped.append({"field": v.name, "reason": reason, "value": i})
+
+        if v.required and not kept:
+            missing_required = True
+            dropped.append(
+                {"field": v.name, "reason": "missing_required", "value": None}
+            )
+        cleaned[v.name] = kept if v.is_list() else (kept[0] if kept else None)
+
+    return None if missing_required else cleaned
 
 
 def _validate_type_safe(val, data_type, path) -> bool:
@@ -136,13 +192,18 @@ class ExtractionSchema(ABC):
 
     @abstractmethod
     def validate_and_parse_response_to_dict(
-        self, response: BaseModel, text_chunk: str
+        self,
+        response: BaseModel,
+        text_chunk: str,
+        dropped: Optional[List[Dict[str, Any]]] = None,
     ) -> dict:
         """Validate and parse the response to a dictionary.
 
         Args:
             response: The response to validate and parse.
             text_chunk: The text chunk that was used to generate the response.
+            dropped: If given, receives one ``{"field", "reason", "value"}`` dict
+                per value removed by the post-filter and per required field left empty.
 
         Returns:
             A dictionary containing the extracted data. If the response is None, returns an empty dictionary.
@@ -193,7 +254,10 @@ class ExtractionSchema(ABC):
             if v.required:
                 s += " [REQUIRED]"
             if v.allowed_values:
-                allowed = ", ".join(f'"{x}"' for x in v.allowed_values)
+                # JSON literals, so that numbers and booleans are not shown as strings
+                allowed = ", ".join(
+                    json.dumps(x, ensure_ascii=False) for x in v.allowed_values
+                )
                 s += f" (allowed values: {allowed})"
             lines.append(s)
         return "\n".join(lines)
@@ -221,7 +285,9 @@ class SimpleSchema(ExtractionSchema):
         log.debug("Creating Pydantic schema for SimpleSchema")
         annotations, fields = {}, {}
         for v in self.variables:
-            ann, fld, _ = _ann_and_field(v.data_type, v.required, v.description)
+            ann, fld, _ = _ann_and_field(
+                v.data_type, v.required, v.description, v.allowed_values
+            )
             annotations[v.name] = ann
             fields[v.name] = fld
         log.debug(
@@ -247,49 +313,30 @@ class SimpleSchema(ExtractionSchema):
         )
 
     # ---- validation helpers ------------------------------------------------
-    def _clean(self, response: BaseModel, text_chunk: str) -> Optional[BaseModel]:
+    def _clean(
+        self,
+        response: BaseModel,
+        text_chunk: str,
+        dropped: List[Dict[str, Any]],
+    ) -> Optional[BaseModel]:
         """Clean and validate extraction response."""
-        instance_dict = response.model_dump()
-        cleaned: Dict[str, Any] = {}
-        text_lwr = text_chunk.lower()
-
-        for v in self.variables:
-            raw = instance_dict.get(v.name)
-            items = raw if isinstance(raw, list) else [raw]
-            items = [i for i in items if i is not None]
-
-            if "string" in v.data_type:
-                # Filter out NONE strings from LLM unless they're explicitly allowed
-                if v.allowed_values is None:
-                    nones_to_filter = LLM_NULL_WORDS_LOWERCASE
-                else:
-                    nones_to_filter = [
-                        i for i in LLM_NULL_WORDS_LOWERCASE if i not in v.allowed_values
-                    ]
-                if len(nones_to_filter) > 0:
-                    items = [i for i in items if i.lower() not in nones_to_filter]
-
-            if v.allowed_values:
-                items = [i for i in items if i in v.allowed_values]
-            if v.validate_in_text:
-                items = [
-                    i for i in items if isinstance(i, str) and i.lower() in text_lwr
-                ]
-            if v.required and not items:
-                return None  # whole response invalid
-            cleaned[v.name] = (
-                items if v.data_type.startswith("[") else (items[0] if items else None)
-            )
-
+        cleaned = _filter_item(
+            self.variables, response.model_dump(), text_chunk.lower(), dropped
+        )
+        if cleaned is None:
+            return None  # whole response invalid
         Schema = self.create_pydantic_schema()
         return Schema(**cleaned)
 
     # ---- public validate/parse --------------------------------------------
     def validate_and_parse_response_to_dict(
-        self, response: Any, text_chunk: str
+        self,
+        response: Any,
+        text_chunk: str,
+        dropped: Optional[List[Dict[str, Any]]] = None,
     ) -> dict:
         """Validate and parse response to dict."""
-        model = self._clean(response, text_chunk)
+        model = self._clean(response, text_chunk, [] if dropped is None else dropped)
         return {} if model is None else model.model_dump(mode="json")
 
     def is_valid_json_dict(self, data: Dict[str, Any], path: str = "root") -> bool:
@@ -361,7 +408,9 @@ class NestedSchema(ExtractionSchema):
 
         ann, flds = {}, {}
         for v in self.variables:
-            a, fld, _ = _ann_and_field(v.data_type, v.required, v.description)
+            a, fld, _ = _ann_and_field(
+                v.data_type, v.required, v.description, v.allowed_values
+            )
             ann[v.name] = a
             flds[v.name] = fld
         self._item_schema_cached = type(
@@ -407,48 +456,22 @@ class NestedSchema(ExtractionSchema):
         return prompt_template.format(text=text, variables=variables_text, context=ctx)
 
     # ---- validation --------------------------------------------------------
-    def _clean_item(
-        self, raw_item: Dict[str, Any], text_lwr: str
-    ) -> Optional[Dict[str, Any]]:
-        """Clean a single item."""
-        cleaned: Dict[str, Any] = {}
-        for v in self.variables:
-            val = raw_item.get(v.name)
-            items = val if isinstance(val, list) else [val]
-            items = [i for i in items if i is not None]
-
-            if "string" in v.data_type:
-                # Filter out NONE strings from LLM unless they're explicitly allowed
-                if v.allowed_values is None:
-                    nones_to_filter = LLM_NULL_WORDS_LOWERCASE
-                else:
-                    nones_to_filter = [
-                        i for i in LLM_NULL_WORDS_LOWERCASE if i not in v.allowed_values
-                    ]
-                if len(nones_to_filter) > 0:
-                    items = [i for i in items if i.lower() not in nones_to_filter]
-
-            if v.allowed_values:
-                items = [i for i in items if i in v.allowed_values]
-            if v.validate_in_text:
-                items = [
-                    i for i in items if isinstance(i, str) and i.lower() in text_lwr
-                ]
-            if v.required and not items:
-                return None
-            cleaned[v.name] = (
-                items if v.data_type.startswith("[") else (items[0] if items else None)
-            )
-        return cleaned
-
-    def _clean(self, response: BaseModel, text_chunk: str) -> Optional[BaseModel]:
+    def _clean(
+        self,
+        response: BaseModel,
+        text_chunk: str,
+        dropped: List[Dict[str, Any]],
+    ) -> Optional[BaseModel]:
         """Clean nested response."""
         items = getattr(response, self.container_name, [])
         text_lwr = text_chunk.lower()
         cleaned_items = [
             ci
             for itm in items
-            if (ci := self._clean_item(itm.model_dump(), text_lwr)) is not None
+            if (
+                ci := _filter_item(self.variables, itm.model_dump(), text_lwr, dropped)
+            )
+            is not None
         ]
         if not cleaned_items:
             return None
@@ -457,10 +480,13 @@ class NestedSchema(ExtractionSchema):
 
     # ---- public parse ------------------------------------------------------
     def validate_and_parse_response_to_dict(
-        self, response: Any, text_chunk: str
+        self,
+        response: Any,
+        text_chunk: str,
+        dropped: Optional[List[Dict[str, Any]]] = None,
     ) -> dict:
         """Validate and parse response to dict. Hot path - no debug logging."""
-        model = self._clean(response, text_chunk)
+        model = self._clean(response, text_chunk, [] if dropped is None else dropped)
         return {} if model is None else model.model_dump(mode="json")
 
     def is_valid_json_dict(
@@ -584,7 +610,10 @@ class MultipleSchema(ExtractionSchema):
 
     # ---- parse -------------------------------------------------------------
     def validate_and_parse_response_to_dict(
-        self, response: Any, text_chunk: str
+        self,
+        response: Any,
+        text_chunk: str,
+        dropped: Optional[List[Dict[str, Any]]] = None,
     ) -> dict:  # noqa: D401
         """Validate and parse response to dict. Hot path - no debug logging."""
         out: Dict[str, Any] = {}
@@ -592,7 +621,14 @@ class MultipleSchema(ExtractionSchema):
             sub_resp = (
                 getattr(response, name, None) if hasattr(response, name) else None
             )
-            val = sch.validate_and_parse_response_to_dict(sub_resp, text_chunk)
+            sub_dropped: List[Dict[str, Any]] = []
+            val = sch.validate_and_parse_response_to_dict(
+                sub_resp, text_chunk, sub_dropped
+            )
+            if dropped is not None:
+                dropped.extend(
+                    {**d, "field": f"{name}.{d['field']}"} for d in sub_dropped
+                )
             if (
                 getattr(sch, "schema_type", type(sch).__name__).lower()
                 == "nestedschema"

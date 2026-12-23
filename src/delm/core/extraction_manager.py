@@ -5,6 +5,7 @@ ExtractionManager - Handles LLM extraction and result parsing.
 import logging
 import json
 import os
+from collections import Counter
 from typing import Any, Optional, Dict, List
 
 import pandas as pd
@@ -24,6 +25,7 @@ from delm.constants import (
     SYSTEM_CHUNK_ID_COLUMN,
     SYSTEM_BATCH_ID_COLUMN,
     SYSTEM_ERRORS_COLUMN,
+    SYSTEM_DROPPED_VALUES_COLUMN,
     SYSTEM_EXTRACTED_DATA_JSON_COLUMN,
 )
 from delm.exceptions import InstructorError
@@ -619,6 +621,7 @@ class ExtractionManager:
 
         # Hot path - process all results without per-item logging
         data: List[pd.DataFrame] = []
+        drop_counts: Counter = Counter()
         for result, text_chunk, chunk_id in zip(results, text_chunks, text_chunk_ids):
             errors_json = json.dumps(result["errors"]) if result["errors"] else None
             extracted_data: Optional[BaseModel] = result["extracted_data"]
@@ -632,24 +635,37 @@ class ExtractionManager:
                             SYSTEM_CHUNK_COLUMN: text_chunk,
                             SYSTEM_EXTRACTED_DATA_JSON_COLUMN: None,
                             SYSTEM_ERRORS_COLUMN: errors_json,
+                            SYSTEM_DROPPED_VALUES_COLUMN: None,
                         }
                     ]
                 )
                 data.append(row_df)
             else:
+                dropped: List[Dict[str, Any]] = []
                 extracted_data_dict = (
                     self.extraction_schema.validate_and_parse_response_to_dict(
-                        extracted_data, str(text_chunk)
+                        extracted_data, str(text_chunk), dropped
                     )
                 )
+                drop_counts.update((d["field"], d["reason"]) for d in dropped)
                 row = {
                     SYSTEM_CHUNK_ID_COLUMN: chunk_id,
                     SYSTEM_BATCH_ID_COLUMN: batch_id,
                     SYSTEM_CHUNK_COLUMN: text_chunk,
                     SYSTEM_EXTRACTED_DATA_JSON_COLUMN: json.dumps(extracted_data_dict),
                     SYSTEM_ERRORS_COLUMN: errors_json,
+                    SYSTEM_DROPPED_VALUES_COLUMN: (
+                        json.dumps(dropped) if dropped else None
+                    ),
                 }
                 data.append(pd.DataFrame([row]))
+
+        if drop_counts:
+            log.warning(
+                "Batch %d post-filter removals by (field, reason): %s",
+                batch_id,
+                dict(drop_counts),
+            )
 
         # Outer join to preserve all columns in case there is a mismatch in the column sets.
         return (
