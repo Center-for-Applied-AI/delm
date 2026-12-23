@@ -20,8 +20,8 @@ delm = DELM(
     schema=schema,
     provider="openai",
     model="gpt-4o-mini",
-    splitting_strategy={"type": "paragraph"},
-    relevance_scorer={"type": "fuzzy", "target_phrases": ["quarterly earnings"]}
+    splitting_strategy={"type": "ParagraphSplit"},
+    relevance_scorer={"type": "FuzzyScorer", "keywords": ["quarterly earnings"]}
 )
 
 # Stage 1: Preprocess (slow - only run once)
@@ -38,11 +38,11 @@ Preprocess once, extract many times with different configurations.
 ```python
 # Step 1: Preprocess with first config (saves to disk)
 config1 = DELM(
-    schema=Schema.simple([ExtractionVariable(name="price", data_type="number")]),
+    schema=Schema.simple(variables_list=[ExtractionVariable(name="price", description="Price", data_type="number")]),
     provider="openai",
     model="gpt-4o-mini",
-    splitting_strategy={"type": "paragraph"},
-    relevance_scorer={"type": "keyword", "keywords": ["price", "cost"]},
+    splitting_strategy={"type": "ParagraphSplit"},
+    relevance_scorer={"type": "KeywordScorer", "keywords": ["price", "cost"]},
     use_disk_storage=True,
     experiment_path="experiments/run1"
 )
@@ -51,7 +51,7 @@ results1 = config1.process_via_llm()
 
 # Step 2: Use preprocessed data with different config
 config2 = DELM(
-    schema=Schema.simple([ExtractionVariable(name="revenue", data_type="number")]),
+    schema=Schema.simple(variables_list=[ExtractionVariable(name="revenue", description="Revenue", data_type="number")]),
     provider="anthropic",
     model="claude-3-5-sonnet-20241022",
     use_disk_storage=True,

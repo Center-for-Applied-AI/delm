@@ -42,7 +42,7 @@ Input data must not contain `delm_record_id`, `delm_chunk_id`, `delm_text_chunk`
 
 ### Reloading saved results
 
-With `use_disk_storage=True`, results (including your metadata columns) are saved in the experiment directory. `get_extraction_results()` reads them on the instance that ran the extraction; a new instance cannot be pointed at a completed experiment, so read the file directly in a later session:
+With `use_disk_storage=True`, results (including your metadata columns) are saved in the experiment directory. `get_extraction_results()` reads them, including from a new instance pointed at the same `experiment_path` in a later session. You can also read the file directly:
 
 ```python
 results_df = pd.read_feather("experiments/my_run/delm_data/extraction_result.feather")
@@ -78,10 +78,10 @@ from delm import DELM, Schema, ExtractionVariable
 from delm.utils.post_processing import explode_json_results
 
 # Define simple schema
-schema = Schema.simple([
-    ExtractionVariable(name="company", data_type="string"),
-    ExtractionVariable(name="price", data_type="number"),
-    ExtractionVariable(name="currency", data_type="string")
+schema = Schema.simple(variables_list=[
+    ExtractionVariable(name="company", description="Company", data_type="string"),
+    ExtractionVariable(name="price", description="Price", data_type="number"),
+    ExtractionVariable(name="currency", description="Currency", data_type="string")
 ])
 
 delm = DELM(schema=schema, provider="openai", model="gpt-4o-mini")
@@ -111,9 +111,9 @@ For nested schemas, each item in the list becomes its own row. Multiple items fr
 schema = Schema.nested(
     container_name="commodities",
     variables_list=[
-        ExtractionVariable(name="commodity", data_type="string"),
-        ExtractionVariable(name="price", data_type="number"),
-        ExtractionVariable(name="unit", data_type="string")
+        ExtractionVariable(name="commodity", description="Commodity", data_type="string"),
+        ExtractionVariable(name="price", description="Price", data_type="number"),
+        ExtractionVariable(name="unit", description="Unit", data_type="string")
     ]
 )
 
@@ -149,22 +149,22 @@ exploded = explode_json_results(results, schema)
 For multiple schemas, each sub-schema is exploded separately, and a `schema_name` column identifies which schema each row belongs to.
 
 ```python
-schema = Schema.multiple({
-    "commodities": Schema.nested(
+schema = Schema.multiple(
+    commodities=Schema.nested(
         container_name="items",
         variables_list=[
-            ExtractionVariable(name="name", data_type="string"),
-            ExtractionVariable(name="price", data_type="number")
+            ExtractionVariable(name="name", description="Name", data_type="string"),
+            ExtractionVariable(name="price", description="Price", data_type="number")
         ]
     ),
-    "companies": Schema.nested(
+    companies=Schema.nested(
         container_name="items",
         variables_list=[
-            ExtractionVariable(name="name", data_type="string"),
-            ExtractionVariable(name="sector", data_type="string")
+            ExtractionVariable(name="name", description="Name", data_type="string"),
+            ExtractionVariable(name="sector", description="Sector", data_type="string")
         ]
     )
-})
+)
 
 delm = DELM(schema=schema, provider="openai", model="gpt-4o-mini")
 results = delm.extract("data.csv")

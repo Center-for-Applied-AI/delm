@@ -129,6 +129,13 @@ class BaseExperimentManager(ABC):
         """
         pass
 
+    # Whether this instance saved the current results
+    wrote_results = False
+
+    def load_saved_results(self) -> Optional[pd.DataFrame]:
+        """Return results an earlier run left behind for resuming, if any."""
+        return None
+
     @abstractmethod
     def consolidate_batches(self) -> pd.DataFrame:
         """Consolidate all batch files into a single DataFrame and save as final result.
@@ -241,11 +248,6 @@ class DiskExperimentManager(BaseExperimentManager):
         d.mkdir(parents=True, exist_ok=True)
         return d
 
-    def is_experiment_completed(self) -> bool:
-        """Check if the experiment is completed by checking if the consolidated result file exists."""
-        result_file = self.data_dir / CONSOLIDATED_RESULT_FILE_NAME
-        return result_file.exists()
-
     def get_results(self) -> pd.DataFrame:
         """Get the consolidated results from the experiment directory.
 
@@ -263,6 +265,11 @@ class DiskExperimentManager(BaseExperimentManager):
             )
         log.debug(f"Reading consolidated result file: {result_file}")
         return pd.read_feather(result_file)
+
+    def load_saved_results(self) -> Optional[pd.DataFrame]:
+        if not (self.data_dir / CONSOLIDATED_RESULT_FILE_NAME).exists():
+            return None
+        return self.get_results()
 
     def initialize_experiment(self, delm_config: DELMConfig):
         """Validate and create experiment directory structure; write config file.
@@ -284,15 +291,6 @@ class DiskExperimentManager(BaseExperimentManager):
                 shutil.rmtree(experiment_dir_path)
                 log.info(f"Deleted and will recreate: {experiment_dir_path}")
             elif self.auto_checkpoint_and_resume_experiment:
-                # Check if experiment already completed
-                if self.is_experiment_completed():
-                    log.error(f"Experiment already completed: {experiment_dir_path}")
-                    raise ExperimentManagementError(
-                        """Experiment exists and is already completed. 
-                        To proceed, set overwrite_experiment=True to 
-                        overwrite the existing experiment, or use a different 
-                        experiment path."""
-                    )
                 # Verify result-defining settings match before resuming
                 log.debug(
                     f"Verifying existing experiment config (from {experiment_dir_path}) matches current config"
@@ -305,7 +303,7 @@ class DiskExperimentManager(BaseExperimentManager):
                     (
                         f"\nExperiment directory already exists. To proceed, choose one of the following:\n"
                         f"  - Set overwrite_experiment=True to overwrite the existing experiment.\n"
-                        f"  - Set auto_checkpoint_and_resume_experiment=True to resume (if config/schema match, previous experiment was checkpointed, and previous run did not complete).\n"
+                        f"  - Set auto_checkpoint_and_resume_experiment=True to resume (if config/schema match).\n"
                     ),
                     {
                         "experiment_path": self.experiment_path,
@@ -619,6 +617,7 @@ class DiskExperimentManager(BaseExperimentManager):
         )
         result_path = self.data_dir / CONSOLIDATED_RESULT_FILE_NAME
         df.to_feather(result_path, compression="zstd")
+        self.wrote_results = True
         log.info(f"Saved extracted data to: {result_path}")
         return result_path
 

@@ -52,6 +52,7 @@ To measure how much outputs vary, use [`measure_stability()`](../reference/stabi
 ```python
 # Same inputs = same cached result (even with temperature > 0)
 delm = DELM(
+    schema=schema,
     # ...
     temperature=0.7,
     cache_backend="sqlite"  # Enabled
@@ -61,6 +62,7 @@ results2 = delm.extract("data.txt")  # Second call: returns cached result
 
 # To get different results, disable cache
 delm_no_cache = DELM(
+    schema=schema,
     # ...
     temperature=0.7,
     cache_backend=None  # Disabled
@@ -75,6 +77,7 @@ DELM supports multiple cache backends, each with different performance character
 
 ```python
 delm = DELM(
+    schema=schema,
     # ...
     cache_backend="sqlite",
     cache_path=".delm/cache",
@@ -89,6 +92,7 @@ delm = DELM(
 
 ```python
 delm = DELM(
+    schema=schema,
     # ...
     cache_backend="lmdb",
     cache_path=".delm/cache",
@@ -104,6 +108,7 @@ delm = DELM(
 
 ```python
 delm = DELM(
+    schema=schema,
     # ...
     cache_backend="filesystem",
     cache_path=".delm/cache",
@@ -119,6 +124,7 @@ delm = DELM(
 
 ```python
 delm = DELM(
+    schema=schema,
     # ...
     cache_backend="sqlite",
     cache_path=".delm/cache",
@@ -130,6 +136,7 @@ delm = DELM(
 
 ```python
 delm = DELM(
+    schema=schema,
     # ...
     cache_backend=None  # Disable caching
 )
@@ -151,6 +158,7 @@ The cache automatically prunes old entries when it exceeds `cache_max_size_mb`:
 
 ```python
 delm = DELM(
+    schema=schema,
     # ...
     cache_max_size_mb=512  # Maximum cache size in megabytes
 )
@@ -161,12 +169,14 @@ delm = DELM(
 ```python
 # Relative path (default)
 delm = DELM(
+    schema=schema,
     # ...
     cache_path=".delm/cache"
 )
 
 # Absolute path
 delm = DELM(
+    schema=schema,
     # ...
     cache_path="/shared/cache/delm_cache"
 )
@@ -179,12 +189,14 @@ You can share caches between experiments by using the same path:
 ```python
 # Experiment 1
 delm1 = DELM(
+    schema=schema,
     # ...
     cache_path=".delm/shared_cache"
 )
 
 # Experiment 2 (shares cache with experiment 1)
 delm2 = DELM(
+    schema=schema,
     # ...
     cache_path=".delm/shared_cache"  # Same path = shared cache
 )

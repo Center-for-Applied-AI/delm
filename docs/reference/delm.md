@@ -181,8 +181,9 @@ cost_summary = delm.get_cost_summary() -> dict
 - `input_tokens` (int)
 - `output_tokens` (int)
 - `total_cost` (float)
-- `cached_tokens` (int)
-- `cached_cost` (float)
+- `batch_input_tokens`, `batch_output_tokens` (int): tokens billed at the Batch API price
+- `provider`, `model`
+- `model_input_cost_per_1M_tokens`, `model_output_cost_per_1M_tokens` (float)
 
 **Raises:** `ValueError` if `track_cost=False`
 
@@ -212,13 +213,13 @@ Create DELM instance from configuration object or file.
 ```python
 delm = DELM.from_config(
     config: str | Path | DELMConfig,
-    **overrides
+    **experiment_and_logging_settings
 ) -> DELM
 ```
 
 **Parameters:**
 - `config`: Config object or path to YAML
-- `**overrides`: Override specific parameters (same as constructor)
+- `**experiment_and_logging_settings`: `use_disk_storage`, `experiment_path`, `overwrite_experiment`, `auto_checkpoint_and_resume_experiment` and the logging settings. Extraction settings come from `config` and cannot be overridden here.
 
 **Returns:** DELM instance
 

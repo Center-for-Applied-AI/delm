@@ -342,19 +342,6 @@ class TestDiskExperimentManagerComprehensive:
         assert data_dir.exists()
         assert cache_dir.exists()
 
-    def test_is_experiment_completed_false(self):
-        """Test is_experiment_completed when experiment is not completed."""
-        assert self.manager.is_experiment_completed() is False
-
-    def test_is_experiment_completed_true(self):
-        """Test is_experiment_completed when experiment is completed."""
-        # Create the result file
-        result_file = self.manager.data_dir / CONSOLIDATED_RESULT_FILE_NAME
-        result_file.parent.mkdir(parents=True, exist_ok=True)
-        pd.DataFrame({"test": [1]}).to_feather(result_file)
-
-        assert self.manager.is_experiment_completed() is True
-
     def test_get_results_file_not_found(self):
         """Test get_results when file doesn't exist."""
         with pytest.raises(
@@ -414,22 +401,13 @@ class TestDiskExperimentManagerComprehensive:
         assert self.manager.config_dir.exists()
 
     def test_initialize_experiment_existing_completed(self):
-        """Test initializing experiment when existing experiment is completed."""
-        # Create completed experiment
-        self.manager.experiment_dir.mkdir(parents=True, exist_ok=True)
-        result_file = self.manager.data_dir / CONSOLIDATED_RESULT_FILE_NAME
-        result_file.parent.mkdir(parents=True, exist_ok=True)
-        pd.DataFrame({"test": [1]}).to_feather(result_file)
+        """A completed experiment can be reopened and its results read."""
+        self.manager.initialize_experiment(_config())
+        self.manager.save_extracted_data(pd.DataFrame({"test": [1]}))
 
-        config = Mock()
-        config.to_serialized_config_dict.return_value = {"test": "config"}
-        config.to_serialized_schema_spec_dict.return_value = {"test": "schema"}
+        self.manager.initialize_experiment(_config())
 
-        with pytest.raises(
-            ExperimentManagementError,
-            match="Experiment exists and is already completed",
-        ):
-            self.manager.initialize_experiment(config)
+        assert self.manager.get_results()["test"].tolist() == [1]
 
     def test_resume_allows_operational_changes(self, caplog, monkeypatch):
         """Operational settings may change; the saved config records the new values."""

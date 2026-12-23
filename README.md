@@ -85,8 +85,8 @@ Extract key-value pairs from text:
 ```python
 schema = Schema.simple(
     variables_list=[
-        ExtractionVariable(name="author", data_type="string"),
-        ExtractionVariable(name="date", data_type="date"),
+        ExtractionVariable(name="author", description="Author", data_type="string"),
+        ExtractionVariable(name="date", description="Date", data_type="date"),
     ]
 )
 ```
@@ -98,9 +98,9 @@ Extract lists of structured objects:
 schema = Schema.nested(
     container_name="products",
     variables_list=[
-        ExtractionVariable(name="name", data_type="string"),
-        ExtractionVariable(name="price", data_type="number"),
-        ExtractionVariable(name="features", data_type="[string]"),
+        ExtractionVariable(name="name", description="Name", data_type="string"),
+        ExtractionVariable(name="price", description="Price", data_type="number"),
+        ExtractionVariable(name="features", description="Features", data_type="[string]"),
     ]
 )
 ```
@@ -109,16 +109,16 @@ schema = Schema.nested(
 Extract multiple different schemas simultaneously:
 
 ```python
-schema = Schema.multiple({
-    "companies": Schema.nested(
-        container_name="companies",
-        variables_list=[...],
+schema = Schema.multiple(
+    companies=Schema.nested(
+        "companies",
+        ExtractionVariable("name", "Company name", "string"),
     ),
-    "products": Schema.nested(
-        container_name="products",
-        variables_list=[...],
+    products=Schema.nested(
+        "products",
+        ExtractionVariable("name", "Product name", "string"),
     ),
-})
+)
 ```
 
 ## Supported Data Types

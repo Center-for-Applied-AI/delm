@@ -15,7 +15,7 @@ schema = Schema.simple(
 )
 
 # Or with list:
-variables = [...]
+variables = [ExtractionVariable("company", "Company name", "string")]
 schema = Schema.simple(variables_list=variables)
 ```
 
@@ -47,8 +47,12 @@ schema = Schema.nested(
 Extract multiple independent structures from the same text.
 
 ```python
-products_schema = Schema.nested("products", ...)
-companies_schema = Schema.simple(...)
+products_schema = Schema.nested(
+    "products", ExtractionVariable("name", "Product name", "string")
+)
+companies_schema = Schema.simple(
+    ExtractionVariable("industry", "Industry", "string")
+)
 
 schema = Schema.multiple(
     products=products_schema,

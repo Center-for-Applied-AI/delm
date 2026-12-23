@@ -132,7 +132,8 @@ def test_resumed_results_keep_metadata(llm_calls, tmp_path):
     resumed.process_via_llm()
     results = resumed.get_extraction_results()
 
-    assert llm_calls == ["two", "three"]
+    # "one" is sent again because the stub fails every request
+    assert llm_calls == ["one", "two", "three"]
     assert results["delm_text_chunk"].tolist() == ["one", "two", "three"]
     assert results["company"].tolist() == ["Acme", "Acme", "Globex"]
 

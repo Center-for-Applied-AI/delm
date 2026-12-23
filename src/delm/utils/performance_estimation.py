@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import logging
 import json
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Dict, Union, Optional
 import pandas as pd
@@ -296,126 +297,146 @@ def _make_hashable(val: Any) -> Any:
     return val
 
 
-def _build_required_map(
-    schema: ExtractionSchema, parent: list[str] | None = None
-) -> dict[str, bool]:
-    """Build a map of required fields.
+def _calculate_confusion_matrix_counts(
+    t_values: Counter, p_values: Counter
+) -> Counter:
+    """Calculate confusion matrix counts from true and predicted values.
 
     Args:
-        schema: The schema to build the map from.
-        parent: The parent path.
+        t_values: The true values.
+        p_values: The predicted values.
 
     Returns:
-        A map of required fields.
+        A counter with tp, fp, fn counts.
     """
-    parent = parent or []
-    req_map: dict[str, bool] = {}
-    stype = getattr(schema, "schema_type", type(schema).__name__).lower()
-    if stype == "simpleschema":
-        for var in schema.variables:
-            req_map[".".join(parent + [var.name])] = getattr(var, "required", False)
-    elif stype == "nestedschema":
-        cont = schema.container_name
-        for var in schema.variables:
-            path = parent + [cont, var.name]
-            req_map[".".join(path)] = getattr(var, "required", False)
-    elif stype == "multipleschema":
-        for name, sub in schema.schemas.items():
-            req_map.update(_build_required_map(sub, parent + [name]))
-    return req_map
+    return Counter(
+        tp=sum((t_values & p_values).values()),
+        fp=sum((p_values - t_values).values()),
+        fn=sum((t_values - p_values).values()),
+    )
 
 
-def _calculate_confusion_matrix_counts(t_set: set, p_set: set) -> dict[str, int]:
-    """Calculate confusion matrix counts from true and predicted sets.
+def _value_set(val: Any) -> Counter:
+    """Return the distinct values of a scalar or list field."""
+    values = val if isinstance(val, list) else [val]
+    return Counter({_make_hashable(v) for v in values} - {None})
 
-    Args:
-        t_set: Set of true values.
-        p_set: Set of predicted values.
 
-    Returns:
-        Dictionary with tp, fp, fn counts.
+def _pair_items(
+    true_items: list[dict], pred_items: list[dict], fields: list[str]
+) -> list[tuple[dict, dict]]:
+    """Pair true and predicted items that describe the same thing.
+
+    Pairs sharing earlier fields win, so the first schema variable acts as the
+    item's identifier. Items with no partner are paired with an empty item, which
+    counts their values as missed or invented.
     """
-    tp = len(t_set & p_set)
-    fp = len(p_set - t_set)
-    fn = len(t_set - p_set)
-    return {"tp": tp, "fp": fp, "fn": fn}
+    candidates = []
+    for i, t in enumerate(true_items):
+        for j, p in enumerate(pred_items):
+            matches = tuple(
+                not _is_missing(t.get(f))
+                and _make_hashable(t.get(f)) == _make_hashable(p.get(f))
+                for f in fields
+            )
+            if any(matches):
+                candidates.append((matches, i, j))
+    candidates.sort(key=lambda c: c[0], reverse=True)
+
+    pairs, used_true, used_pred = [], set(), set()
+    for _, i, j in candidates:
+        if i not in used_true and j not in used_pred:
+            pairs.append((true_items[i], pred_items[j]))
+            used_true.add(i)
+            used_pred.add(j)
+    pairs += [(t, {}) for i, t in enumerate(true_items) if i not in used_true]
+    pairs += [({}, p) for j, p in enumerate(pred_items) if j not in used_pred]
+    return pairs
+
+
+def _score_items(
+    true_items: list[dict],
+    pred_items: list[dict],
+    fields: list[str],
+    path: str,
+) -> dict[str, Counter]:
+    """Score whole items under ``path`` and each field between paired items."""
+    results = {
+        path: _calculate_confusion_matrix_counts(
+            Counter(json.dumps(d, sort_keys=True) for d in true_items),
+            Counter(json.dumps(d, sort_keys=True) for d in pred_items),
+        )
+    }
+    for true_item, pred_item in _pair_items(true_items, pred_items, fields):
+        for field in fields:
+            # A list-valued field of an item is compared as one value
+            counts = _calculate_confusion_matrix_counts(
+                Counter({_make_hashable(true_item.get(field))} - {None}),
+                Counter({_make_hashable(pred_item.get(field))} - {None}),
+            )
+            if any(counts.values()):
+                results.setdefault(f"{path}.{field}", Counter()).update(counts)
+    return results
 
 
 def _all_levels_precision_recall(
     y_true: Any,
     y_pred: Any,
-    required_map: dict[str, bool],
-    key: Optional[str] = None,
-    path: list[str] | None = None,
-) -> dict[str, dict[str, Union[int, float]]]:
-    """Calculate precision/recall for a given field.
+    item_fields: dict[str, list[str]],
+    path: tuple[str, ...] = (),
+) -> dict[str, Counter]:
+    """Calculate confusion matrix counts for every field of one record.
+
+    A field is scored when either side has a value, so values predicted where
+    there are none count against precision.
 
     Args:
         y_true: The true value.
         y_pred: The predicted value.
-        required_map: The map of required fields.
-        key: The key to calculate precision/recall for.
-        path: The path to the field.
+        item_fields: Variable names of each list of items, keyed by its path.
+        path: The path to the value.
 
     Returns:
-        A dictionary of metrics for the field: ["precision", "recall", "tp", "fp", "fn"].
+        Counts of tp, fp and fn per field path.
     """
-    path = path or []
-    results: dict[str, dict[str, Union[int, float]]] = {}
-    if isinstance(y_true, dict) and isinstance(y_pred, dict):
-        keys = sorted(set(y_true) | set(y_pred))
-        for k in keys:
-            sub_path = path + [k]
-            t_val, p_val = y_true.get(k), y_pred.get(k)
-            pstr = ".".join(sub_path)
-            required = required_map.get(pstr, False)
-            if not any(isinstance(v, (dict, list)) for v in (t_val, p_val)):
-                if required or not _is_missing(t_val):
-                    t_set = {_make_hashable(t_val)} - {None}
-                    p_set = {_make_hashable(p_val)} - {None}
-                    results[pstr] = _calculate_confusion_matrix_counts(t_set, p_set)
+    if isinstance(y_true, dict) or isinstance(y_pred, dict):
+        true_dict, pred_dict = y_true or {}, y_pred or {}
+        results: dict[str, Counter] = {}
+        for key in sorted(set(true_dict) | set(pred_dict)):
             results.update(
-                _all_levels_precision_recall(t_val, p_val, required_map, k, sub_path)
+                _all_levels_precision_recall(
+                    true_dict.get(key),
+                    pred_dict.get(key),
+                    item_fields,
+                    path + (key,),
+                )
             )
         return results
-    if isinstance(y_true, list) and isinstance(y_pred, list):
-        true_dicts = [d for d in y_true if isinstance(d, dict)]
-        pred_dicts = [d for d in y_pred if isinstance(d, dict)]
-        path_str = ".".join(path) if path else "root"
-        required = required_map.get(path_str, False)
-        if true_dicts or pred_dicts:
-            if required or true_dicts:
-                t_set = {json.dumps(d, sort_keys=True) for d in true_dicts}
-                p_set = {json.dumps(d, sort_keys=True) for d in pred_dicts}
-                results[path_str] = _calculate_confusion_matrix_counts(t_set, p_set)
-            key_union = {k for d in true_dicts + pred_dicts for k in d}
-            for k in key_union:
-                sub_path = path + [k]
-                pstr = ".".join(sub_path)
-                required = required_map.get(pstr, True)
-                t_vals = {_make_hashable(d.get(k)) for d in true_dicts if k in d} - {
-                    None
-                }
-                p_vals = {_make_hashable(d.get(k)) for d in pred_dicts if k in d} - {
-                    None
-                }
-                if required or t_vals:
-                    results[pstr] = _calculate_confusion_matrix_counts(t_vals, p_vals)
-                t_nested = [d.get(k) for d in true_dicts if k in d]
-                p_nested = [d.get(k) for d in pred_dicts if k in d]
-                if any(isinstance(v, (dict, list)) for v in t_nested + p_nested):
-                    results.update(
-                        _all_levels_precision_recall(
-                            t_nested, p_nested, required_map, k, sub_path
-                        )
-                    )
-            return results
-        if required or y_true:
-            t_set = {_make_hashable(v) for v in y_true} - {None}
-            p_set = {_make_hashable(v) for v in y_pred} - {None}
-            results[path_str] = _calculate_confusion_matrix_counts(t_set, p_set)
-        return results
-    return results
+
+    name = ".".join(path) or "root"
+    if name in item_fields:
+        true_items, pred_items = y_true or [], y_pred or []
+        if not (true_items or pred_items):
+            return {}
+        return _score_items(true_items, pred_items, item_fields[name], name)
+
+    counts = _calculate_confusion_matrix_counts(_value_set(y_true), _value_set(y_pred))
+    return {name: counts} if any(counts.values()) else {}
+
+
+def _item_fields(schema: ExtractionSchema) -> dict[str, list[str]]:
+    """Map the path of each list of items to its variable names, in schema order."""
+    stype = getattr(schema, "schema_type", type(schema).__name__).lower()
+    if stype == "nestedschema":
+        return {schema.container_name: [v.name for v in schema.variables]}
+    if stype == "multipleschema":
+        # Merged records hold a nested sub-schema's items directly under its name
+        return {
+            name: [v.name for v in sub.variables]
+            for name, sub in schema.schemas.items()
+            if getattr(sub, "container_name", None) is not None
+        }
+    return {}
 
 
 def _aggregate_performance_metrics_across_records(
@@ -424,17 +445,14 @@ def _aggregate_performance_metrics_across_records(
     schema: ExtractionSchema,
 ) -> dict[str, dict[str, float]]:
     log.debug("Aggregating performance metrics across %d records", len(expected_list))
-    required_map = _build_required_map(schema)
-    log.debug("Built required map with %d fields", len(required_map))
-
-    from collections import defaultdict
+    item_fields = _item_fields(schema)
 
     agg = defaultdict(lambda: {"tp": 0, "fp": 0, "fn": 0})
 
     for i, (y_true, y_pred) in enumerate(zip(expected_list, predicted_list)):
         if i % 100 == 0:  # Log progress every 100 records
             log.debug("Processing record %d/%d for metrics", i + 1, len(expected_list))
-        rec_metrics = _all_levels_precision_recall(y_true, y_pred, required_map)
+        rec_metrics = _all_levels_precision_recall(y_true, y_pred, item_fields)
         for field, m in rec_metrics.items():
             agg[field]["tp"] += m["tp"]
             agg[field]["fp"] += m["fp"]

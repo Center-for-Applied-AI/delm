@@ -532,6 +532,7 @@ class DELM:
 
         log.debug("Saving extracted data to experiment manager")
         self.experiment_manager.save_extracted_data(final_df)
+        self.experiment_manager.cleanup_batch_checkpoints()
 
         # get unique record ids
         num_records_processed = len(final_df[SYSTEM_RECORD_ID_COLUMN].unique())

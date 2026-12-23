@@ -68,7 +68,7 @@ expected_df = pd.read_csv("data/human_labels.csv")
 # Columns: id, expected_extraction (as JSON string or dict)
 
 # 3. Define your schema
-schema = Schema.simple([
+schema = Schema.simple(variables_list=[
     ExtractionVariable(
         name="price",
         description="Price value mentioned",
@@ -130,7 +130,7 @@ expected_df = pd.DataFrame({
 })
 
 # 2. Define schema and DELM config
-schema = Schema.simple([
+schema = Schema.simple(variables_list=[
     ExtractionVariable(name="price", description="Price value", data_type="number"),
     ExtractionVariable(name="currency", description="Currency", data_type="string"),
     ExtractionVariable(name="commodity", description="Commodity type", data_type="string")

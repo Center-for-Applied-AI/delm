@@ -5,6 +5,8 @@ Text chunking strategies for preprocessing.
 ## Base Class
 
 ```python
+from typing import List
+
 from delm.strategies import SplitStrategy
 
 class CustomSplitter(SplitStrategy):
@@ -13,7 +15,7 @@ class CustomSplitter(SplitStrategy):
         return chunks
     
     def to_dict(self) -> dict:
-        return {"type": "CustomSplitter", ...}
+        return {"type": "CustomSplitter"}
     
     @classmethod
     def from_dict(cls, data: dict) -> "CustomSplitter":
@@ -38,7 +40,7 @@ from delm import DELM
 
 delm = DELM(
     schema=schema,
-    splitting_strategy={"type": "paragraph"}
+    splitting_strategy={"type": "ParagraphSplit"}
 )
 ```
 
@@ -54,7 +56,7 @@ Split into sliding windows of N sentences.
 delm = DELM(
     schema=schema,
     splitting_strategy={
-        "type": "fixed_window",
+        "type": "FixedWindowSplit",
         "window": 5,    # 5 sentences per chunk
         "stride": 3     # Move 3 sentences (overlap = window - stride)
     }
@@ -84,7 +86,7 @@ Split by custom regex pattern.
 delm = DELM(
     schema=schema,
     splitting_strategy={
-        "type": "regex",
+        "type": "RegexSplit",
         "pattern": r"\n\s*---\s*\n"  # Split by "---" separator
     }
 )
@@ -116,6 +118,6 @@ Access all available splitters:
 from delm.strategies import SPLITTER_REGISTRY
 
 print(SPLITTER_REGISTRY.keys())
-# dict_keys(['paragraph', 'fixed_window', 'regex', ...])
+# dict_keys(['ParagraphSplit', 'FixedWindowSplit', 'RegexSplit'])
 ```
 

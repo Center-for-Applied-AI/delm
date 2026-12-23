@@ -13,7 +13,7 @@ config = DELMConfig(
     schema=schema,
     provider="openai",
     model="gpt-4o-mini",
-    **kwargs
+    # ... any other DELM constructor argument
 )
 ```
 
@@ -31,22 +31,21 @@ config = DELMConfig.from_yaml("config.yaml")
 
 ---
 
-#### to_yaml()
-
-Save configuration to YAML file.
-
-```python
-config.to_yaml("config.yaml")
-```
-
----
-
 #### to_dict()
 
 Convert to dictionary.
 
 ```python
 config_dict = config.to_dict()
+```
+
+To save a config to a file, write this dictionary as YAML. `from_yaml()` reads it back:
+
+```python
+import yaml
+
+with open("config.yaml", "w") as f:
+    yaml.safe_dump(config.to_dict(), f, sort_keys=False)
 ```
 
 ---
@@ -93,19 +92,21 @@ Data loading and preprocessing settings.
 Caching settings.
 
 **Attributes:**
-- `backend` (`"sqlite"`, `"lmdb"`, `"json"`)
+- `backend` (`"sqlite"`, `"lmdb"`, `"filesystem"`, or `None`)
 - `path`, `max_size_mb`, `synchronous`
 
 ## Example
 
 ```python
+import yaml
 from delm import DELM, DELMConfig
 
 # Create and save config
 delm = DELM(schema=schema, model="gpt-4o-mini")
-delm.config.to_yaml("experiment_config.yaml")
+with open("experiment_config.yaml", "w") as f:
+    yaml.safe_dump(delm.config.to_dict(), f, sort_keys=False)
 
 # Load and reuse config
 config = DELMConfig.from_yaml("experiment_config.yaml")
-delm2 = DELM.from_config(config, model="claude-3-5-sonnet-20241022")  # Override model
+delm2 = DELM.from_config(config)
 ```

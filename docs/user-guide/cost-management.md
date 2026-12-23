@@ -20,6 +20,7 @@ from delm.utils.cost_estimation import estimate_input_token_cost
 
 # 1. Configure your pipeline
 delm = DELM(
+    schema=schema,
     # ... provider/model ...
     model_input_cost_per_1M_tokens=0.15,  # Custom pricing
     splitting_strategy={"type": "ParagraphSplit"}
@@ -68,6 +69,7 @@ from delm.utils.cost_estimation import estimate_total_cost
 
 # 1. Configure your pipeline with custom pricing
 delm = DELM(
+    schema=schema,
     # ... provider/model ...
     model_input_cost_per_1M_tokens=0.15,
     model_output_cost_per_1M_tokens=0.60
@@ -95,6 +97,7 @@ Before dispatching each request, DELM reserves its worst-case cost (input tokens
 from delm import DELM
 
 delm = DELM(
+    schema=schema,
     # ... other args ...
     track_cost=True,
     max_budget=50.0  # Stop processing if cost exceeds $50.00

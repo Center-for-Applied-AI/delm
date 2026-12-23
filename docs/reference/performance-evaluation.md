@@ -89,6 +89,12 @@ for field, scores in metrics.items():
 comparison[comparison["extracted_dict"] != comparison["expected_dict"]]
 ```
 
+## How Fields Are Scored
+
+A field is scored whenever the expected or the extracted value is present, so a value invented where there is none counts as a false positive.
+
+For nested schemas, the container row (e.g. `books`) counts items that match exactly. Field rows (e.g. `books.price`) first pair each expected item with the extracted item that shares the earliest matching variable, then compare the pair field by field. **Put the variable that identifies an item first in the schema**, such as a name or title. Items with no partner count as missed or invented.
+
 ## Matching Records
 
 ### For DataFrames with IDs
@@ -106,7 +112,7 @@ Use `delm_file_name` (automatically generated):
 ```python
 expected_df = pd.DataFrame({
     "delm_file_name": ["doc1.pdf", "doc2.pdf"],
-    "expected_extraction": [...]
+    "expected_extraction": [{"price": 10.5}, {"price": 20.0}]
 })
 
 estimate_performance(

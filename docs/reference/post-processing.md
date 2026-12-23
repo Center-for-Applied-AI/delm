@@ -29,7 +29,7 @@ exploded_df = explode_json_results(
 
 Each record becomes one row with columns for each variable.
 
-```python
+```text
 # Input
 delm_file_name | delm_extracted_data_json
 "doc1.txt"     | {"company": "Apple", "price": 150.0}
@@ -43,7 +43,7 @@ delm_file_name | company  | price
 
 Each item in the container list becomes its own row.
 
-```python
+```text
 # Input
 delm_file_name | delm_extracted_data_json
 "doc1.txt"     | {"products": [{"name": "Widget", "price": 10.0}, {"name": "Gadget", "price": 20.0}]}
@@ -58,7 +58,7 @@ delm_file_name | name      | price
 
 Each sub-schema is exploded separately with `schema_name` column.
 
-```python
+```text
 # Input
 delm_file_name | delm_extracted_data_json
 "doc1.txt"     | {"products": [...], "companies": {...}}
@@ -92,7 +92,7 @@ schema = Schema.nested(
 )
 
 delm = DELM(schema=schema, provider="openai", model="gpt-4o-mini")
-results = delm.extract("data.csv")
+results = delm.extract("documents/")  # text files, so rows have delm_file_name
 
 # Flatten nested results
 exploded = explode_json_results(results, schema)
@@ -121,13 +121,20 @@ merged_json = merge_jsons_for_record(
 **Example:**
 
 ```python
+from delm.utils.post_processing import merge_jsons_for_record
+
+schema = Schema.simple(
+    ExtractionVariable("price", "Price", "number"),
+    ExtractionVariable("tags", "Tags", "[string]"),
+)
+
 jsons = [
     {"price": 10.0, "tags": ["tech"]},
     {"price": 10.0, "tags": ["gadgets"]},
     {"price": 15.0, "tags": ["home"]}
 ]
 
-merged = merge_jsons_for_record(jsons, schema)
+merged = merge_jsons_for_record(jsons, schema.schema)
 # {"price": 10.0, "tags": ["tech", "gadgets", "home"]}
 # price: 10.0 wins (2 votes vs 1)
 # tags: all concatenated

@@ -102,6 +102,7 @@ from delm.strategies import FixedWindowSplit, KeywordScorer
 
 # 1. Initialize DELM with strategies
 delm = DELM(
+    schema=schema,
     # ... provider/model args ...
     splitting_strategy=FixedWindowSplit(window=10, stride=2),
     relevance_scorer=KeywordScorer(keywords=["price", "cost"]),
@@ -144,6 +145,7 @@ SPLITTER_REGISTRY["SentenceSplitter"] = SentenceSplitter
 
 # 2. Pass instance to DELM
 delm = DELM(
+    schema=schema,
     # ...
     splitting_strategy=SentenceSplitter()
 )
@@ -175,6 +177,7 @@ SCORER_REGISTRY["LengthScorer"] = LengthScorer
 
 # 2. Pass instance to DELM
 delm = DELM(
+    schema=schema,
     # ...
     relevance_scorer=LengthScorer(),
     score_filter="delm_score > 0.5"

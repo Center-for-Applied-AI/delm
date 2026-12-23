@@ -33,7 +33,7 @@ if status["ready"]:
     print(delm.get_cost_summary())
 ```
 
-`retrieve_batch_results()` returns the same DataFrame as `extract()`. Keep it or write it out: as with `extract()`, a completed experiment cannot be reopened.
+`retrieve_batch_results()` returns the same DataFrame as `extract()`. A later process can read the saved results with `get_extraction_results()`.
 
 !!! warning
     Do not set `overwrite_experiment=True` in a script you will re-run to collect a job. It deletes the batch IDs, while the batches keep running and are still billed.
@@ -59,7 +59,7 @@ OpenAI also caps the tokens a model may have enqueued at once, which depends on 
 
 ## Failed Requests
 
-A request that fails, returns output that does not match the schema, or is left unfinished when a batch expires or is cancelled becomes a row with `delm_errors` set. Successful responses are written to the [semantic cache](caching.md), so to retry only the failures, submit the same data with a new `experiment_path`.
+A request that fails, returns output that does not match the schema, or is left unfinished when a batch expires or is cancelled becomes a row with `delm_errors` set. Unlike synchronous runs, a batch job does not retry them on resume. Successful responses are written to the [semantic cache](caching.md), so to retry only the failures, submit the same data with a new `experiment_path`.
 
 ## Cost and Budget
 

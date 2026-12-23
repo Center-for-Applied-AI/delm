@@ -138,7 +138,9 @@ class ExtractionManager:
         )
 
         log.debug(f"Creating RetryHandler with max_retries: {model_config.max_retries}")
-        self.retry_handler = RetryHandler(max_retries=model_config.max_retries)
+        self.retry_handler = RetryHandler(
+            max_retries=model_config.max_retries, base_delay=model_config.base_delay
+        )
 
         self.prompt_template = model_config.prompt_template
         self.system_prompt = model_config.system_prompt
@@ -203,6 +205,17 @@ class ExtractionManager:
             batch_size,
         )
 
+        # Rows saved by earlier runs; later frames supersede earlier ones
+        saved_frames: List[pd.DataFrame] = []
+        if auto_checkpoint:
+            saved_results = experiment_manager.load_saved_results()
+            # An instance may replace its own finished results with new data
+            if saved_results is not None and not (
+                experiment_manager.wrote_results
+                and self._changed_chunks(saved_results, text_chunks, text_chunk_ids)
+            ):
+                saved_frames.append(saved_results)
+
         # 1. Discover all unverified batch IDs (checkpoint files that exist)
         if auto_checkpoint:
             log.debug("Auto-checkpoint enabled, discovering existing batch IDs")
@@ -219,7 +232,6 @@ class ExtractionManager:
         # 2. Attempt to load each batch, classify as verified or corrupted, and count chunks in verified batches
         verified_batch_ids = set()
         corrupted_batch_ids = set()
-        already_processed_chunks = 0
 
         log.debug("Verifying %d existing batch checkpoints", len(unverified_batch_ids))
         for batch_id in sorted(unverified_batch_ids):
@@ -228,12 +240,11 @@ class ExtractionManager:
                 batch_df = experiment_manager.load_batch_checkpoint_by_id(batch_id)
                 if batch_df is not None:
                     verified_batch_ids.add(batch_id)
-                    chunk_count = len(batch_df)
-                    already_processed_chunks += chunk_count
+                    saved_frames.append(batch_df)
                     log.debug(
                         "Batch %d verified successfully with %d chunks",
                         batch_id,
-                        chunk_count,
+                        len(batch_df),
                     )
                 else:
                     corrupted_batch_ids.add(batch_id)
@@ -243,9 +254,8 @@ class ExtractionManager:
                 corrupted_batch_ids.add(batch_id)
 
         log.debug(
-            "Verified %d batches (%d chunks), corrupted %d batches",
+            "Verified %d batches, corrupted %d batches",
             len(verified_batch_ids),
-            already_processed_chunks,
             len(corrupted_batch_ids),
         )
 
@@ -273,24 +283,15 @@ class ExtractionManager:
         else:
             log.debug("No corrupted batch checkpoints to delete")
 
-        # 4. Determine which batches to process (not verified)
-        total_batches = (len(text_chunks) + batch_size - 1) // batch_size
-        all_batch_ids = list(range(total_batches))
-        total_chunks = len(text_chunks)
-        batches_to_process = [i for i in all_batch_ids if i not in verified_batch_ids]
-
-        log.debug(
-            "Batch calculation: total_chunks=%d, batch_size=%d, total_batches=%d",
-            total_chunks,
-            batch_size,
-            total_batches,
+        # 4. Determine which chunks still need extraction
+        previous = self._previous_results(saved_frames, text_chunks, text_chunk_ids)
+        done = set(
+            previous.loc[previous[SYSTEM_ERRORS_COLUMN].isna(), SYSTEM_CHUNK_ID_COLUMN]
         )
-        log.debug("Batches to process: %s", batches_to_process)
+        total_chunks = len(text_chunks)
+        total_batches = (total_chunks + batch_size - 1) // batch_size
         log.debug(
-            "Processing %d batches out of %d total (already processed %d chunks)",
-            len(batches_to_process),
-            total_batches,
-            already_processed_chunks,
+            "%d of %d chunks already extracted successfully", len(done), total_chunks
         )
 
         if not auto_checkpoint:
@@ -301,22 +302,21 @@ class ExtractionManager:
         log.debug(
             "Setting up progress bar with total=%d, initial=%d",
             total_chunks,
-            already_processed_chunks,
+            len(done),
         )
         with tqdm(
             total=total_chunks,
             desc="Processing chunks",
-            initial=already_processed_chunks,
+            initial=len(done),
         ) as pbar:
-            for batch_id in batches_to_process:
+            for batch_id in range(total_batches):
                 start = batch_id * batch_size
                 end = min((batch_id + 1) * batch_size, total_chunks)
-                batch_chunks = text_chunks[start:end]
-                batch_chunk_ids = text_chunk_ids[start:end]
-                # Chunk id is the start index
-                if not batch_chunks:
-                    log.debug("Skipping empty batch %d", batch_id)
+                pending = [i for i in range(start, end) if text_chunk_ids[i] not in done]
+                if not pending:
                     continue
+                batch_chunks = [text_chunks[i] for i in pending]
+                batch_chunk_ids = [text_chunk_ids[i] for i in pending]
 
                 log.debug(
                     "Processing batch %d with %d chunks (range: %d-%d)",
@@ -372,7 +372,12 @@ class ExtractionManager:
 
                 if auto_checkpoint:
                     log.debug("Saving batch checkpoint %d", batch_id)
-                    experiment_manager.save_batch_checkpoint(batch_df, batch_id)
+                    in_batch = previous[SYSTEM_CHUNK_ID_COLUMN].isin(
+                        text_chunk_ids[start:end]
+                    )
+                    experiment_manager.save_batch_checkpoint(
+                        self._latest_rows([previous[in_batch], batch_df]), batch_id
+                    )
                     # A run with tracking off must not erase earlier token counts
                     if self.cost_tracker is not None:
                         experiment_manager.save_state(self.cost_tracker)
@@ -396,12 +401,12 @@ class ExtractionManager:
                     batch_dfs.append(batch_df)
 
         if auto_checkpoint:
-            # 6. Concatenate all results
-            log.debug("Auto-checkpoint enabled, consolidating batch results")
-            consolidated_df = experiment_manager.consolidate_batches()
-            log.debug("Batch consolidation completed, cleaning up checkpoints")
-            experiment_manager.cleanup_batch_checkpoints()
-            log.debug("Batch checkpoints cleaned up")
+            # 6. Combine saved rows with this run's; the caller removes the
+            # checkpoints once the result is saved
+            frames = [previous]
+            if experiment_manager.list_batch_checkpoints():
+                frames.append(experiment_manager.consolidate_batches())
+            consolidated_df = self._latest_rows(frames)
         else:
             log.debug(
                 "Auto-checkpoint disabled, concatenating batch DataFrames from memory"
@@ -415,6 +420,66 @@ class ExtractionManager:
         )
 
         return consolidated_df
+
+    def _previous_results(
+        self,
+        saved_frames: List[pd.DataFrame],
+        text_chunks: List[str],
+        text_chunk_ids: List[int],
+    ) -> pd.DataFrame:
+        """Combine the rows saved by earlier runs, one per chunk.
+
+        Raises:
+            ValueError: If they were not extracted from the current chunks.
+        """
+        columns = [
+            SYSTEM_CHUNK_ID_COLUMN,
+            SYSTEM_BATCH_ID_COLUMN,
+            SYSTEM_CHUNK_COLUMN,
+            SYSTEM_EXTRACTED_DATA_JSON_COLUMN,
+            SYSTEM_ERRORS_COLUMN,
+            SYSTEM_DROPPED_VALUES_COLUMN,
+        ]
+        if not saved_frames:
+            return pd.DataFrame(columns=columns)
+
+        # Saved results also carry metadata, which is merged on again afterwards
+        previous = self._latest_rows([f.reindex(columns=columns) for f in saved_frames])
+        changed = self._changed_chunks(previous, text_chunks, text_chunk_ids)
+        if changed:
+            raise ValueError(
+                f"The data differs from what this experiment already extracted "
+                f"({len(changed)} chunks, first chunk_id {changed[0]}). Use a new "
+                "experiment_path, or set overwrite_experiment=True."
+            )
+        return previous
+
+    @staticmethod
+    def _changed_chunks(
+        saved: pd.DataFrame, text_chunks: List[str], text_chunk_ids: List[int]
+    ) -> List[int]:
+        """Return the ids of saved chunks that are not among the current ones."""
+        current = dict(zip(text_chunk_ids, map(str, text_chunks)))
+        return [
+            chunk_id
+            for chunk_id, text in zip(
+                saved[SYSTEM_CHUNK_ID_COLUMN], saved[SYSTEM_CHUNK_COLUMN]
+            )
+            if current.get(chunk_id) != str(text)
+        ]
+
+    @staticmethod
+    def _latest_rows(frames: List[pd.DataFrame]) -> pd.DataFrame:
+        """Keep the last row for each chunk, in chunk order."""
+        non_empty = [f for f in frames if not f.empty]
+        if not non_empty:
+            return frames[0]
+        return (
+            pd.concat(non_empty, ignore_index=True)
+            .drop_duplicates(SYSTEM_CHUNK_ID_COLUMN, keep="last")
+            .sort_values(SYSTEM_CHUNK_ID_COLUMN)
+            .reset_index(drop=True)
+        )
 
     def _extract_from_text_chunk(
         self,

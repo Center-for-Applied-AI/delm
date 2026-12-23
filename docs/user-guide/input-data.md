@@ -36,7 +36,8 @@ Pass the path to a single file. DELM will detect the format and load it.
 
 ```python
 delm = DELM(
-    ...
+    schema=schema,
+    # ... provider/model ...
 )
 
 # Load a single document
@@ -48,6 +49,7 @@ If your CSV/Excel/Parquet file has text in a specific column (e.g., "comments"),
 
 ```python
 delm = DELM(
+    schema=schema,
     # ...
     target_column="comments"
 )
@@ -71,6 +73,8 @@ If you already have data in memory, you can pass a pandas DataFrame directly.
 
 ```python
 import pandas as pd
+
+delm = DELM(schema=schema, target_column="text")
 
 df = pd.DataFrame({
     "text": [

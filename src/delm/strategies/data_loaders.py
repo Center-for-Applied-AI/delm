@@ -347,7 +347,8 @@ class DataLoaderFactory:
         file_loading_errors = []
         
         log.debug(f"Scanning directory for files: {path}")
-        for file in path.glob("**/*"):
+        # Sorted so that chunk ids are the same when an experiment is resumed
+        for file in sorted(path.glob("**/*")):
             if file.is_file() and file.name not in IGNORE_FILES:
                 log.debug(f"Loading file from directory: {file}")
                 try:

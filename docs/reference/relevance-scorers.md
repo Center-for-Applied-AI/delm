@@ -13,7 +13,7 @@ class CustomScorer(RelevanceScorer):
         return score
     
     def to_dict(self) -> dict:
-        return {"type": "CustomScorer", ...}
+        return {"type": "CustomScorer"}
     
     @classmethod
     def from_dict(cls, data: dict) -> "CustomScorer":
@@ -39,7 +39,7 @@ from delm import DELM
 delm = DELM(
     schema=schema,
     relevance_scorer={
-        "type": "keyword",
+        "type": "KeywordScorer",
         "keywords": ["price", "revenue", "earnings"]
     },
     score_filter="delm_score > 0"  # Keep only matching chunks
@@ -63,15 +63,15 @@ Fuzzy matching score (0.0-1.0) using `rapidfuzz`.
 delm = DELM(
     schema=schema,
     relevance_scorer={
-        "type": "fuzzy",
-        "target_phrases": ["quarterly earnings report", "financial statement"]
+        "type": "FuzzyScorer",
+        "keywords": ["quarterly earnings report", "financial statement"]
     },
     score_filter="delm_score > 0.7"  # Keep high-similarity chunks
 )
 ```
 
 **Parameters:**
-- `target_phrases` (List[str]): Phrases to fuzzy match against
+- `keywords` (List[str]): Phrases to fuzzy match against
 
 **Score:** Max fuzzy match score (0.0-1.0) across all target phrases
 
@@ -84,7 +84,7 @@ Use `score_filter` with pandas query syntax:
 ```python
 delm = DELM(
     schema=schema,
-    relevance_scorer={"type": "keyword", "keywords": ["revenue"]},
+    relevance_scorer={"type": "KeywordScorer", "keywords": ["revenue"]},
     score_filter="delm_score > 0.5"  # Only process chunks with score > 0.5
 )
 ```
@@ -103,7 +103,7 @@ from delm.strategies import KeywordScorer, FuzzyScorer
 
 scorer = KeywordScorer(keywords=["price", "cost"])
 # Or
-scorer = FuzzyScorer(target_phrases=["quarterly earnings"])
+scorer = FuzzyScorer(keywords=["quarterly earnings"])
 
 delm = DELM(
     schema=schema,
@@ -120,6 +120,6 @@ Access all available scorers:
 from delm.strategies import SCORER_REGISTRY
 
 print(SCORER_REGISTRY.keys())
-# dict_keys(['keyword', 'fuzzy', ...])
+# dict_keys(['KeywordScorer', 'FuzzyScorer'])
 ```
 

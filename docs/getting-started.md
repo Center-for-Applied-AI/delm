@@ -43,7 +43,7 @@ from delm import DELM, Schema, ExtractionVariable
 
 # Define extraction schema
 schema = Schema.nested(
-    container_name="commodities",
+    "commodities",
     ExtractionVariable(
         name="commodity_type",
         description="Type of commodity mentioned",

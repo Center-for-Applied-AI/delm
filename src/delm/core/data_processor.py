@@ -32,6 +32,8 @@ class DataProcessor:
         self.splitter = config.splitting_strategy
         self.scorer = config.relevance_scorer
         self.target_column = config.target_column
+        # Column holding the text of the data loaded last
+        self.loaded_target_column = config.target_column
         self.drop_target_column = config.drop_target_column
         self.pandas_score_filter = config.score_filter
 
@@ -76,6 +78,7 @@ class DataProcessor:
             # Handle target column based on whether extension requires it
             if self.extension_requires_target_column:
                 # For structured data (CSV, Parquet, etc.) - target column must be provided and exist
+                self.loaded_target_column = self.target_column
                 if not self.target_column or self.target_column == "":
                     raise ValueError(
                         f"Target column is required for {extension} files, file_path: {str(path)}, file_type: {extension}, suggestion: Specify target_column in config"
@@ -86,7 +89,7 @@ class DataProcessor:
                     )
             else:
                 # For unstructured data (PDF, TXT, etc.) - automatically use SYSTEM_RAW_DATA_COLUMN
-                self.target_column = SYSTEM_RAW_DATA_COLUMN
+                self.loaded_target_column = SYSTEM_RAW_DATA_COLUMN
                 log.debug(
                     "Extension %s does not require target column, using system column: %s",
                     extension,
@@ -100,6 +103,7 @@ class DataProcessor:
                     f"Target column {self.target_column} not found in data source, data_source_columns: {data_source.columns}, target_column: {self.target_column}, suggestion: Specify valid target_column in config"
                 )
 
+            self.loaded_target_column = self.target_column
             loaded_df = data_source.copy()
         self._check_reserved_columns(loaded_df)
         loaded_df[SYSTEM_RECORD_ID_COLUMN] = range(len(loaded_df))
@@ -141,14 +145,14 @@ class DataProcessor:
         # Check for invalid configuration: dropping target column without splitting
         if self.drop_target_column and self.splitter is None:
             raise ValueError(
-                f"Cannot drop target column when no splitting strategy is specified, target_column: {self.target_column}, drop_target_column: {self.drop_target_column}, suggestion: Either specify a splitting strategy or set drop_target_column=False"
+                f"Cannot drop target column when no splitting strategy is specified, target_column: {self.loaded_target_column}, drop_target_column: {self.drop_target_column}, suggestion: Either specify a splitting strategy or set drop_target_column=False"
             )
 
         # 1. Chunk the data (or use target column if no splitting)
         if self.splitter is not None:
             log.debug("Applying splitting strategy: %s", type(self.splitter).__name__)
             # Apply splitting strategy - use system chunk column name
-            df.loc[:, SYSTEM_CHUNK_COLUMN] = df[self.target_column].apply(
+            df.loc[:, SYSTEM_CHUNK_COLUMN] = df[self.loaded_target_column].apply(
                 self.splitter.split
             )
             df = df.explode(SYSTEM_CHUNK_COLUMN).reset_index(drop=True)
@@ -156,14 +160,14 @@ class DataProcessor:
         else:
             log.debug("No splitting strategy specified, using target column as chunks")
             # No splitting - use target column name as chunk column (no duplication)
-            df = df.rename(columns={self.target_column: SYSTEM_CHUNK_COLUMN})
+            df = df.rename(columns={self.loaded_target_column: SYSTEM_CHUNK_COLUMN})
 
         df[SYSTEM_CHUNK_ID_COLUMN] = range(len(df))
 
         # Drop target column if requested (only when splitting was done)
         if self.drop_target_column and self.splitter is not None:
-            log.debug("Dropping target column: %s", self.target_column)
-            df = df.drop(columns=[self.target_column])
+            log.debug("Dropping target column: %s", self.loaded_target_column)
+            df = df.drop(columns=[self.loaded_target_column])
         elif self.drop_target_column and self.splitter is None:
             # This case is handled by the error above, but just in case
             pass

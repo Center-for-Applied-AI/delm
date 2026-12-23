@@ -20,7 +20,7 @@ The most common customization point. Variable descriptions directly influence wh
 ```python
 from delm import DELM, Schema, ExtractionVariable
 
-schema = Schema.simple([
+schema = Schema.simple(variables_list=[
     ExtractionVariable(
         name="price",
         description="The numeric price value mentioned in the text",
@@ -298,6 +298,7 @@ DELM uses the [Instructor library](https://python.useinstructor.com/) for struct
 1. **Adds JSON schema instructions** to ensure the LLM returns valid structured data
 2. **Wraps your prompts** in a messages array:
    ```python
+   # Sent by DELM and Instructor; you do not write this yourself
    messages = [
        {"role": "system", "content": your_system_prompt},
        {"role": "user", "content": your_prompt_template_filled}

@@ -7,8 +7,8 @@ Control logging output to troubleshoot issues and monitor extraction progress.
 ```python
 from delm import DELM, Schema, ExtractionVariable
 
-schema = Schema.simple([
-    ExtractionVariable(name="price", data_type="number")
+schema = Schema.simple(variables_list=[
+    ExtractionVariable(name="price", description="Price", data_type="number")
 ])
 
 delm = DELM(

@@ -149,6 +149,7 @@ delm = DELM(
     model="accounts/fireworks/models/llama-v3p1-8b-instruct",
     base_url="https://api.fireworks.ai/inference/v1",
     api_kwargs={"store": False},
+    track_cost=False,  # this model has no built-in price
 )
 ```
 

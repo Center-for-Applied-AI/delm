@@ -17,7 +17,7 @@ Use YAML configuration files to define reusable, version-controlled extraction p
 ```python
 from delm import DELM, Schema, ExtractionVariable
 
-schema = Schema.simple([
+schema = Schema.simple(variables_list=[
     ExtractionVariable(name="price", description="Price value", data_type="number")
 ])
 

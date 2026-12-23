@@ -19,9 +19,9 @@ Checkpointing requires disk storage to be enabled:
 ```python
 from delm import DELM, Schema, ExtractionVariable
 
-schema = Schema.simple([
-    ExtractionVariable(name="company", data_type="string"),
-    ExtractionVariable(name="revenue", data_type="number")
+schema = Schema.simple(variables_list=[
+    ExtractionVariable(name="company", description="Company", data_type="string"),
+    ExtractionVariable(name="revenue", description="Revenue", data_type="number")
 ])
 
 delm = DELM(
@@ -52,19 +52,21 @@ If your job crashes after processing 5,000 of 10,000 chunks, those 5,000 are alr
 ### Automatic Resumption
 
 Simply **re-run the same code**. DELM will:
-1. Check the experiment directory for existing checkpoints
-2. Load already-processed batch IDs
-3. Skip completed batches and process only remaining chunks
+1. Load the results and checkpoints saved in the experiment directory
+2. Keep every chunk that was extracted successfully
+3. Send the rest: chunks not reached yet, and chunks whose request failed or was skipped for budget
 
 ```python
-# First run - crashes at 50%
+# First run - crashes at 50%, or some requests fail
 results_df = delm.extract("data/reports.csv")
 
-# ... Fix issue (internet, rate limit, etc.) ...
+# ... Fix the issue (server address, rate limit, max_budget, etc.) ...
 
-# Second run - automatically resumes from 50%
+# Second run - only the missing and failed chunks are sent
 results_df = delm.extract("data/reports.csv")
 ```
+
+The data must be the same as before. If a saved chunk no longer matches, DELM raises a `ValueError` and does not mix old results with new data. Appending records is fine. A single instance may still call `extract()` on different data, which replaces its own results.
 
 **Important**: Settings that can change extracted values must match between runs. If they don't, DELM raises an error to prevent data inconsistency. See [What Can Change Between Runs](#what-can-change-between-runs).
 
@@ -103,7 +105,7 @@ delm = DELM(
 - **Smaller batches (1-10)**: More frequent checkpoints, less work lost on failure, but more checkpoint overhead
 - **Larger batches (50-100)**: Less checkpoint overhead, but more work lost if a batch fails
 
-**Note**: If a batch fails midway (e.g., chunk 7 of 10), the entire batch is retried. Smaller batches mean less wasted work on retries.
+**Note**: A batch is saved once all its chunks finish. If the process dies midway through a batch, that batch is sent again. Smaller batches mean less repeated work.
 
 ### Concurrent Workers
 
@@ -186,19 +188,13 @@ print(results_df.head())
 
 ### After Completion
 
-Results, including your original metadata columns, are saved to the experiment directory. On the instance that ran the extraction:
+Results, including your original metadata columns, are saved to the experiment directory. Read them from the instance that ran the extraction, or from a new one with the same result-defining settings:
 
 ```python
 results_df = delm.get_extraction_results()
 ```
 
-A new instance cannot be pointed at a completed experiment, so in a later session read the file directly:
-
-```python
-import pandas as pd
-
-results_df = pd.read_feather("experiments/my_experiment/delm_data/extraction_result.feather")
-```
+Running a finished experiment again sends no requests if every chunk succeeded.
 
 ## Troubleshooting
 
