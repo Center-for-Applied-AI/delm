@@ -18,7 +18,7 @@ from abc import ABC, abstractmethod
 
 import yaml
 
-from delm.config import DELMConfig
+from delm.config import DELMConfig, OPERATIONAL_CONFIG_KEYS
 from delm.constants import (
     DATA_DIR_NAME,
     PROCESSING_CACHE_DIR_NAME,
@@ -271,7 +271,7 @@ class DiskExperimentManager(BaseExperimentManager):
             ExperimentManagementError: If the experiment directory exists and neither
                 overwrite nor checkpoint/resume is allowed.
             FileNotFoundError: If attempting to resume without config files present.
-            ValueError: If resume config mismatches current configuration.
+            ValueError: If resuming with different result-defining settings.
         """
         experiment_dir_path = self.experiment_dir
         if experiment_dir_path.exists():
@@ -293,7 +293,7 @@ class DiskExperimentManager(BaseExperimentManager):
                         overwrite the existing experiment, or use a different 
                         experiment path."""
                     )
-                # Verify config/schema match before resuming
+                # Verify result-defining settings match before resuming
                 log.debug(
                     f"Verifying existing experiment config (from {experiment_dir_path}) matches current config"
                 )
@@ -369,7 +369,14 @@ class DiskExperimentManager(BaseExperimentManager):
         return differences
 
     def verify_resume_config(self, delm_config: DELMConfig):
-        """Compare config/schema in config/ folder to user-supplied DELMConfig. Abort if they differ."""
+        """Compare the saved config in config/ to the user-supplied DELMConfig.
+
+        Differences in ``OPERATIONAL_CONFIG_KEYS`` are logged and allowed.
+
+        Raises:
+            FileNotFoundError: If the saved config file is missing.
+            ValueError: If any other setting differs.
+        """
         config_yaml = self.config_dir / f"config.yaml"
         log.debug(f"Verifying resume configs from: {config_yaml}")
         if not config_yaml.exists():
@@ -384,14 +391,23 @@ class DiskExperimentManager(BaseExperimentManager):
 
         current_config_dict = delm_config.to_dict()
 
-        if file_config != current_config_dict:
+        saved_results_config, current_results_config = (
+            {k: v for k, v in config.items() if k not in OPERATIONAL_CONFIG_KEYS}
+            for config in (file_config, current_config_dict)
+        )
+
+        if saved_results_config != current_results_config:
             differences = self._find_config_differences(
-                current_config_dict, file_config
+                current_results_config, saved_results_config
             )
             raise ValueError(
                 f"Config mismatch: current config does not match the one used for this experiment. \nMismatched fields:\n"
                 + "\n".join(f"  - {diff}" for diff in differences)
             )
+        for key in sorted(OPERATIONAL_CONFIG_KEYS):
+            saved, current = file_config.get(key), current_config_dict.get(key)
+            if saved != current:
+                log.info(f"Resuming with {key} {saved} -> {current}")
         log.debug(f"Resume config verified successfully")
 
     # --- Preprocessing Data ---

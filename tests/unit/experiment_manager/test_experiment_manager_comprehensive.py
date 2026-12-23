@@ -5,6 +5,7 @@ Comprehensive unit tests for DELM experiment managers.
 import pytest
 import pandas as pd
 import json
+import logging
 import yaml
 from pathlib import Path
 from unittest.mock import Mock, patch, MagicMock
@@ -19,6 +20,7 @@ from delm.config import (
     LLMExtractionConfig,
     DataPreprocessingConfig,
     SemanticCacheConfig,
+    OPERATIONAL_CONFIG_KEYS,
 )
 from delm import Schema
 from delm.models import ExtractionVariable
@@ -32,6 +34,13 @@ from delm.constants import (
     CONSOLIDATED_RESULT_FILE_NAME,
     PREPROCESSED_DATA_FILE_NAME,
 )
+
+
+def _config(**overrides):
+    schema = Schema.simple(
+        ExtractionVariable(name="x", description="x", data_type="string")
+    )
+    return DELMConfig(**{"schema": schema, **overrides})
 
 
 class TestInMemoryExperimentManagerComprehensive:
@@ -421,6 +430,79 @@ class TestDiskExperimentManagerComprehensive:
             match="Experiment exists and is already completed",
         ):
             self.manager.initialize_experiment(config)
+
+    def test_resume_allows_operational_changes(self, caplog, monkeypatch):
+        """Operational settings may change; the saved config records the new values."""
+        self.manager.initialize_experiment(_config())
+        changed = {
+            "base_url": "http://other-host:8000/v1",
+            "max_workers": 128,
+            "max_retries": 9,
+            "base_delay": 0.5,
+            "rate_limit_tokens": 1000,
+            "rate_limit_requests": 10,
+            "rate_limit_period_seconds": 2.0,
+            "track_cost": True,
+            "max_budget": 5.0,
+            "model_input_cost_per_1M_tokens": 1.0,
+            "model_output_cost_per_1M_tokens": 2.0,
+            "cache_backend": "filesystem",
+            "cache_path": "elsewhere",
+            "cache_max_size_mb": 1,
+            "cache_synchronous": "full",
+        }
+        assert set(changed) == OPERATIONAL_CONFIG_KEYS
+        # The "delm" logger does not propagate once configured
+        monkeypatch.setattr(logging.getLogger("delm"), "propagate", True)
+
+        with caplog.at_level(logging.INFO, logger="delm"):
+            self.manager.initialize_experiment(_config(**changed))
+
+        assert "Resuming with max_workers 1 -> 128" in caplog.messages
+        saved = yaml.safe_load((self.manager.config_dir / "config.yaml").read_text())
+        assert {key: saved[key] for key in changed} == changed
+
+    @pytest.mark.parametrize(
+        "key, value",
+        [
+            ("provider", "anthropic"),
+            ("model", "gpt-4o"),
+            ("mode", "json"),
+            ("temperature", 0.5),
+            ("prompt_template", "{variables} {text}"),
+            ("system_prompt", "Other."),
+            ("max_completion_tokens", 100),
+            ("api_kwargs", {"extra_body": {"top_k": 1}}),
+            ("few_shot_examples", [{"text": "a", "output": {"x": "a"}}]),
+            ("few_shot_num_examples", 1),
+            ("few_shot_truncate_length", 10),
+            ("few_shot_random_sample", True),
+            ("target_column", "body"),
+            ("drop_target_column", True),
+            ("splitting_strategy", {"type": "ParagraphSplit"}),
+            ("relevance_scorer", {"type": "KeywordScorer", "keywords": ["a"]}),
+            ("score_filter", "delm_score > 0"),
+            ("batch_size", 5),
+            (
+                "schema",
+                {
+                    "schema_type": "simple",
+                    "variables": [
+                        {"name": "y", "description": "y", "data_type": "string"}
+                    ],
+                },
+            ),
+        ],
+    )
+    def test_resume_rejects_result_defining_changes(self, key, value):
+        """Settings that can change extracted values must match to resume."""
+        self.manager.initialize_experiment(_config())
+
+        with pytest.raises(ValueError, match=f"Config mismatch(.|\n)*{key}"):
+            # max_workers differs too and must not mask the real mismatch
+            self.manager.initialize_experiment(
+                _config(**{key: value}, max_workers=2)
+            )
 
     def test_save_preprocessed_data(self):
         """Test saving preprocessed data."""

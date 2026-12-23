@@ -66,7 +66,23 @@ results_df = delm.extract("data/reports.csv")
 results_df = delm.extract("data/reports.csv")
 ```
 
-**Important**: The schema and config must match exactly between runs. If they don't match, DELM will raise an error to prevent data inconsistency.
+**Important**: Settings that can change extracted values must match between runs. If they don't, DELM raises an error to prevent data inconsistency. See [What Can Change Between Runs](#what-can-change-between-runs).
+
+### What Can Change Between Runs
+
+These settings only control how requests are sent and accounted for, so you can change them and resume:
+
+- **Endpoint**: `base_url`
+- **Concurrency and retries**: `max_workers`, `max_retries`, `base_delay`
+- **Rate limits**: `rate_limit_tokens`, `rate_limit_requests`, `rate_limit_period_seconds`
+- **Cost tracking and budget**: `track_cost`, `max_budget`, `model_input_cost_per_1M_tokens`, `model_output_cost_per_1M_tokens`
+- **Caching**: `cache_backend`, `cache_path`, `cache_max_size_mb`, `cache_synchronous`
+
+Each change is logged (for example, `Resuming with max_workers 4 -> 16`), and `config.yaml` is updated to the values of the latest run. When resuming, `max_budget` and token prices from the current run apply to all tokens counted so far. Tokens used while `track_cost=False` are not counted.
+
+Everything else must match, including `provider`, `model`, `mode`, `temperature`, `prompt_template`, `system_prompt`, `max_completion_tokens`, `api_kwargs`, the few-shot settings, the schema, the preprocessing settings (`target_column`, `drop_target_column`, `splitting_strategy`, `relevance_scorer`, `score_filter`), and `batch_size` (checkpoints are indexed by batch).
+
+DELM cannot tell what is being served at a `base_url`. Only change it to an endpoint that serves the same model.
 
 ## Configuration Options
 
@@ -150,7 +166,7 @@ experiments/
 ```
 
 **File purposes:**
-- **`config.yaml`**: Snapshot of your config for verification on resume
+- **`config.yaml`**: Config of the latest run, used for verification on resume
 - **`preprocessed.feather`**: Processed text chunks ready for LLM extraction
 - **`extraction_result.feather`**: Final results after all batches complete
 - **`batch_*.feather`**: Individual batch checkpoints (deleted after consolidation)
@@ -214,6 +230,6 @@ delm = DELM(
 
 ### "Config mismatch" Error
 
-This happens when trying to resume with a different schema or config. Either:
-- Use the exact same config as the original run, or
+This happens when trying to resume with a different schema or result-defining setting (see [What Can Change Between Runs](#what-can-change-between-runs)). The error lists the mismatched fields. Either:
+- Restore those fields to the values of the original run, or
 - Use `overwrite_experiment=True` to start fresh

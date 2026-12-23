@@ -314,3 +314,45 @@ class TestDELMConfigFromAny:
 
             with pytest.raises(ValueError, match="config must be a DELMConfig"):
                 DELMConfig.from_any(delm)
+
+
+class TestDELMResume:
+    """Resuming a disk experiment with changed operational settings."""
+
+    def test_current_budget_and_prices_apply_to_restored_token_counts(self, tmp_path):
+        schema = Schema.simple(
+            ExtractionVariable(name="x", description="x", data_type="string")
+        )
+
+        def build(**overrides):
+            return DELM(
+                schema=schema,
+                use_disk_storage=True,
+                experiment_path=tmp_path / "exp",
+                cache_backend=None,
+                **overrides,
+            )
+
+        with patch("delm.delm.ExtractionManager"), patch(
+            "delm.delm._configure_logging"
+        ):
+            first = build(
+                max_budget=1.0,
+                model_input_cost_per_1M_tokens=1.0,
+                model_output_cost_per_1M_tokens=1.0,
+            )
+            first.cost_tracker.track_token_usage(100, 50)
+            first.experiment_manager.save_state(first.cost_tracker)
+
+            resumed = build(
+                max_budget=2.0,
+                model_input_cost_per_1M_tokens=3.0,
+                model_output_cost_per_1M_tokens=4.0,
+            )
+            assert resumed.cost_tracker.input_tokens == 100
+            assert resumed.cost_tracker.output_tokens == 50
+            assert resumed.cost_tracker.max_budget == 2.0
+            assert resumed.cost_tracker.model_input_cost_per_1M_tokens == 3.0
+            assert resumed.cost_tracker.model_output_cost_per_1M_tokens == 4.0
+
+            assert build(track_cost=False).cost_tracker is None
