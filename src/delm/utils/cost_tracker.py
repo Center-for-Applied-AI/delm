@@ -4,6 +4,7 @@ import logging
 import threading
 import tiktoken
 import json
+from delm.constants import OPENAI_BATCH_PRICE_MULTIPLIER
 from delm.utils.model_price_database import get_model_token_price
 from typing import List, Any, Union, Optional
 from pydantic import BaseModel
@@ -60,6 +61,9 @@ class CostTracker:
         )
         self.input_tokens = 0
         self.output_tokens = 0
+        # Subsets of the totals above that were billed at the Batch API price
+        self.batch_input_tokens = 0
+        self.batch_output_tokens = 0
         self.count_cache_hits_towards_cost = count_cache_hits_towards_cost
         self.max_budget = max_budget
         self.reserved_cost = 0.0
@@ -202,6 +206,23 @@ class CostTracker:
         )
         return total_cost
 
+    def estimate_batch_cost(self, input_tokens: int, output_tokens: int) -> float:
+        """Estimate dollar cost of tokens processed through the Batch API."""
+        return OPENAI_BATCH_PRICE_MULTIPLIER * self.estimate_cost(
+            input_tokens, output_tokens
+        )
+
+    def set_batch_usage(self, input_tokens: int, output_tokens: int) -> None:
+        """Set the Batch API usage totals.
+
+        Assigns rather than accumulates, so retrieving the same job again does
+        not count its cost twice.
+        """
+        self.input_tokens += input_tokens - self.batch_input_tokens
+        self.output_tokens += output_tokens - self.batch_output_tokens
+        self.batch_input_tokens = input_tokens
+        self.batch_output_tokens = output_tokens
+
     def get_cost_summary_dict(self) -> dict[str, Any]:
         """Return a dictionary summary of the current cost state."""
         summary = {
@@ -209,6 +230,8 @@ class CostTracker:
             "model": self.model,
             "input_tokens": self.input_tokens,
             "output_tokens": self.output_tokens,
+            "batch_input_tokens": self.batch_input_tokens,
+            "batch_output_tokens": self.batch_output_tokens,
             "model_input_cost_per_1M_tokens": self.model_input_cost_per_1M_tokens,
             "model_output_cost_per_1M_tokens": self.model_output_cost_per_1M_tokens,
             "total_cost": self.get_current_cost(),
@@ -232,7 +255,10 @@ class CostTracker:
 
     def get_current_cost(self) -> float:
         """Return the current estimated total cost."""
-        current_cost = self.estimate_cost(self.input_tokens, self.output_tokens)
+        current_cost = self.estimate_cost(
+            self.input_tokens - self.batch_input_tokens,
+            self.output_tokens - self.batch_output_tokens,
+        ) + self.estimate_batch_cost(self.batch_input_tokens, self.batch_output_tokens)
         log.debug("Current cost: $%.6f", current_cost)
         return current_cost
 
@@ -244,6 +270,8 @@ class CostTracker:
             "max_budget": self.max_budget,
             "input_tokens": self.input_tokens,
             "output_tokens": self.output_tokens,
+            "batch_input_tokens": self.batch_input_tokens,
+            "batch_output_tokens": self.batch_output_tokens,
             "model_input_cost_per_1M_tokens": self.model_input_cost_per_1M_tokens,
             "model_output_cost_per_1M_tokens": self.model_output_cost_per_1M_tokens,
         }
@@ -267,6 +295,8 @@ class CostTracker:
         )
         obj.input_tokens = d.get("input_tokens", 0)
         obj.output_tokens = d.get("output_tokens", 0)
+        obj.batch_input_tokens = d.get("batch_input_tokens", 0)
+        obj.batch_output_tokens = d.get("batch_output_tokens", 0)
         obj.count_cache_hits_towards_cost = False  # Default value
         obj.max_budget = d.get("max_budget", None)
         obj.reserved_cost = 0.0

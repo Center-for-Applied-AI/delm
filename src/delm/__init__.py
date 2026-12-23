@@ -16,7 +16,12 @@ from delm.config import (
     DataPreprocessingConfig,
     SemanticCacheConfig,
 )
-from delm.exceptions import DELMError, ExperimentManagementError, InstructorError
+from delm.exceptions import (
+    DELMError,
+    ExperimentManagementError,
+    InstructorError,
+    BatchJobError,
+)
 from .constants import (
     # System Constants
     SYSTEM_FILE_NAME_COLUMN,
@@ -61,6 +66,7 @@ __all__ = [
     "DELMError",
     "ExperimentManagementError",
     "InstructorError",
+    "BatchJobError",
     # Schema Configuration
     # Experiment Management
     # System Constants

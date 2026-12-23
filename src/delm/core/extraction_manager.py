@@ -450,9 +450,7 @@ class ExtractionManager:
         """
         # Hot path - minimal logging. Schema is cached internally.
         schema = self.extraction_schema.create_pydantic_schema()
-        prompt = self.extraction_schema.create_prompt(text_chunk, self.prompt_template)
-        if self.few_shot_selector is not None:
-            prompt = self.few_shot_selector.prepend_to_prompt(prompt)
+        prompt = self.build_prompt(text_chunk)
         system_prompt = self.system_prompt
 
         estimated_input_tokens = self._estimate_input_tokens(
@@ -521,16 +519,8 @@ class ExtractionManager:
             return response
 
         # Check semantic cache - hot path, minimal logging
-        provider_and_model = self.model_config.get_provider_string()
         try:
-            key = make_cache_key(
-                prompt_text=prompt,
-                system_prompt=system_prompt,
-                model_name=provider_and_model,
-                temperature=self.temperature,
-                mode=self.model_config.mode,
-                max_completion_tokens=self.model_config.max_completion_tokens,
-            )
+            key = self.cache_key(prompt)
             cached = self.semantic_cache.get(key)
             if cached:
                 loaded = json.loads(cached.decode("utf-8"))
@@ -572,6 +562,24 @@ class ExtractionManager:
         except Exception as e:
             log.error(f"Cache error {e}, did not cache result")
         return response
+
+    def build_prompt(self, text_chunk: str) -> str:
+        """Render the user prompt for a text chunk, including few-shot examples."""
+        prompt = self.extraction_schema.create_prompt(text_chunk, self.prompt_template)
+        if self.few_shot_selector is not None:
+            prompt = self.few_shot_selector.prepend_to_prompt(prompt)
+        return prompt
+
+    def cache_key(self, prompt: str) -> str:
+        """Return the semantic cache key for a rendered prompt."""
+        return make_cache_key(
+            prompt_text=prompt,
+            system_prompt=self.system_prompt,
+            model_name=self.model_config.get_provider_string(),
+            temperature=self.temperature,
+            mode=self.model_config.mode,
+            max_completion_tokens=self.model_config.max_completion_tokens,
+        )
 
     def _estimate_input_tokens(
         self,
