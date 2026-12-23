@@ -4,11 +4,9 @@ Understand the structure of DELM's extraction results and how to transform them 
 
 ## Output Columns
 
-### From `delm.extract()`
+`delm.extract()`, `delm.process_via_llm()` and `delm.get_extraction_results()` return the same DataFrame, with one row per processed chunk:
 
-When you call `delm.extract()`, you get a DataFrame with:
-
-1. **Your original columns** (from input data)
+1. **Your original columns** (from input data), repeated on every chunk of the same record
 2. **DELM system columns** (added during processing):
 
 | Column | Description |
@@ -21,42 +19,32 @@ When you call `delm.extract()`, you get a DataFrame with:
 | `delm_errors` | Error messages (if extraction failed) |
 | `delm_extracted_data_json` | JSON string of extracted data |
 
+**Without a splitting strategy**, your target column is renamed to `delm_text_chunk` rather than duplicated. With one, the target column is kept unless `drop_target_column=True`.
+
+**File and directory inputs**: text, HTML, Markdown, Word and PDF files have no columns of their own, so their metadata is `delm_file_name` (and `delm_raw_data`, the full text, when splitting).
+
+Records with no chunks left after score filtering have no rows. The DataFrame index of your input is not preserved.
+
 **Example:**
 
 ```python
-results_df = delm.extract("data.csv")
+results_df = delm.extract("data.csv")  # columns: id, company, text
 print(results_df.columns)
-# Output: ['id', 'company', 'text', 'delm_chunk_id', 'delm_record_id', 
-#          'delm_text_chunk', 'delm_score', 'delm_batch_id', 'delm_errors',
-#          'delm_extracted_data_json']
+# Output: ['delm_chunk_id', 'delm_batch_id', 'delm_text_chunk',
+#          'delm_extracted_data_json', 'delm_errors', 'id', 'company',
+#          'delm_record_id']
 ```
 
-### From `delm.get_extraction_results()`
+### Reserved column names
 
-This method only returns the **core extraction columns** (no original data, no `delm_record_id`, no `delm_score`):
+Input data must not contain `delm_record_id`, `delm_chunk_id`, `delm_text_chunk`, `delm_batch_id`, `delm_errors` or `delm_extracted_data_json`, nor `delm_score` when a relevance scorer is configured. DELM raises a `ValueError` instead of overwriting them. To re-run extraction on an earlier result, drop these columns first.
 
-- `delm_chunk_id`
-- `delm_batch_id`
-- `delm_text_chunk`
-- `delm_errors`
-- `delm_extracted_data_json`
+### Reloading saved results
 
-**Use case**: When you've saved results to disk with `use_disk_storage=True` and want to reload just the extraction data later.
-
-**Note**: `delm_record_id` and `delm_score` are metadata that are merged in after loading, so they're only available from `extract()`, not from `get_extraction_results()`.
+With `use_disk_storage=True`, results (including your metadata columns) are saved in the experiment directory. `get_extraction_results()` reads them on the instance that ran the extraction; a new instance cannot be pointed at a completed experiment, so read the file directly in a later session:
 
 ```python
-delm = DELM(
-    schema=schema,
-    use_disk_storage=True,
-    experiment_path="experiments/my_run"
-)
-
-# Run extraction
-results_df = delm.extract("data.csv")  # Returns all columns
-
-# Later, reload just extraction data
-extraction_only = delm.get_extraction_results()  # Returns only DELM columns
+results_df = pd.read_feather("experiments/my_run/delm_data/extraction_result.feather")
 ```
 
 ## Transforming Results with `explode_json_results()`

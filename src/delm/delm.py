@@ -27,6 +27,7 @@ from delm.constants import (
     SYSTEM_RANDOM_SEED,
     SYSTEM_CHUNK_ID_COLUMN,
     SYSTEM_ERRORS_COLUMN,
+    SYSTEM_EXTRACTION_COLUMNS,
     SYSTEM_LOG_FILE_SUFFIX,
 )
 from delm.strategies import SplitStrategy, RelevanceScorer
@@ -382,7 +383,11 @@ class DELM:
             preprocessed_file_path: The path to the preprocessed data. If None, the preprocessed data will be loaded from the experiment manager.
 
         Returns:
-            A DataFrame containing the extracted data.
+            A DataFrame containing the extracted data, one row per processed chunk,
+            with the metadata columns of the record each chunk came from.
+
+        Raises:
+            ValueError: If the preprocessed data has columns that extraction would add.
         """
         log.debug("Starting LLM processing pipeline")
 
@@ -392,6 +397,12 @@ class DELM:
         log.debug("Loaded preprocessed data: %d rows", len(data))
 
         meta_data = data.drop(columns=[SYSTEM_CHUNK_COLUMN])
+        # A user-supplied preprocessed file skips load_data, so check before paying for calls
+        collisions = [c for c in meta_data.columns if c in SYSTEM_EXTRACTION_COLUMNS]
+        if collisions:
+            raise ValueError(
+                f"Preprocessed data uses column names reserved by DELM: {collisions}, suggestion: Rename or drop these columns"
+            )
         chunk_ids = data[SYSTEM_CHUNK_ID_COLUMN].tolist()
         text_chunks = data[SYSTEM_CHUNK_COLUMN].tolist()
         log.debug("Prepared %d chunks for LLM processing", len(text_chunks))
@@ -409,13 +420,13 @@ class DELM:
         )
         log.debug("Batch processing completed: %d results", len(final_df))
 
-        log.debug("Saving extracted data to experiment manager")
-        self.experiment_manager.save_extracted_data(final_df)
-
         # left join with meta_data on chunk id
         log.debug("Merging results with metadata")
         final_df = pd.merge(final_df, meta_data, on=SYSTEM_CHUNK_ID_COLUMN, how="left")
         log.debug("Merge completed: %d final rows", len(final_df))
+
+        log.debug("Saving extracted data to experiment manager")
+        self.experiment_manager.save_extracted_data(final_df)
 
         # get unique record ids
         num_records_processed = len(final_df[SYSTEM_RECORD_ID_COLUMN].unique())
@@ -435,7 +446,8 @@ class DELM:
         """Get the results from the experiment manager.
 
         Returns:
-            A DataFrame containing the extraction results.
+            The same DataFrame that extraction returned: one row per processed
+            chunk, with the original metadata columns and DELM's columns.
         """
         log.debug("Retrieving extraction results DataFrame from experiment manager")
         results_df = self.experiment_manager.get_results()

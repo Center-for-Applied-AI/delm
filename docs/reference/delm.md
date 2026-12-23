@@ -159,13 +159,13 @@ results_df = delm.process_via_llm(
 
 ### get_extraction_results()
 
-Get core extraction results (without metadata columns).
+Get the saved results of the last extraction, including your original metadata columns.
 
 ```python
 results_df = delm.get_extraction_results() -> pd.DataFrame
 ```
 
-**Returns:** DataFrame with only extraction columns (`delm_file_name`, `delm_raw_data`, `delm_text_chunk`, `delm_chunk_id`, `delm_batch_id`, `delm_errors`, `delm_extracted_data_json`)
+**Returns:** The same DataFrame that `extract()` / `process_via_llm()` returned. See [Output Data](../user-guide/output-data.md#output-columns).
 
 ---
 
