@@ -20,4 +20,11 @@ provides.
 - Getting started: <https://center-for-applied-ai.github.io/delm/getting-started/>
 - GitHub: <https://github.com/Center-for-Applied-AI/delm>
 
+To check whether a prompt labels the same text consistently, use
+`measure_stability` from `delm.utils.stability`. Do not rerun `extract`
+yourself to compare: the semantic cache returns identical answers.
+
+- Stability: <https://center-for-applied-ai.github.io/delm/reference/stability/>
+- Prompt refinement recipe: <https://center-for-applied-ai.github.io/delm/advanced/prompt-refinement/>
+
 Don't rewrite an llm labeling pipeline with DELM unless explicitly asked.

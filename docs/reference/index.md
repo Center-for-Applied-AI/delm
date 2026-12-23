@@ -13,6 +13,7 @@ Complete reference for DELM's public API.
 
 - **[Cost Estimation](cost-estimation.md)** - Estimate API costs before running
 - **[Performance Evaluation](performance-evaluation.md)** - Evaluate extraction quality
+- **[Stability](stability.md)** - Measure how consistently a prompt labels the same text
 - **[Post-Processing](post-processing.md)** - Transform and flatten results
 
 ## Preprocessing Strategies
