@@ -16,6 +16,7 @@ from delm import (
     SYSTEM_SCORE_COLUMN,
     SYSTEM_BATCH_ID_COLUMN,
     SYSTEM_ERRORS_COLUMN,
+    SYSTEM_DROPPED_VALUES_COLUMN,
     SYSTEM_EXTRACTED_DATA_JSON_COLUMN
 )
 ```
@@ -30,6 +31,7 @@ from delm import (
 | `SYSTEM_SCORE_COLUMN` | `"delm_score"` | Relevance score (if scorer used) |
 | `SYSTEM_BATCH_ID_COLUMN` | `"delm_batch_id"` | Batch number |
 | `SYSTEM_ERRORS_COLUMN` | `"delm_errors"` | Extraction errors (if any) |
+| `SYSTEM_DROPPED_VALUES_COLUMN` | `"delm_dropped_values"` | JSON list of values removed by the post-filter |
 | `SYSTEM_EXTRACTED_DATA_JSON_COLUMN` | `"delm_extracted_data_json"` | Extracted JSON data |
 
 ## Experiment Directory

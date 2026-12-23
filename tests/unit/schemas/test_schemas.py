@@ -34,14 +34,14 @@ class TestUtilities:
 
     def test_ann_and_field_scalar(self):
         """Test annotation and field creation for scalar types."""
-        ann, field, is_list = _ann_and_field("string", True, "Test description")
+        ann, field, is_list = _ann_and_field("string", False, "Test description")
         assert str(ann) == "typing.Optional[str]"
         assert field.description == "Test description"
         assert is_list is False
 
     def test_ann_and_field_list(self):
         """Test annotation and field creation for list types."""
-        ann, field, is_list = _ann_and_field("[string]", True, "Test description")
+        ann, field, is_list = _ann_and_field("[string]", False, "Test description")
         assert "List" in str(ann)
         assert "Optional" in str(ann)
         assert field.description == "Test description"
@@ -224,8 +224,8 @@ class TestSimpleSchema:
         schema = SimpleSchema(variables)
         pydantic_schema = schema.create_pydantic_schema()
 
-        # Create an invalid response (missing required field)
-        response = pydantic_schema(title=None)
+        # A null-like word passes the response model but not the post-filter
+        response = pydantic_schema(title="unknown")
 
         result = schema.validate_and_parse_response_to_dict(response, "Sample text")
 

@@ -165,7 +165,7 @@ Get core extraction results (without metadata columns).
 results_df = delm.get_extraction_results() -> pd.DataFrame
 ```
 
-**Returns:** DataFrame with only extraction columns (`delm_file_name`, `delm_raw_data`, `delm_text_chunk`, `delm_chunk_id`, `delm_batch_id`, `delm_errors`, `delm_extracted_data_json`)
+**Returns:** DataFrame with only extraction columns (`delm_file_name`, `delm_raw_data`, `delm_text_chunk`, `delm_chunk_id`, `delm_batch_id`, `delm_errors`, `delm_dropped_values`, `delm_extracted_data_json`)
 
 ---
 
