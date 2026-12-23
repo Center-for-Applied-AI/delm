@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -565,6 +565,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../user-guide/batch-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenAI Batch API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../user-guide/evaluation/" class="md-nav__link">
         
   
@@ -767,6 +795,34 @@
     
   
     Two-Stage Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/prompt-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipe: Prompt Refinement for Stability
   
 
     
@@ -1019,6 +1075,34 @@
     
   
     Performance Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stability
   
 
     
@@ -1418,15 +1502,15 @@
         <span class="k">return</span> <span class="n">chunks</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;CustomSplitter&quot;</span><span class="p">,</span> <span class="o">...</span><span class="p">}</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"CustomSplitter"</span><span class="p">,</span> <span class="o">...</span><span class="p">}</span>
 
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">from_dict</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;CustomSplitter&quot;</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_dict</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"CustomSplitter"</span><span class="p">:</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>Required for disk storage:</strong> Implement <code>to_dict()</code> and <code>from_dict()</code>, then register:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">delm.strategies</span><span class="w"> </span><span class="kn">import</span> <span class="n">SPLITTER_REGISTRY</span>
-<span class="n">SPLITTER_REGISTRY</span><span class="p">[</span><span class="s2">&quot;CustomSplitter&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">CustomSplitter</span>
+<span class="n">SPLITTER_REGISTRY</span><span class="p">[</span><span class="s2">"CustomSplitter"</span><span class="p">]</span> <span class="o">=</span> <span class="n">CustomSplitter</span>
 </code></pre></div>
 <h2 id="built-in-strategies">Built-in Strategies<a class="headerlink" href="#built-in-strategies" title="Permanent link">&para;</a></h2>
 <h3 id="paragraphsplit">ParagraphSplit<a class="headerlink" href="#paragraphsplit" title="Permanent link">&para;</a></h3>
@@ -1435,7 +1519,7 @@
 
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
-    <span class="n">splitting_strategy</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;paragraph&quot;</span><span class="p">}</span>
+    <span class="n">splitting_strategy</span><span class="o">=</span><span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"paragraph"</span><span class="p">}</span>
 <span class="p">)</span>
 </code></pre></div>
 <p><strong>Output:</strong> One chunk per paragraph.</p>
@@ -1445,9 +1529,9 @@
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="n">splitting_strategy</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;fixed_window&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;window&quot;</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>    <span class="c1"># 5 sentences per chunk</span>
-        <span class="s2">&quot;stride&quot;</span><span class="p">:</span> <span class="mi">3</span>     <span class="c1"># Move 3 sentences (overlap = window - stride)</span>
+        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"fixed_window"</span><span class="p">,</span>
+        <span class="s2">"window"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>    <span class="c1"># 5 sentences per chunk</span>
+        <span class="s2">"stride"</span><span class="p">:</span> <span class="mi">3</span>     <span class="c1"># Move 3 sentences (overlap = window - stride)</span>
     <span class="p">}</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -1467,8 +1551,8 @@ window=3, stride=2:
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="n">splitting_strategy</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;regex&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;pattern&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;\n\s*---\s*\n&quot;</span>  <span class="c1"># Split by &quot;---&quot; separator</span>
+        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"regex"</span><span class="p">,</span>
+        <span class="s2">"pattern"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"\n\s*---\s*\n"</span>  <span class="c1"># Split by "---" separator</span>
     <span class="p">}</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -1491,7 +1575,7 @@ window=3, stride=2:
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">delm.strategies</span><span class="w"> </span><span class="kn">import</span> <span class="n">SPLITTER_REGISTRY</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">SPLITTER_REGISTRY</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
-<span class="c1"># dict_keys([&#39;paragraph&#39;, &#39;fixed_window&#39;, &#39;regex&#39;, ...])</span>
+<span class="c1"># dict_keys(['paragraph', 'fixed_window', 'regex', ...])</span>
 </code></pre></div>
 
 
@@ -1582,10 +1666,10 @@ window=3, stride=2:
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

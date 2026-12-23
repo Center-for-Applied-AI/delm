@@ -14,14 +14,14 @@
         <link rel="prev" href="../cost-estimation/">
       
       
-        <link rel="next" href="../post-processing/">
+        <link rel="next" href="../stability/">
       
       
         
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -565,6 +565,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../user-guide/batch-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenAI Batch API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../user-guide/evaluation/" class="md-nav__link">
         
   
@@ -767,6 +795,34 @@
     
   
     Two-Stage Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/prompt-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipe: Prompt Refinement for Stability
   
 
     
@@ -1147,6 +1203,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../post-processing/" class="md-nav__link">
         
   
@@ -1377,9 +1461,9 @@
     <span class="n">matching_id_column</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">record_sample_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
     <span class="n">save_file_log</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">log_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">&quot;.delm/logs/performance_estimation&quot;</span><span class="p">,</span>
-    <span class="n">console_log_level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;INFO&quot;</span><span class="p">,</span>
-    <span class="n">file_log_level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;DEBUG&quot;</span>
+    <span class="n">log_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">".delm/logs/performance_estimation"</span><span class="p">,</span>
+    <span class="n">console_log_level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"INFO"</span><span class="p">,</span>
+    <span class="n">file_log_level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"DEBUG"</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]</span>
 </code></pre></div>
 <p><strong>Parameters:</strong>
@@ -1393,18 +1477,18 @@
 <p><strong>Returns:</strong> Tuple of:
 1. <strong>Metrics dictionary</strong> - Field-level metrics:
    <div class="highlight"><pre><span></span><code><span class="p">{</span>
-    <span class="s2">&quot;price&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">&quot;precision&quot;</span><span class="p">:</span> <span class="mf">0.95</span><span class="p">,</span>
-        <span class="s2">&quot;recall&quot;</span><span class="p">:</span> <span class="mf">0.90</span><span class="p">,</span>
-        <span class="s2">&quot;f1&quot;</span><span class="p">:</span> <span class="mf">0.92</span><span class="p">,</span>
-        <span class="s2">&quot;tp&quot;</span><span class="p">:</span> <span class="mi">38</span><span class="p">,</span> <span class="s2">&quot;fp&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;fn&quot;</span><span class="p">:</span> <span class="mi">4</span>
+    <span class="s2">"price"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"precision"</span><span class="p">:</span> <span class="mf">0.95</span><span class="p">,</span>
+        <span class="s2">"recall"</span><span class="p">:</span> <span class="mf">0.90</span><span class="p">,</span>
+        <span class="s2">"f1"</span><span class="p">:</span> <span class="mf">0.92</span><span class="p">,</span>
+        <span class="s2">"tp"</span><span class="p">:</span> <span class="mi">38</span><span class="p">,</span> <span class="s2">"fp"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"fn"</span><span class="p">:</span> <span class="mi">4</span>
     <span class="p">},</span>
-    <span class="s2">&quot;company&quot;</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">}</span>
+    <span class="s2">"company"</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div></p>
 <ol>
 <li><strong>Comparison DataFrame</strong> - Row-by-row comparisons:
-   <div class="highlight"><pre><span></span><code><span class="n">columns</span><span class="p">:</span> <span class="p">[</span><span class="n">matching_id_column</span><span class="p">,</span> <span class="s2">&quot;expected_dict&quot;</span><span class="p">,</span> <span class="s2">&quot;extracted_dict&quot;</span><span class="p">]</span>
+   <div class="highlight"><pre><span></span><code><span class="n">columns</span><span class="p">:</span> <span class="p">[</span><span class="n">matching_id_column</span><span class="p">,</span> <span class="s2">"expected_dict"</span><span class="p">,</span> <span class="s2">"extracted_dict"</span><span class="p">]</span>
 </code></pre></div></li>
 </ol>
 <p><strong>Warning:</strong> Makes real API calls (costs apply).</p>
@@ -1415,50 +1499,50 @@
 
 <span class="c1"># Prepare ground truth data</span>
 <span class="n">expected_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
-    <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
-    <span class="s2">&quot;expected_extraction&quot;</span><span class="p">:</span> <span class="p">[</span>
-        <span class="p">{</span><span class="s2">&quot;price&quot;</span><span class="p">:</span> <span class="mf">10.5</span><span class="p">,</span> <span class="s2">&quot;company&quot;</span><span class="p">:</span> <span class="s2">&quot;Apple&quot;</span><span class="p">},</span>
-        <span class="p">{</span><span class="s2">&quot;price&quot;</span><span class="p">:</span> <span class="mf">20.0</span><span class="p">,</span> <span class="s2">&quot;company&quot;</span><span class="p">:</span> <span class="s2">&quot;Microsoft&quot;</span><span class="p">},</span>
-        <span class="p">{</span><span class="s2">&quot;price&quot;</span><span class="p">:</span> <span class="mf">15.0</span><span class="p">,</span> <span class="s2">&quot;company&quot;</span><span class="p">:</span> <span class="s2">&quot;Google&quot;</span><span class="p">}</span>
+    <span class="s2">"id"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+    <span class="s2">"expected_extraction"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mf">10.5</span><span class="p">,</span> <span class="s2">"company"</span><span class="p">:</span> <span class="s2">"Apple"</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mf">20.0</span><span class="p">,</span> <span class="s2">"company"</span><span class="p">:</span> <span class="s2">"Microsoft"</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mf">15.0</span><span class="p">,</span> <span class="s2">"company"</span><span class="p">:</span> <span class="s2">"Google"</span><span class="p">}</span>
     <span class="p">]</span>
 <span class="p">})</span>
 
 <span class="c1"># Run performance estimation</span>
-<span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span><span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span> <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;openai&quot;</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o-mini&quot;</span><span class="p">)</span>
+<span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span><span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span> <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">)</span>
 
 <span class="n">metrics</span><span class="p">,</span> <span class="n">comparison</span> <span class="o">=</span> <span class="n">estimate_performance</span><span class="p">(</span>
     <span class="n">config</span><span class="o">=</span><span class="n">delm</span><span class="p">,</span>
-    <span class="n">data_source</span><span class="o">=</span><span class="s2">&quot;data.csv&quot;</span><span class="p">,</span>
+    <span class="n">data_source</span><span class="o">=</span><span class="s2">"data.csv"</span><span class="p">,</span>
     <span class="n">expected_extraction_output_df</span><span class="o">=</span><span class="n">expected_df</span><span class="p">,</span>
-    <span class="n">true_json_column</span><span class="o">=</span><span class="s2">&quot;expected_extraction&quot;</span><span class="p">,</span>
-    <span class="n">matching_id_column</span><span class="o">=</span><span class="s2">&quot;id&quot;</span>
+    <span class="n">true_json_column</span><span class="o">=</span><span class="s2">"expected_extraction"</span><span class="p">,</span>
+    <span class="n">matching_id_column</span><span class="o">=</span><span class="s2">"id"</span>
 <span class="p">)</span>
 
 <span class="c1"># Analyze results</span>
 <span class="k">for</span> <span class="n">field</span><span class="p">,</span> <span class="n">scores</span> <span class="ow">in</span> <span class="n">metrics</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s2">: Precision=</span><span class="si">{</span><span class="n">scores</span><span class="p">[</span><span class="s1">&#39;precision&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, Recall=</span><span class="si">{</span><span class="n">scores</span><span class="p">[</span><span class="s1">&#39;recall&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s2">: Precision=</span><span class="si">{</span><span class="n">scores</span><span class="p">[</span><span class="s1">'precision'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, Recall=</span><span class="si">{</span><span class="n">scores</span><span class="p">[</span><span class="s1">'recall'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># Inspect individual failures</span>
-<span class="n">comparison</span><span class="p">[</span><span class="n">comparison</span><span class="p">[</span><span class="s2">&quot;extracted_dict&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">comparison</span><span class="p">[</span><span class="s2">&quot;expected_dict&quot;</span><span class="p">]]</span>
+<span class="n">comparison</span><span class="p">[</span><span class="n">comparison</span><span class="p">[</span><span class="s2">"extracted_dict"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">comparison</span><span class="p">[</span><span class="s2">"expected_dict"</span><span class="p">]]</span>
 </code></pre></div>
 <h2 id="matching-records">Matching Records<a class="headerlink" href="#matching-records" title="Permanent link">&para;</a></h2>
 <h3 id="for-dataframes-with-ids">For DataFrames with IDs<a class="headerlink" href="#for-dataframes-with-ids" title="Permanent link">&para;</a></h3>
 <p>Use any existing ID column:</p>
-<div class="highlight"><pre><span></span><code><span class="n">matching_id_column</span><span class="o">=</span><span class="s2">&quot;record_id&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="n">matching_id_column</span><span class="o">=</span><span class="s2">"record_id"</span>
 </code></pre></div>
 <h3 id="for-directories-of-files">For Directories of Files<a class="headerlink" href="#for-directories-of-files" title="Permanent link">&para;</a></h3>
 <p>Use <code>delm_file_name</code> (automatically generated):</p>
 <div class="highlight"><pre><span></span><code><span class="n">expected_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
-    <span class="s2">&quot;delm_file_name&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;doc1.pdf&quot;</span><span class="p">,</span> <span class="s2">&quot;doc2.pdf&quot;</span><span class="p">],</span>
-    <span class="s2">&quot;expected_extraction&quot;</span><span class="p">:</span> <span class="p">[</span><span class="o">...</span><span class="p">]</span>
+    <span class="s2">"delm_file_name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"doc1.pdf"</span><span class="p">,</span> <span class="s2">"doc2.pdf"</span><span class="p">],</span>
+    <span class="s2">"expected_extraction"</span><span class="p">:</span> <span class="p">[</span><span class="o">...</span><span class="p">]</span>
 <span class="p">})</span>
 
 <span class="n">estimate_performance</span><span class="p">(</span>
     <span class="n">config</span><span class="o">=</span><span class="n">delm</span><span class="p">,</span>
-    <span class="n">data_source</span><span class="o">=</span><span class="s2">&quot;pdfs/&quot;</span><span class="p">,</span>  <span class="c1"># Directory</span>
+    <span class="n">data_source</span><span class="o">=</span><span class="s2">"pdfs/"</span><span class="p">,</span>  <span class="c1"># Directory</span>
     <span class="n">expected_extraction_output_df</span><span class="o">=</span><span class="n">expected_df</span><span class="p">,</span>
-    <span class="n">true_json_column</span><span class="o">=</span><span class="s2">&quot;expected_extraction&quot;</span><span class="p">,</span>
-    <span class="n">matching_id_column</span><span class="o">=</span><span class="s2">&quot;delm_file_name&quot;</span>  <span class="c1"># Match by filename</span>
+    <span class="n">true_json_column</span><span class="o">=</span><span class="s2">"expected_extraction"</span><span class="p">,</span>
+    <span class="n">matching_id_column</span><span class="o">=</span><span class="s2">"delm_file_name"</span>  <span class="c1"># Match by filename</span>
 <span class="p">)</span>
 </code></pre></div>
 
@@ -1507,13 +1591,13 @@
         
         
           
-          <a href="../post-processing/" class="md-footer__link md-footer__link--next" aria-label="Next: Post-Processing">
+          <a href="../stability/" class="md-footer__link md-footer__link--next" aria-label="Next: Stability">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Post-Processing
+                Stability
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -1550,10 +1634,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

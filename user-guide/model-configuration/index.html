@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -781,6 +781,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../batch-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenAI Batch API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../evaluation/" class="md-nav__link">
         
   
@@ -983,6 +1011,34 @@
     
   
     Two-Stage Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/prompt-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipe: Prompt Refinement for Stability
   
 
     
@@ -1233,6 +1289,34 @@
     
   
     Performance Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stability
   
 
     
@@ -1621,22 +1705,22 @@
 <span class="c1"># OpenAI (default)</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">my_schema</span><span class="p">,</span>
-    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;openai&quot;</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o-mini&quot;</span><span class="p">,</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="c1"># Anthropic</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">my_schema</span><span class="p">,</span>
-    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;anthropic&quot;</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;claude-3-5-sonnet-20241022&quot;</span><span class="p">,</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"anthropic"</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"claude-3-5-sonnet-20241022"</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="c1"># Google Gemini</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">my_schema</span><span class="p">,</span>
-    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;google&quot;</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gemini-1.5-flash&quot;</span><span class="p">,</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"google"</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"gemini-1.5-flash"</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
 <h2 id="custom-api-endpoints-with-base_url">Custom API Endpoints with <code>base_url</code><a class="headerlink" href="#custom-api-endpoints-with-base_url" title="Permanent link">&para;</a></h2>
@@ -1647,9 +1731,9 @@
 
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">my_schema</span><span class="p">,</span>
-    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;openai&quot;</span><span class="p">,</span> 
-    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o-mini&quot;</span><span class="p">,</span>
-    <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;http://127.0.0.1:1234/v1&quot;</span><span class="p">,</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span> 
+    <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">,</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s2">"http://127.0.0.1:1234/v1"</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
 <h4 id="ollama">Ollama<a class="headerlink" href="#ollama" title="Permanent link">&para;</a></h4>
@@ -1657,9 +1741,9 @@
 
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">my_schema</span><span class="p">,</span>
-    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;ollama&quot;</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;llama3.2&quot;</span><span class="p">,</span>
-    <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;http://localhost:11434/v1&quot;</span><span class="p">,</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"ollama"</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"llama3.2"</span><span class="p">,</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s2">"http://localhost:11434/v1"</span><span class="p">,</span>
     <span class="n">track_cost</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -1702,10 +1786,10 @@
 
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">my_schema</span><span class="p">,</span>
-    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;openai&quot;</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;your-model&quot;</span><span class="p">,</span>
-    <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;http://localhost:1234/v1&quot;</span><span class="p">,</span>
-    <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;json_schema&quot;</span><span class="p">,</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"your-model"</span><span class="p">,</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s2">"http://localhost:1234/v1"</span><span class="p">,</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"json_schema"</span><span class="p">,</span>
     <span class="n">track_cost</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -1715,10 +1799,10 @@
 
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">my_schema</span><span class="p">,</span>
-    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;openai&quot;</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;your-model&quot;</span><span class="p">,</span>
-    <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;http://localhost:8000/v1&quot;</span><span class="p">,</span>
-    <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;md_json&quot;</span><span class="p">,</span>  <span class="c1"># Works with almost any server</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"your-model"</span><span class="p">,</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s2">"http://localhost:8000/v1"</span><span class="p">,</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"md_json"</span><span class="p">,</span>  <span class="c1"># Works with almost any server</span>
     <span class="n">track_cost</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -1728,8 +1812,8 @@
 
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">my_schema</span><span class="p">,</span>
-    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;openai&quot;</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o-mini&quot;</span><span class="p">,</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">,</span>
     <span class="n">max_completion_tokens</span><span class="o">=</span><span class="mi">2048</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -1740,10 +1824,10 @@
 <span class="c1"># Disable request storage on Fireworks AI</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">my_schema</span><span class="p">,</span>
-    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;openai&quot;</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;accounts/fireworks/models/llama-v3p1-8b-instruct&quot;</span><span class="p">,</span>
-    <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.fireworks.ai/inference/v1&quot;</span><span class="p">,</span>
-    <span class="n">api_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;store&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"accounts/fireworks/models/llama-v3p1-8b-instruct"</span><span class="p">,</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s2">"https://api.fireworks.ai/inference/v1"</span><span class="p">,</span>
+    <span class="n">api_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"store"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
 <span class="p">)</span>
 </code></pre></div>
 <p>Any keys in <code>api_kwargs</code> are unpacked into the <code>instructor</code> <code>create_with_completion</code> call alongside <code>model</code>, <code>temperature</code>, <code>messages</code>, etc.</p>
@@ -1795,7 +1879,7 @@
 </tbody>
 </table>
 <div class="highlight"><pre><span></span><code><span class="c1"># Set your API key</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">OPENAI_API_KEY</span><span class="o">=</span><span class="s2">&quot;sk-...&quot;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">OPENAI_API_KEY</span><span class="o">=</span><span class="s2">"sk-..."</span>
 </code></pre></div>
 <p>For local servers that don't require authentication, some providers (like Ollama) use placeholder keys automatically.</p>
 
@@ -1887,10 +1971,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

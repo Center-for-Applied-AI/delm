@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -565,6 +565,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../user-guide/batch-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenAI Batch API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../user-guide/evaluation/" class="md-nav__link">
         
   
@@ -767,6 +795,34 @@
     
   
     Two-Stage Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/prompt-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipe: Prompt Refinement for Stability
   
 
     
@@ -1269,6 +1325,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../post-processing/" class="md-nav__link">
         
   
@@ -1613,12 +1697,13 @@
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">delm</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExtractionVariable</span>
 
 <span class="n">variable</span> <span class="o">=</span> <span class="n">ExtractionVariable</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;price&quot;</span><span class="p">,</span>
-    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;The price mentioned in the text&quot;</span><span class="p">,</span>
-    <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"The price mentioned in the text"</span><span class="p">,</span>
+    <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">,</span>
     <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="n">allowed_values</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">validate_in_text</span><span class="o">=</span><span class="kc">False</span>
+    <span class="n">validate_in_text</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">independent</span><span class="o">=</span><span class="kc">False</span>
 <span class="p">)</span>
 </code></pre></div>
 <h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
@@ -1654,19 +1739,25 @@
 <td><code>required</code></td>
 <td><code>bool</code></td>
 <td><code>False</code></td>
-<td>If <code>True</code>, extraction fails if field is missing</td>
+<td>If <code>True</code>, the field is non-nullable in the response schema, and results without it are discarded</td>
 </tr>
 <tr>
 <td><code>allowed_values</code></td>
-<td><code>List[str] \| None</code></td>
+<td><code>list \| None</code></td>
 <td><code>None</code></td>
-<td>Restrict to specific values</td>
+<td>Restrict to specific values matching <code>data_type</code>; sent to the model as an enum</td>
 </tr>
 <tr>
 <td><code>validate_in_text</code></td>
 <td><code>bool</code></td>
 <td><code>False</code></td>
 <td>If <code>True</code>, extracted value must appear in text</td>
+</tr>
+<tr>
+<td><code>independent</code></td>
+<td><code>bool</code></td>
+<td><code>False</code></td>
+<td>If <code>True</code>, extract in a separate LLM request (see <a href="../../user-guide/schemas/#independent-variables">Independent Variables</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -1710,69 +1801,77 @@
 </table>
 <h3 id="lists">Lists<a class="headerlink" href="#lists" title="Permanent link">&para;</a></h3>
 <p>Prefix with brackets: <code>"[string]"</code>, <code>"[number]"</code>, etc.</p>
-<div class="highlight"><pre><span></span><code><span class="n">ExtractionVariable</span><span class="p">(</span><span class="s2">&quot;tags&quot;</span><span class="p">,</span> <span class="s2">&quot;Product tags&quot;</span><span class="p">,</span> <span class="s2">&quot;[string]&quot;</span><span class="p">)</span>
-<span class="c1"># Output: {&quot;tags&quot;: [&quot;electronics&quot;, &quot;gadgets&quot;, &quot;home&quot;]}</span>
+<div class="highlight"><pre><span></span><code><span class="n">ExtractionVariable</span><span class="p">(</span><span class="s2">"tags"</span><span class="p">,</span> <span class="s2">"Product tags"</span><span class="p">,</span> <span class="s2">"[string]"</span><span class="p">)</span>
+<span class="c1"># Output: {"tags": ["electronics", "gadgets", "home"]}</span>
 </code></pre></div>
 <h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h2>
 <h3 id="basic-variable">Basic Variable<a class="headerlink" href="#basic-variable" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="n">ExtractionVariable</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;company&quot;</span><span class="p">,</span>
-    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;The company name mentioned in the text&quot;</span><span class="p">,</span>
-    <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"company"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"The company name mentioned in the text"</span><span class="p">,</span>
+    <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span>
 <span class="p">)</span>
 </code></pre></div>
 <h3 id="required-variable">Required Variable<a class="headerlink" href="#required-variable" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="n">ExtractionVariable</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;transaction_id&quot;</span><span class="p">,</span>
-    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Unique transaction identifier&quot;</span><span class="p">,</span>
-    <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">,</span>
-    <span class="n">required</span><span class="o">=</span><span class="kc">True</span>  <span class="c1"># Extraction fails if missing</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"transaction_id"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"Unique transaction identifier"</span><span class="p">,</span>
+    <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">,</span>
+    <span class="n">required</span><span class="o">=</span><span class="kc">True</span>  <span class="c1"># Model must return a value</span>
 <span class="p">)</span>
 </code></pre></div>
 <h3 id="restricted-values">Restricted Values<a class="headerlink" href="#restricted-values" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="n">ExtractionVariable</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;commodity&quot;</span><span class="p">,</span>
-    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Type of commodity mentioned&quot;</span><span class="p">,</span>
-    <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">,</span>
-    <span class="n">allowed_values</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;oil&quot;</span><span class="p">,</span> <span class="s2">&quot;gas&quot;</span><span class="p">,</span> <span class="s2">&quot;gold&quot;</span><span class="p">,</span> <span class="s2">&quot;silver&quot;</span><span class="p">]</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"commodity"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"Type of commodity mentioned"</span><span class="p">,</span>
+    <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">,</span>
+    <span class="n">allowed_values</span><span class="o">=</span><span class="p">[</span><span class="s2">"oil"</span><span class="p">,</span> <span class="s2">"gas"</span><span class="p">,</span> <span class="s2">"gold"</span><span class="p">,</span> <span class="s2">"silver"</span><span class="p">]</span>
+<span class="p">)</span>
+
+<span class="n">ExtractionVariable</span><span class="p">(</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"rating"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"Rating from 1 to 5"</span><span class="p">,</span>
+    <span class="n">data_type</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">,</span>
+    <span class="n">allowed_values</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>  <span class="c1"># ["1", "2"] would raise ValueError</span>
 <span class="p">)</span>
 </code></pre></div>
+<p>See <a href="../../user-guide/schemas/#required-fields-and-allowed-values">Required Fields and Allowed Values</a> for how these are enforced.</p>
 <h3 id="text-validation">Text Validation<a class="headerlink" href="#text-validation" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="n">ExtractionVariable</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;ceo_name&quot;</span><span class="p">,</span>
-    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;CEO name&quot;</span><span class="p">,</span>
-    <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"ceo_name"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"CEO name"</span><span class="p">,</span>
+    <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">,</span>
     <span class="n">validate_in_text</span><span class="o">=</span><span class="kc">True</span>  <span class="c1"># Value must appear exactly in text</span>
 <span class="p">)</span>
 </code></pre></div>
 <h3 id="list-variable">List Variable<a class="headerlink" href="#list-variable" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="n">ExtractionVariable</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;prices&quot;</span><span class="p">,</span>
-    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;All prices mentioned&quot;</span><span class="p">,</span>
-    <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;[number]&quot;</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"prices"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"All prices mentioned"</span><span class="p">,</span>
+    <span class="n">data_type</span><span class="o">=</span><span class="s2">"[number]"</span>
 <span class="p">)</span>
-<span class="c1"># Output: {&quot;prices&quot;: [10.5, 20.0, 15.75]}</span>
+<span class="c1"># Output: {"prices": [10.5, 20.0, 15.75]}</span>
 </code></pre></div>
 <h2 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h2>
 <h3 id="from_dict">from_dict()<a class="headerlink" href="#from_dict" title="Permanent link">&para;</a></h3>
 <p>Create ExtractionVariable from dictionary.</p>
 <div class="highlight"><pre><span></span><code><span class="n">variable</span> <span class="o">=</span> <span class="n">ExtractionVariable</span><span class="o">.</span><span class="n">from_dict</span><span class="p">({</span>
-    <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;price&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;Price value&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;data_type&quot;</span><span class="p">:</span> <span class="s2">&quot;number&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;required&quot;</span><span class="p">:</span> <span class="kc">False</span>
+    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"price"</span><span class="p">,</span>
+    <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Price value"</span><span class="p">,</span>
+    <span class="s2">"data_type"</span><span class="p">:</span> <span class="s2">"number"</span><span class="p">,</span>
+    <span class="s2">"required"</span><span class="p">:</span> <span class="kc">False</span>
 <span class="p">})</span>
 </code></pre></div>
 <hr />
 <h3 id="to_dict">to_dict()<a class="headerlink" href="#to_dict" title="Permanent link">&para;</a></h3>
 <p>Convert to dictionary.</p>
 <div class="highlight"><pre><span></span><code><span class="n">variable_dict</span> <span class="o">=</span> <span class="n">variable</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
-<span class="c1"># Returns: {&quot;name&quot;: &quot;price&quot;, &quot;description&quot;: &quot;...&quot;, ...}</span>
+<span class="c1"># Returns: {"name": "price", "description": "...", ...}</span>
 </code></pre></div>
 <hr />
 <h3 id="is_list">is_list()<a class="headerlink" href="#is_list" title="Permanent link">&para;</a></h3>
 <p>Check if variable represents a list.</p>
-<div class="highlight"><pre><span></span><code><span class="n">variable</span><span class="o">.</span><span class="n">is_list</span><span class="p">()</span>  <span class="c1"># True if data_type is &quot;[...]&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="n">variable</span><span class="o">.</span><span class="n">is_list</span><span class="p">()</span>  <span class="c1"># True if data_type is "[...]"</span>
 </code></pre></div>
 
 
@@ -1863,10 +1962,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

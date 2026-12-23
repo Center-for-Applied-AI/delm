@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -565,6 +565,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../user-guide/batch-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenAI Batch API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../user-guide/evaluation/" class="md-nav__link">
         
   
@@ -973,6 +1001,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prompt-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipe: Prompt Refinement for Stability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1210,6 +1266,34 @@
     
   
     Performance Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stability
   
 
     
@@ -1542,26 +1626,26 @@
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">delm</span><span class="w"> </span><span class="kn">import</span> <span class="n">DELM</span><span class="p">,</span> <span class="n">Schema</span><span class="p">,</span> <span class="n">ExtractionVariable</span>
 
 <span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">([</span>
-    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;price&quot;</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Price value&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span><span class="p">)</span>
+    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Price value"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">)</span>
 <span class="p">])</span>
 
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
-    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;openai&quot;</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o-mini&quot;</span><span class="p">,</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">,</span>
     <span class="n">temperature</span><span class="o">=</span><span class="mf">0.0</span>
 <span class="p">)</span>
 
-<span class="n">results</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">&quot;data.csv&quot;</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">"data.csv"</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="yaml-config-api">YAML Config API<a class="headerlink" href="#yaml-config-api" title="Permanent link">&para;</a></h2>
 <h3 id="loading-from-yaml">Loading from YAML<a class="headerlink" href="#loading-from-yaml" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">delm</span><span class="w"> </span><span class="kn">import</span> <span class="n">DELM</span>
 
 <span class="c1"># Load config from YAML</span>
-<span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="o">.</span><span class="n">from_config</span><span class="p">(</span><span class="s2">&quot;config.yaml&quot;</span><span class="p">)</span>
+<span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="o">.</span><span class="n">from_config</span><span class="p">(</span><span class="s2">"config.yaml"</span><span class="p">)</span>
 
-<span class="n">results</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">&quot;data.csv&quot;</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">"data.csv"</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="config-file-structure">Config File Structure<a class="headerlink" href="#config-file-structure" title="Permanent link">&para;</a></h3>
 <p>DELM config files use a <strong>flat structure</strong> with all parameters at the top level:</p>
@@ -1569,18 +1653,18 @@
 
 <span class="c1"># Schema (REQUIRED) - can be inline dict or path to schema file</span>
 <span class="nt">schema</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">schema_type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;simple&quot;</span>
+<span class="w">  </span><span class="nt">schema_type</span><span class="p">:</span><span class="w"> </span><span class="s">"simple"</span>
 <span class="w">  </span><span class="nt">variables</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;price&quot;</span>
-<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Price</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">mentioned&quot;</span>
-<span class="w">      </span><span class="nt">data_type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;number&quot;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"price"</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Price</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">mentioned"</span>
+<span class="w">      </span><span class="nt">data_type</span><span class="p">:</span><span class="w"> </span><span class="s">"number"</span>
 
 <span class="c1"># OR reference external schema file</span>
-<span class="c1"># schema: &quot;schema.yaml&quot;</span>
+<span class="c1"># schema: "schema.yaml"</span>
 
 <span class="c1"># LLM Settings</span>
-<span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;openai&quot;</span><span class="w">              </span><span class="c1"># REQUIRED: &quot;openai&quot;, &quot;anthropic&quot;, &quot;google&quot;, &quot;groq&quot;, etc.</span>
-<span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;gpt-4o-mini&quot;</span><span class="w">            </span><span class="c1"># REQUIRED: Model identifier</span>
+<span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="s">"openai"</span><span class="w">              </span><span class="c1"># REQUIRED: "openai", "anthropic", "google", "groq", etc.</span>
+<span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="s">"gpt-4o-mini"</span><span class="w">            </span><span class="c1"># REQUIRED: Model identifier</span>
 <span class="nt">temperature</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span><span class="w">                 </span><span class="c1"># Default: 0.0, Range: 0.0-2.0</span>
 
 <span class="c1"># Processing Settings</span>
@@ -1603,21 +1687,21 @@
 <span class="nt">model_output_cost_per_1M_tokens</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Default: auto-detected via tokencost</span>
 
 <span class="c1"># Data Preprocessing  </span>
-<span class="nt">target_column</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;text&quot;</span><span class="w">            </span><span class="c1"># Default: &quot;text&quot;, input text column name</span>
+<span class="nt">target_column</span><span class="p">:</span><span class="w"> </span><span class="s">"text"</span><span class="w">            </span><span class="c1"># Default: "text", input text column name</span>
 <span class="nt">drop_target_column</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">        </span><span class="c1"># Default: false, whether to drop target column after processing</span>
-<span class="nt">score_filter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">               </span><span class="c1"># Default: null, pandas query like &quot;delm_score &gt;= 0.7&quot;</span>
+<span class="nt">score_filter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">               </span><span class="c1"># Default: null, pandas query like "delm_score &gt;= 0.7"</span>
 
 <span class="c1"># Text Splitting (optional)</span>
 <span class="nt">splitting_strategy</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ParagraphSplit&quot;</span><span class="w">         </span><span class="c1"># Options: &quot;ParagraphSplit&quot;, &quot;FixedWindowSplit&quot;, &quot;RegexSplit&quot;, null</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"ParagraphSplit"</span><span class="w">         </span><span class="c1"># Options: "ParagraphSplit", "FixedWindowSplit", "RegexSplit", null</span>
 <span class="w">  </span><span class="c1"># window: 5                    # For FixedWindowSplit only</span>
 <span class="w">  </span><span class="c1"># stride: 5                    # For FixedWindowSplit only</span>
-<span class="w">  </span><span class="c1"># pattern: &quot;\n\n&quot;              # For RegexSplit only</span>
+<span class="w">  </span><span class="c1"># pattern: "\n\n"              # For RegexSplit only</span>
 
 <span class="c1"># Relevance Scoring (optional)</span>
 <span class="nt">relevance_scorer</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;KeywordScorer&quot;</span><span class="w">          </span><span class="c1"># Options: &quot;KeywordScorer&quot;, &quot;FuzzyScorer&quot;, null</span>
-<span class="w">  </span><span class="nt">keywords</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;price&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;forecast&quot;</span><span class="p p-Indicator">]</span><span class="w">  </span><span class="c1"># For KeywordScorer/FuzzyScorer</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"KeywordScorer"</span><span class="w">          </span><span class="c1"># Options: "KeywordScorer", "FuzzyScorer", null</span>
+<span class="w">  </span><span class="nt">keywords</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"price"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"forecast"</span><span class="p p-Indicator">]</span><span class="w">  </span><span class="c1"># For KeywordScorer/FuzzyScorer</span>
 
 <span class="c1"># Prompt Customization (optional)</span>
 <span class="nt">prompt_template</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
@@ -1628,33 +1712,33 @@
 <span class="w">  </span><span class="no">Text to analyze:</span>
 <span class="w">  </span><span class="no">{text}</span>
 
-<span class="nt">system_prompt</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;You</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">precise</span><span class="nv"> </span><span class="s">data-extraction</span><span class="nv"> </span><span class="s">assistant.&quot;</span>
+<span class="nt">system_prompt</span><span class="p">:</span><span class="w"> </span><span class="s">"You</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">precise</span><span class="nv"> </span><span class="s">data-extraction</span><span class="nv"> </span><span class="s">assistant."</span>
 
 <span class="c1"># Caching Settings</span>
-<span class="nt">cache_backend</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;sqlite&quot;</span><span class="w">          </span><span class="c1"># Default: &quot;sqlite&quot;, Options: &quot;sqlite&quot;, &quot;lmdb&quot;, &quot;filesystem&quot;</span>
-<span class="nt">cache_path</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;.delm/cache&quot;</span><span class="w">        </span><span class="c1"># Default: &quot;.delm/cache&quot;</span>
+<span class="nt">cache_backend</span><span class="p">:</span><span class="w"> </span><span class="s">"sqlite"</span><span class="w">          </span><span class="c1"># Default: "sqlite", Options: "sqlite", "lmdb", "filesystem"</span>
+<span class="nt">cache_path</span><span class="p">:</span><span class="w"> </span><span class="s">".delm/cache"</span><span class="w">        </span><span class="c1"># Default: ".delm/cache"</span>
 <span class="nt">cache_max_size_mb</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">512</span><span class="w">           </span><span class="c1"># Default: 512</span>
-<span class="nt">cache_synchronous</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;normal&quot;</span><span class="w">      </span><span class="c1"># Default: &quot;normal&quot;, Options: &quot;normal&quot;, &quot;full&quot; (SQLite only)</span>
+<span class="nt">cache_synchronous</span><span class="p">:</span><span class="w"> </span><span class="s">"normal"</span><span class="w">      </span><span class="c1"># Default: "normal", Options: "normal", "full" (SQLite only)</span>
 </code></pre></div>
 <h2 id="separate-schema-files">Separate Schema Files<a class="headerlink" href="#separate-schema-files" title="Permanent link">&para;</a></h2>
 <p>You can define schemas in separate YAML files:</p>
 <p><strong>config.yaml:</strong>
-<div class="highlight"><pre><span></span><code><span class="nt">schema</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;schema.yaml&quot;</span><span class="w">  </span><span class="c1"># Path to schema file</span>
-<span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;openai&quot;</span>
-<span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;gpt-4o-mini&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nt">schema</span><span class="p">:</span><span class="w"> </span><span class="s">"schema.yaml"</span><span class="w">  </span><span class="c1"># Path to schema file</span>
+<span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="s">"openai"</span>
+<span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="s">"gpt-4o-mini"</span>
 <span class="c1"># ... other settings</span>
 </code></pre></div></p>
 <p><strong>schema.yaml:</strong>
-<div class="highlight"><pre><span></span><code><span class="nt">schema_type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;simple&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nt">schema_type</span><span class="p">:</span><span class="w"> </span><span class="s">"simple"</span>
 <span class="nt">variables</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;price&quot;</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Price</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">mentioned</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">text&quot;</span>
-<span class="w">    </span><span class="nt">data_type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;number&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"price"</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Price</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">mentioned</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">text"</span>
+<span class="w">    </span><span class="nt">data_type</span><span class="p">:</span><span class="w"> </span><span class="s">"number"</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;company&quot;</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Company</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">if</span><span class="nv"> </span><span class="s">mentioned&quot;</span>
-<span class="w">    </span><span class="nt">data_type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;string&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"company"</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Company</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">if</span><span class="nv"> </span><span class="s">mentioned"</span>
+<span class="w">    </span><span class="nt">data_type</span><span class="p">:</span><span class="w"> </span><span class="s">"string"</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">validate_in_text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div></p>
@@ -1663,29 +1747,29 @@
 <p><strong>config.yaml:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1"># Schema definition</span>
 <span class="nt">schema</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">schema_type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;nested&quot;</span>
-<span class="w">  </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;commodities&quot;</span>
+<span class="w">  </span><span class="nt">schema_type</span><span class="p">:</span><span class="w"> </span><span class="s">"nested"</span>
+<span class="w">  </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="s">"commodities"</span>
 <span class="w">  </span><span class="nt">variables</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;commodity_type&quot;</span>
-<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Type</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">commodity</span><span class="nv"> </span><span class="s">mentioned&quot;</span>
-<span class="w">      </span><span class="nt">data_type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;string&quot;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"commodity_type"</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Type</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">commodity</span><span class="nv"> </span><span class="s">mentioned"</span>
+<span class="w">      </span><span class="nt">data_type</span><span class="p">:</span><span class="w"> </span><span class="s">"string"</span>
 <span class="w">      </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">      </span><span class="nt">allowed_values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;oil&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;gas&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;gold&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;copper&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">allowed_values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"oil"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"gas"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"gold"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"copper"</span><span class="p p-Indicator">]</span>
 <span class="w">      </span><span class="nt">validate_in_text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;price&quot;</span>
-<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Price</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">if</span><span class="nv"> </span><span class="s">mentioned&quot;</span>
-<span class="w">      </span><span class="nt">data_type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;number&quot;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"price"</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Price</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">if</span><span class="nv"> </span><span class="s">mentioned"</span>
+<span class="w">      </span><span class="nt">data_type</span><span class="p">:</span><span class="w"> </span><span class="s">"number"</span>
 <span class="w">      </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;unit&quot;</span>
-<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Unit</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">measurement</span><span class="nv"> </span><span class="s">(barrel,</span><span class="nv"> </span><span class="s">ounce,</span><span class="nv"> </span><span class="s">ton)&quot;</span>
-<span class="w">      </span><span class="nt">data_type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;string&quot;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"unit"</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Unit</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">measurement</span><span class="nv"> </span><span class="s">(barrel,</span><span class="nv"> </span><span class="s">ounce,</span><span class="nv"> </span><span class="s">ton)"</span>
+<span class="w">      </span><span class="nt">data_type</span><span class="p">:</span><span class="w"> </span><span class="s">"string"</span>
 <span class="w">      </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 
 <span class="c1"># LLM configuration</span>
-<span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;openai&quot;</span>
-<span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;gpt-4o-mini&quot;</span>
+<span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="s">"openai"</span>
+<span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="s">"gpt-4o-mini"</span>
 <span class="nt">temperature</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 <span class="nt">batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
 <span class="nt">max_workers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
@@ -1700,17 +1784,17 @@
 <span class="nt">max_budget</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50.0</span>
 
 <span class="c1"># Preprocessing</span>
-<span class="nt">target_column</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;text&quot;</span>
+<span class="nt">target_column</span><span class="p">:</span><span class="w"> </span><span class="s">"text"</span>
 <span class="nt">drop_target_column</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 
 <span class="nt">splitting_strategy</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ParagraphSplit&quot;</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"ParagraphSplit"</span>
 
 <span class="nt">relevance_scorer</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;KeywordScorer&quot;</span>
-<span class="w">  </span><span class="nt">keywords</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;price&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;forecast&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;guidance&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;commodity&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"KeywordScorer"</span>
+<span class="w">  </span><span class="nt">keywords</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"price"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"forecast"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"guidance"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"commodity"</span><span class="p p-Indicator">]</span>
 
-<span class="nt">score_filter</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;delm_score</span><span class="nv"> </span><span class="s">&gt;=</span><span class="nv"> </span><span class="s">0.5&quot;</span>
+<span class="nt">score_filter</span><span class="p">:</span><span class="w"> </span><span class="s">"delm_score</span><span class="nv"> </span><span class="s">&gt;=</span><span class="nv"> </span><span class="s">0.5"</span>
 
 <span class="c1"># Custom prompts</span>
 <span class="nt">prompt_template</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
@@ -1723,23 +1807,23 @@
 <span class="w">  </span><span class="no">Text:</span>
 <span class="w">  </span><span class="no">{text}</span>
 
-<span class="nt">system_prompt</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;You</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">commodity</span><span class="nv"> </span><span class="s">price</span><span class="nv"> </span><span class="s">extraction</span><span class="nv"> </span><span class="s">specialist.</span><span class="nv"> </span><span class="s">Extract</span><span class="nv"> </span><span class="s">only</span><span class="nv"> </span><span class="s">factual</span><span class="nv"> </span><span class="s">information</span><span class="nv"> </span><span class="s">explicitly</span><span class="nv"> </span><span class="s">stated</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">text.&quot;</span>
+<span class="nt">system_prompt</span><span class="p">:</span><span class="w"> </span><span class="s">"You</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">commodity</span><span class="nv"> </span><span class="s">price</span><span class="nv"> </span><span class="s">extraction</span><span class="nv"> </span><span class="s">specialist.</span><span class="nv"> </span><span class="s">Extract</span><span class="nv"> </span><span class="s">only</span><span class="nv"> </span><span class="s">factual</span><span class="nv"> </span><span class="s">information</span><span class="nv"> </span><span class="s">explicitly</span><span class="nv"> </span><span class="s">stated</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">text."</span>
 
 <span class="c1"># Caching</span>
-<span class="nt">cache_backend</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;sqlite&quot;</span>
-<span class="nt">cache_path</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;.delm/cache&quot;</span>
+<span class="nt">cache_backend</span><span class="p">:</span><span class="w"> </span><span class="s">"sqlite"</span>
+<span class="nt">cache_path</span><span class="p">:</span><span class="w"> </span><span class="s">".delm/cache"</span>
 <span class="nt">cache_max_size_mb</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1024</span>
 </code></pre></div></p>
 <p><strong>Usage:</strong>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">delm</span><span class="w"> </span><span class="kn">import</span> <span class="n">DELM</span>
 
 <span class="c1"># Load and run</span>
-<span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="o">.</span><span class="n">from_config</span><span class="p">(</span><span class="s2">&quot;config.yaml&quot;</span><span class="p">)</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">&quot;data/reports.csv&quot;</span><span class="p">)</span>
+<span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="o">.</span><span class="n">from_config</span><span class="p">(</span><span class="s2">"config.yaml"</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">"data/reports.csv"</span><span class="p">)</span>
 
 <span class="c1"># Get cost summary</span>
 <span class="n">cost_summary</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">get_cost_summary</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total cost: $</span><span class="si">{</span><span class="n">cost_summary</span><span class="p">[</span><span class="s1">&#39;total_cost&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total cost: $</span><span class="si">{</span><span class="n">cost_summary</span><span class="p">[</span><span class="s1">'total_cost'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div></p>
 <h2 id="configuration-reference">Configuration Reference<a class="headerlink" href="#configuration-reference" title="Permanent link">&para;</a></h2>
 <h3 id="schema-required">Schema (Required)<a class="headerlink" href="#schema-required" title="Permanent link">&para;</a></h3>
@@ -2052,10 +2136,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

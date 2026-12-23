@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -667,6 +667,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../user-guide/batch-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenAI Batch API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../user-guide/evaluation/" class="md-nav__link">
         
   
@@ -869,6 +897,34 @@
     
   
     Two-Stage Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../advanced/prompt-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipe: Prompt Refinement for Stability
   
 
     
@@ -1139,6 +1195,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../reference/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../reference/post-processing/" class="md-nav__link">
         
   
@@ -1362,7 +1446,7 @@
 <p>DELM requires API keys for the LLM providers you use. You must set these environment variables before using DELM.</p>
 <p>For a complete list of supported providers and their required environment variable names, see the <a href="https://python.useinstructor.com/hub/">Instructor documentation</a>.</p>
 <p><strong>Quick Example</strong>: For OpenAI, you would set:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">OPENAI_API_KEY</span><span class="o">=</span><span class="s2">&quot;sk-...&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">OPENAI_API_KEY</span><span class="o">=</span><span class="s2">"sk-..."</span>
 </code></pre></div>
 <p><strong>Optional</strong>: If you prefer using <code>.env</code> files with <code>python-dotenv</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dotenv</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dotenv</span>
@@ -1374,17 +1458,17 @@
 
 <span class="c1"># Define extraction schema</span>
 <span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">nested</span><span class="p">(</span>
-    <span class="n">container_name</span><span class="o">=</span><span class="s2">&quot;commodities&quot;</span><span class="p">,</span>
+    <span class="n">container_name</span><span class="o">=</span><span class="s2">"commodities"</span><span class="p">,</span>
     <span class="n">ExtractionVariable</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;commodity_type&quot;</span><span class="p">,</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Type of commodity mentioned&quot;</span><span class="p">,</span>
-        <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"commodity_type"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Type of commodity mentioned"</span><span class="p">,</span>
+        <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">,</span>
         <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="p">),</span>
     <span class="n">ExtractionVariable</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;price_value&quot;</span><span class="p">,</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Price value mentioned&quot;</span><span class="p">,</span>
-        <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"price_value"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Price value mentioned"</span><span class="p">,</span>
+        <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">,</span>
         <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="p">),</span>
 <span class="p">)</span>
@@ -1396,15 +1480,15 @@
 <span class="c1"># Initialize pipeline</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
-    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;openai&quot;</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o-mini&quot;</span><span class="p">,</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">,</span>
     <span class="n">temperature</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="c1"># Prepare input data</span>
 <span class="n">data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
-    <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="p">[</span>
-        <span class="s2">&quot;Oil prices rose to $75 per barrel while gold fell to $1,850 per ounce.&quot;</span><span class="p">,</span>
+    <span class="s2">"text"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"Oil prices rose to $75 per barrel while gold fell to $1,850 per ounce."</span><span class="p">,</span>
     <span class="p">]</span>
 <span class="p">})</span>
 
@@ -1417,14 +1501,14 @@
 <p><strong>Input text</strong>: "Oil prices rose to $75 per barrel while gold fell to $1,850 per ounce."</p>
 <p><strong>Extracted data</strong>:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;commodities&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">"commodities"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;commodity_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;oil&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;price_value&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">75.0</span>
+<span class="w">      </span><span class="nt">"commodity_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"oil"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"price_value"</span><span class="p">:</span><span class="w"> </span><span class="mf">75.0</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;commodity_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;gold&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;price_value&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1850.0</span>
+<span class="w">      </span><span class="nt">"commodity_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gold"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"price_value"</span><span class="p">:</span><span class="w"> </span><span class="mf">1850.0</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
@@ -1543,10 +1627,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

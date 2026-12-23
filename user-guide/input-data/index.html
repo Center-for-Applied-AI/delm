@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -692,6 +692,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../batch-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenAI Batch API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../evaluation/" class="md-nav__link">
         
   
@@ -894,6 +922,34 @@
     
   
     Two-Stage Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/prompt-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipe: Prompt Refinement for Stability
   
 
     
@@ -1144,6 +1200,34 @@
     
   
     Performance Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stability
   
 
     
@@ -1482,20 +1566,20 @@
 <span class="p">)</span>
 
 <span class="c1"># Load a single document</span>
-<span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">&quot;documents/report_2024.pdf&quot;</span><span class="p">)</span>
+<span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">"documents/report_2024.pdf"</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>Specifying Text Columns</strong>:
 If your CSV/Excel/Parquet file has text in a specific column (e.g., "comments"), specify it:</p>
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="c1"># ...</span>
-    <span class="n">target_column</span><span class="o">=</span><span class="s2">&quot;comments&quot;</span>
+    <span class="n">target_column</span><span class="o">=</span><span class="s2">"comments"</span>
 <span class="p">)</span>
-<span class="n">delm</span><span class="o">.</span><span class="n">prep_data</span><span class="p">(</span><span class="s2">&quot;data/survey_responses.csv&quot;</span><span class="p">)</span>
+<span class="n">delm</span><span class="o">.</span><span class="n">prep_data</span><span class="p">(</span><span class="s2">"data/survey_responses.csv"</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="2-directory-of-files">2. Directory of Files<a class="headerlink" href="#2-directory-of-files" title="Permanent link">&para;</a></h3>
 <p>Pass a directory path to load all supported files within it. DELM find and loads any valid files.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Load all supported files in a directory</span>
-<span class="n">delm</span><span class="o">.</span><span class="n">prep_data</span><span class="p">(</span><span class="s2">&quot;data/financial_reports/&quot;</span><span class="p">)</span>
+<span class="n">delm</span><span class="o">.</span><span class="n">prep_data</span><span class="p">(</span><span class="s2">"data/financial_reports/"</span><span class="p">)</span>
 </code></pre></div>
 <p>This is useful for processing a mixed collection of PDFs, Word docs, and text files in one go.</p>
 <h3 id="3-pandas-dataframe">3. Pandas DataFrame<a class="headerlink" href="#3-pandas-dataframe" title="Permanent link">&para;</a></h3>
@@ -1503,11 +1587,11 @@ If your CSV/Excel/Parquet file has text in a specific column (e.g., "comments"),
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
 <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
-    <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="p">[</span>
-        <span class="s2">&quot;Company A reported $10M revenue.&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;Company B reported $5M revenue.&quot;</span>
+    <span class="s2">"text"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"Company A reported $10M revenue."</span><span class="p">,</span>
+        <span class="s2">"Company B reported $5M revenue."</span>
     <span class="p">],</span>
-    <span class="s2">&quot;meta_id&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">101</span><span class="p">,</span> <span class="mi">102</span><span class="p">]</span>
+    <span class="s2">"meta_id"</span><span class="p">:</span> <span class="p">[</span><span class="mi">101</span><span class="p">,</span> <span class="mi">102</span><span class="p">]</span>
 <span class="p">})</span>
 
 <span class="n">delm</span><span class="o">.</span><span class="n">prep_data</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
@@ -1601,10 +1685,10 @@ If your CSV/Excel/Parquet file has text in a specific column (e.g., "comments"),
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

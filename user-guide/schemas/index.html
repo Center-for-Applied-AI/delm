@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -564,6 +564,34 @@
   
 </li>
         
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#independent-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent Variables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Independent Variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-fields-and-allowed-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required Fields and Allowed Values
+      
+    </span>
+  </a>
+  
+</li>
+        
           <li class="md-nav__item">
   <a href="#supported-data-types" class="md-nav__link">
     <span class="md-ellipsis">
@@ -716,6 +744,34 @@
     
   
     Caching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../batch-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenAI Batch API
   
 
     
@@ -938,6 +994,34 @@
     
   
     Two-Stage Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/prompt-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipe: Prompt Refinement for Stability
   
 
     
@@ -1208,6 +1292,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/post-processing/" class="md-nav__link">
         
   
@@ -1452,6 +1564,34 @@
   
 </li>
         
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#independent-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent Variables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Independent Variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-fields-and-allowed-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required Fields and Allowed Values
+      
+    </span>
+  </a>
+  
+</li>
+        
           <li class="md-nav__item">
   <a href="#supported-data-types" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1504,21 +1644,21 @@
 <p>The simplest form of extraction: individual key‑value pairs found once per chunk.</p>
 <div class="highlight"><pre><span></span><code><span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">(</span>
     <span class="n">ExtractionVariable</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;company_names&quot;</span><span class="p">,</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Company names mentioned in the text&quot;</span><span class="p">,</span>
-        <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;[string]&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"company_names"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Company names mentioned in the text"</span><span class="p">,</span>
+        <span class="n">data_type</span><span class="o">=</span><span class="s2">"[string]"</span><span class="p">,</span>
         <span class="n">required</span><span class="o">=</span><span class="kc">False</span>
     <span class="p">),</span>
     <span class="n">ExtractionVariable</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;revenue_numbers&quot;</span><span class="p">,</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Revenue figures mentioned&quot;</span><span class="p">,</span>
-        <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;[number]&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"revenue_numbers"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Revenue figures mentioned"</span><span class="p">,</span>
+        <span class="n">data_type</span><span class="o">=</span><span class="s2">"[number]"</span><span class="p">,</span>
         <span class="n">required</span><span class="o">=</span><span class="kc">False</span>
     <span class="p">),</span>
     <span class="n">ExtractionVariable</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;forecast_year&quot;</span><span class="p">,</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Year for which forecast is made&quot;</span><span class="p">,</span>
-        <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;integer&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"forecast_year"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Year for which forecast is made"</span><span class="p">,</span>
+        <span class="n">data_type</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">,</span>
         <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">validate_in_text</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)</span>
@@ -1526,46 +1666,46 @@
 </code></pre></div>
 <p>Output Format:
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;company_names&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;Apple&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Microsoft&quot;</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">&quot;revenue_numbers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">1500000000</span><span class="p">,</span><span class="w"> </span><span class="mi">2000000000</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">&quot;forecast_year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2024</span>
+<span class="w">  </span><span class="nt">"company_names"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Apple"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Microsoft"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"revenue_numbers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">1500000000</span><span class="p">,</span><span class="w"> </span><span class="mi">2000000000</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"forecast_year"</span><span class="p">:</span><span class="w"> </span><span class="mi">2024</span>
 <span class="p">}</span>
 </code></pre></div></p>
 <h3 id="nested-schema-level-2">Nested Schema (Level 2)<a class="headerlink" href="#nested-schema-level-2" title="Permanent link">&para;</a></h3>
 <p>Extract structured objects with multiple related fields (a list of dictionaries).</p>
 <div class="highlight"><pre><span></span><code><span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">nested</span><span class="p">(</span>
-    <span class="n">container_name</span><span class="o">=</span><span class="s2">&quot;companies&quot;</span><span class="p">,</span>
+    <span class="n">container_name</span><span class="o">=</span><span class="s2">"companies"</span><span class="p">,</span>
     <span class="n">variables_list</span><span class="o">=</span><span class="p">[</span>
         <span class="n">ExtractionVariable</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;name&quot;</span><span class="p">,</span>
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Company name&quot;</span><span class="p">,</span>
-            <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"name"</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"Company name"</span><span class="p">,</span>
+            <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">,</span>
             <span class="n">required</span><span class="o">=</span><span class="kc">True</span>
         <span class="p">),</span>
         <span class="n">ExtractionVariable</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;revenue&quot;</span><span class="p">,</span>
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Revenue figure in USD&quot;</span><span class="p">,</span>
-            <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"revenue"</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"Revenue figure in USD"</span><span class="p">,</span>
+            <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">,</span>
             <span class="n">required</span><span class="o">=</span><span class="kc">False</span>
         <span class="p">),</span>
         <span class="n">ExtractionVariable</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;sector&quot;</span><span class="p">,</span>
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Business sector&quot;</span><span class="p">,</span>
-            <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"sector"</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"Business sector"</span><span class="p">,</span>
+            <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">,</span>
             <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-            <span class="n">allowed_values</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;technology&quot;</span><span class="p">,</span> <span class="s2">&quot;finance&quot;</span><span class="p">,</span> <span class="s2">&quot;healthcare&quot;</span><span class="p">,</span> <span class="s2">&quot;energy&quot;</span><span class="p">,</span> <span class="s2">&quot;retail&quot;</span><span class="p">]</span>
+            <span class="n">allowed_values</span><span class="o">=</span><span class="p">[</span><span class="s2">"technology"</span><span class="p">,</span> <span class="s2">"finance"</span><span class="p">,</span> <span class="s2">"healthcare"</span><span class="p">,</span> <span class="s2">"energy"</span><span class="p">,</span> <span class="s2">"retail"</span><span class="p">]</span>
         <span class="p">),</span>
         <span class="n">ExtractionVariable</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;growth_rate&quot;</span><span class="p">,</span>
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Annual growth rate percentage&quot;</span><span class="p">,</span>
-            <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"growth_rate"</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"Annual growth rate percentage"</span><span class="p">,</span>
+            <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">,</span>
             <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">validate_in_text</span><span class="o">=</span><span class="kc">True</span>  <span class="c1"># Only extract if explicitly mentioned</span>
         <span class="p">),</span>
         <span class="n">ExtractionVariable</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;products&quot;</span><span class="p">,</span>
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;List of products offered by the company&quot;</span><span class="p">,</span>
-            <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;[string]&quot;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"products"</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"List of products offered by the company"</span><span class="p">,</span>
+            <span class="n">data_type</span><span class="o">=</span><span class="s2">"[string]"</span><span class="p">,</span>
             <span class="n">required</span><span class="o">=</span><span class="kc">False</span>
         <span class="p">)</span>
     <span class="p">]</span>
@@ -1573,20 +1713,20 @@
 </code></pre></div>
 <p>Output Format:
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;companies&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">"companies"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Apple&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;revenue&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1500000000</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;sector&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;technology&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;growth_rate&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">12.5</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;products&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;iPhone&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;MacBook&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;iPad&quot;</span><span class="p">]</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Apple"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"revenue"</span><span class="p">:</span><span class="w"> </span><span class="mi">1500000000</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"sector"</span><span class="p">:</span><span class="w"> </span><span class="s2">"technology"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"growth_rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">12.5</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"products"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"iPhone"</span><span class="p">,</span><span class="w"> </span><span class="s2">"MacBook"</span><span class="p">,</span><span class="w"> </span><span class="s2">"iPad"</span><span class="p">]</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Microsoft&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;revenue&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2000000000</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;sector&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;technology&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;growth_rate&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;products&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;Windows&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Office&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Azure&quot;</span><span class="p">]</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Microsoft"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"revenue"</span><span class="p">:</span><span class="w"> </span><span class="mi">2000000000</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"sector"</span><span class="p">:</span><span class="w"> </span><span class="s2">"technology"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"growth_rate"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"products"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Windows"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Office"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Azure"</span><span class="p">]</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
@@ -1595,36 +1735,36 @@
 <p>Extract multiple independent structured objects simultaneously. These can be simple, nested, or even deep multi‑schemas.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Define sub-schemas first</span>
 <span class="n">companies_schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">nested</span><span class="p">(</span>
-    <span class="n">container_name</span><span class="o">=</span><span class="s2">&quot;companies&quot;</span><span class="p">,</span>
+    <span class="n">container_name</span><span class="o">=</span><span class="s2">"companies"</span><span class="p">,</span>
     <span class="n">variables_list</span><span class="o">=</span><span class="p">[</span>
-        <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Company name&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-        <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;revenue&quot;</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Revenue figure&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"name"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Company name"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"revenue"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Revenue figure"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
     <span class="p">]</span>
 <span class="p">)</span>
 
 <span class="n">products_schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">nested</span><span class="p">(</span>
-    <span class="n">container_name</span><span class="o">=</span><span class="s2">&quot;products&quot;</span><span class="p">,</span>
+    <span class="n">container_name</span><span class="o">=</span><span class="s2">"products"</span><span class="p">,</span>
     <span class="n">variables_list</span><span class="o">=</span><span class="p">[</span>
-        <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Product name&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-        <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;price&quot;</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Product price in USD&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+        <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"name"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Product name"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Product price in USD"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
         <span class="n">ExtractionVariable</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;category&quot;</span><span class="p">,</span> 
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Product category&quot;</span><span class="p">,</span> 
-            <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">,</span> 
-            <span class="n">allowed_values</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;software&quot;</span><span class="p">,</span> <span class="s2">&quot;hardware&quot;</span><span class="p">,</span> <span class="s2">&quot;service&quot;</span><span class="p">,</span> <span class="s2">&quot;consulting&quot;</span><span class="p">]</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"category"</span><span class="p">,</span> 
+            <span class="n">description</span><span class="o">=</span><span class="s2">"Product category"</span><span class="p">,</span> 
+            <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">,</span> 
+            <span class="n">allowed_values</span><span class="o">=</span><span class="p">[</span><span class="s2">"software"</span><span class="p">,</span> <span class="s2">"hardware"</span><span class="p">,</span> <span class="s2">"service"</span><span class="p">,</span> <span class="s2">"consulting"</span><span class="p">]</span>
         <span class="p">)</span>
     <span class="p">]</span>
 <span class="p">)</span>
 
 <span class="n">trends_schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">nested</span><span class="p">(</span>
-    <span class="n">container_name</span><span class="o">=</span><span class="s2">&quot;trends&quot;</span><span class="p">,</span>
+    <span class="n">container_name</span><span class="o">=</span><span class="s2">"trends"</span><span class="p">,</span>
     <span class="n">variables_list</span><span class="o">=</span><span class="p">[</span>
-        <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;trend_name&quot;</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Market trend description&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"trend_name"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Market trend description"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
         <span class="n">ExtractionVariable</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;impact&quot;</span><span class="p">,</span> 
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Expected impact&quot;</span><span class="p">,</span> 
-            <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">,</span> 
-            <span class="n">allowed_values</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;positive&quot;</span><span class="p">,</span> <span class="s2">&quot;negative&quot;</span><span class="p">,</span> <span class="s2">&quot;neutral&quot;</span><span class="p">]</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"impact"</span><span class="p">,</span> 
+            <span class="n">description</span><span class="o">=</span><span class="s2">"Expected impact"</span><span class="p">,</span> 
+            <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">,</span> 
+            <span class="n">allowed_values</span><span class="o">=</span><span class="p">[</span><span class="s2">"positive"</span><span class="p">,</span> <span class="s2">"negative"</span><span class="p">,</span> <span class="s2">"neutral"</span><span class="p">]</span>
         <span class="p">)</span>
     <span class="p">]</span>
 <span class="p">)</span>
@@ -1638,14 +1778,14 @@
 </code></pre></div>
 <p>Output Format:
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;companies&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Apple&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;revenue&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1500000000</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">"companies"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Apple"</span><span class="p">,</span><span class="w"> </span><span class="nt">"revenue"</span><span class="p">:</span><span class="w"> </span><span class="mi">1500000000</span><span class="w"> </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">&quot;products&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;iPhone 15&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;price&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">999</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;category&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;hardware&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">"products"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"iPhone 15"</span><span class="p">,</span><span class="w"> </span><span class="nt">"price"</span><span class="p">:</span><span class="w"> </span><span class="mi">999</span><span class="p">,</span><span class="w"> </span><span class="nt">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hardware"</span><span class="w"> </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">&quot;trends&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;trend_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;AI adoption acceleration&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;impact&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;positive&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">"trends"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"trend_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AI adoption acceleration"</span><span class="p">,</span><span class="w"> </span><span class="nt">"impact"</span><span class="p">:</span><span class="w"> </span><span class="s2">"positive"</span><span class="w"> </span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div></p>
@@ -1693,13 +1833,13 @@
 <td><code>required</code></td>
 <td>boolean</td>
 <td><code>False</code></td>
-<td>Whether field must be present</td>
+<td>Whether the model must return a value (non-nullable in the response schema)</td>
 </tr>
 <tr>
 <td><code>allowed_values</code></td>
 <td>list</td>
 <td><code>None</code></td>
-<td>List of valid string values (enums)</td>
+<td>Valid values matching <code>data_type</code>; sent to the model as an enum</td>
 </tr>
 <tr>
 <td><code>validate_in_text</code></td>
@@ -1707,8 +1847,44 @@
 <td><code>False</code></td>
 <td>Only extract if value literally appears in text</td>
 </tr>
+<tr>
+<td><code>independent</code></td>
+<td>boolean</td>
+<td><code>False</code></td>
+<td>Extract in a separate LLM request</td>
+</tr>
 </tbody>
 </table>
+<h2 id="independent-variables">Independent Variables<a class="headerlink" href="#independent-variables" title="Permanent link">&para;</a></h2>
+<p>By default all variables are labeled in one request, so the model's answer for one field can influence its answer for another. Mark a variable <code>independent=True</code> to label it in its own request.</p>
+<div class="highlight"><pre><span></span><code><span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">(</span>
+    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="s2">"company"</span><span class="p">,</span> <span class="s2">"Company name"</span><span class="p">,</span> <span class="s2">"string"</span><span class="p">),</span>
+    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="s2">"sector"</span><span class="p">,</span> <span class="s2">"Company sector"</span><span class="p">,</span> <span class="s2">"string"</span><span class="p">),</span>
+    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="s2">"sentiment"</span><span class="p">,</span> <span class="s2">"Tone of the text"</span><span class="p">,</span> <span class="s2">"string"</span><span class="p">,</span> <span class="n">independent</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Each text chunk is now sent twice: once for <code>company</code> and <code>sector</code> together, and once for <code>sentiment</code> alone. In YAML, add <code>independent: true</code> to the variable.</p>
+<ul>
+<li>Each independent variable gets its own request; all other variables share one. The shared request is sent first, and requests for a chunk run one after another within a worker.</li>
+<li>Output has the same shape and field order as without the flag.</li>
+<li>Cost, rate limit usage, and runtime grow with the number of requests, because each one resends the system prompt and text. <code>max_completion_tokens</code> applies per request.</li>
+<li>If any request for a chunk fails (including for budget), the whole chunk is recorded as an error. Successful requests are in the semantic cache, so a later run with caching enabled does not pay for them again.</li>
+<li>Each request's prompt and response format list only its own variables. Text you write into <code>system_prompt</code>, <code>prompt_template</code>, or a variable's <code>description</code> is not filtered, so do not mention other fields there.</li>
+<li><code>prompt_template</code> must contain <code>{variables}</code>.</li>
+<li><a href="../prompt-customization/#few-shot-examples">Few-shot example</a> outputs are trimmed to the fields of each request. They must be dicts (or JSON strings) using only names from the schema.</li>
+<li>In a multiple schema, the flag works on variables of simple sub-schemas. It is not supported in nested schemas, because items returned by separate requests cannot be reliably matched.</li>
+</ul>
+<h3 id="required-fields-and-allowed-values">Required Fields and Allowed Values<a class="headerlink" href="#required-fields-and-allowed-values" title="Permanent link">&para;</a></h3>
+<p>Both settings are part of the response schema sent to the model, so providers that support structured output or guided decoding (e.g. <code>mode="json_schema"</code> against vLLM) can enforce them.</p>
+<ul>
+<li><code>allowed_values</code> becomes a JSON Schema <code>enum</code> (for list types, on each element). Entries must match <code>data_type</code>: strings for <code>string</code>/<code>date</code>, integers for <code>integer</code>, integers or floats for <code>number</code>, booleans for <code>boolean</code>. Anything else raises <code>ValueError</code> when the variable is created.</li>
+<li><code>required=True</code> makes the field non-nullable. A required list may still be empty, in which case the record or nested item is discarded.</li>
+<li>A response that violates the schema (possible when the provider does not enforce it) fails the whole chunk: it is retried up to <code>max_retries</code> times and then reported in <code>delm_errors</code>.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Give the model a way to report absence</p>
+<p>A required scalar field must be filled even when the text does not contain it, which can lead to invented values. If absence is possible, use <code>required=False</code>, or add an explicit option such as <code>"not_mentioned"</code> to <code>allowed_values</code>.</p>
+</div>
 <h3 id="supported-data-types">Supported Data Types<a class="headerlink" href="#supported-data-types" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -1855,10 +2031,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

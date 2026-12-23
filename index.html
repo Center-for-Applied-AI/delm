@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -51,7 +51,7 @@
     
       <link rel="stylesheet" href="assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -704,6 +704,34 @@
   
   
     <li class="md-nav__item">
+      <a href="user-guide/batch-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenAI Batch API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="user-guide/evaluation/" class="md-nav__link">
         
   
@@ -906,6 +934,34 @@
     
   
     Two-Stage Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="advanced/prompt-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipe: Prompt Refinement for Stability
   
 
     
@@ -1156,6 +1212,34 @@
     
   
     Performance Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="reference/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stability
   
 
     
@@ -1450,19 +1534,19 @@
 
 <span class="c1"># Define what to extract</span>
 <span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">(</span>
-    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="s2">&quot;company&quot;</span><span class="p">,</span> <span class="s2">&quot;Company name&quot;</span><span class="p">,</span> <span class="s2">&quot;string&quot;</span><span class="p">),</span>
-    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="s2">&quot;price&quot;</span><span class="p">,</span> <span class="s2">&quot;Stock price&quot;</span><span class="p">,</span> <span class="s2">&quot;number&quot;</span><span class="p">)</span>
+    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="s2">"company"</span><span class="p">,</span> <span class="s2">"Company name"</span><span class="p">,</span> <span class="s2">"string"</span><span class="p">),</span>
+    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="s2">"price"</span><span class="p">,</span> <span class="s2">"Stock price"</span><span class="p">,</span> <span class="s2">"number"</span><span class="p">)</span>
 <span class="p">)</span>
 
 <span class="c1"># Configure extraction</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
-    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;openai&quot;</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o-mini&quot;</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span>
 <span class="p">)</span>
 
 <span class="c1"># Extract from data</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">&quot;financial_reports.csv&quot;</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">"financial_reports.csv"</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="getting-started">Getting Started<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h2>
 <p><strong><a href="getting-started/">→ Installation &amp; First Extraction</a></strong></p>
@@ -1477,6 +1561,7 @@
 <li><strong><a href="user-guide/text-preprocessing/">Preprocessing Text</a></strong> – Splitting and relevance scoring strategies</li>
 <li><strong><a href="user-guide/cost-management/">Cost Management</a></strong> – Estimate, track, and limit API costs</li>
 <li><strong><a href="user-guide/caching/">Caching</a></strong> – Reduce costs with automatic result caching</li>
+<li><strong><a href="user-guide/batch-api/">OpenAI Batch API</a></strong> – Run large jobs at half price</li>
 <li><strong><a href="user-guide/evaluation/">Evaluation</a></strong> – Measure extraction quality with precision/recall</li>
 <li><strong><a href="user-guide/output-data/">Output Data</a></strong> – Understanding and transforming results</li>
 </ul>
@@ -1484,6 +1569,7 @@
 <p>Power user features for large-scale deployments:</p>
 <ul>
 <li><strong><a href="advanced/large-jobs/">Large Jobs &amp; Checkpointing</a></strong> – Robust extraction for 100K+ records</li>
+<li><strong><a href="advanced/prompt-refinement/">Prompt Refinement</a></strong> – Iterate on a prompt until labels are stable</li>
 <li><strong><a href="advanced/config-files/">Configuration Files</a></strong> – YAML-based configuration for reproducibility</li>
 <li><strong><a href="advanced/logging/">Logging &amp; Debugging</a></strong> – Control logging output and verbosity</li>
 <li><strong><a href="advanced/two-stage/">Two-Stage Processing</a></strong> – Separate preprocessing from extraction</li>
@@ -1580,10 +1666,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.footer", "content.code.copy"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.footer", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

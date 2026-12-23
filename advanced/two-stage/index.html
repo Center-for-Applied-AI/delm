@@ -14,14 +14,14 @@
         <link rel="prev" href="../logging/">
       
       
-        <link rel="next" href="../../reference/">
+        <link rel="next" href="../prompt-refinement/">
       
       
         
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -565,6 +565,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../user-guide/batch-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenAI Batch API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../user-guide/evaluation/" class="md-nav__link">
         
   
@@ -873,6 +901,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prompt-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipe: Prompt Refinement for Stability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1130,6 +1186,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/post-processing/" class="md-nav__link">
         
   
@@ -1344,14 +1428,14 @@
 <span class="c1"># Slow preprocessing (PDFs, complex scoring)</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
-    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;openai&quot;</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o-mini&quot;</span><span class="p">,</span>
-    <span class="n">splitting_strategy</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;paragraph&quot;</span><span class="p">},</span>
-    <span class="n">relevance_scorer</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;fuzzy&quot;</span><span class="p">,</span> <span class="s2">&quot;target_phrases&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;quarterly earnings&quot;</span><span class="p">]}</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">,</span>
+    <span class="n">splitting_strategy</span><span class="o">=</span><span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"paragraph"</span><span class="p">},</span>
+    <span class="n">relevance_scorer</span><span class="o">=</span><span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"fuzzy"</span><span class="p">,</span> <span class="s2">"target_phrases"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"quarterly earnings"</span><span class="p">]}</span>
 <span class="p">)</span>
 
 <span class="c1"># Stage 1: Preprocess (slow - only run once)</span>
-<span class="n">delm</span><span class="o">.</span><span class="n">prep_data</span><span class="p">(</span><span class="s2">&quot;data/pdfs/&quot;</span><span class="p">)</span>
+<span class="n">delm</span><span class="o">.</span><span class="n">prep_data</span><span class="p">(</span><span class="s2">"data/pdfs/"</span><span class="p">)</span>
 
 <span class="c1"># Stage 2: Extract (can re-run with different prompts/configs)</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">process_via_llm</span><span class="p">()</span>
@@ -1360,27 +1444,27 @@
 <p>Preprocess once, extract many times with different configurations.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Step 1: Preprocess with first config (saves to disk)</span>
 <span class="n">config1</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
-    <span class="n">schema</span><span class="o">=</span><span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">([</span><span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;price&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span><span class="p">)]),</span>
-    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;openai&quot;</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o-mini&quot;</span><span class="p">,</span>
-    <span class="n">splitting_strategy</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;paragraph&quot;</span><span class="p">},</span>
-    <span class="n">relevance_scorer</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;keyword&quot;</span><span class="p">,</span> <span class="s2">&quot;keywords&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;price&quot;</span><span class="p">,</span> <span class="s2">&quot;cost&quot;</span><span class="p">]},</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">([</span><span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">)]),</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">,</span>
+    <span class="n">splitting_strategy</span><span class="o">=</span><span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"paragraph"</span><span class="p">},</span>
+    <span class="n">relevance_scorer</span><span class="o">=</span><span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"keyword"</span><span class="p">,</span> <span class="s2">"keywords"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"price"</span><span class="p">,</span> <span class="s2">"cost"</span><span class="p">]},</span>
     <span class="n">use_disk_storage</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">experiment_path</span><span class="o">=</span><span class="s2">&quot;experiments/run1&quot;</span>
+    <span class="n">experiment_path</span><span class="o">=</span><span class="s2">"experiments/run1"</span>
 <span class="p">)</span>
-<span class="n">config1</span><span class="o">.</span><span class="n">prep_data</span><span class="p">(</span><span class="s2">&quot;data/documents.csv&quot;</span><span class="p">)</span>  <span class="c1"># Preprocessing happens here</span>
+<span class="n">config1</span><span class="o">.</span><span class="n">prep_data</span><span class="p">(</span><span class="s2">"data/documents.csv"</span><span class="p">)</span>  <span class="c1"># Preprocessing happens here</span>
 <span class="n">results1</span> <span class="o">=</span> <span class="n">config1</span><span class="o">.</span><span class="n">process_via_llm</span><span class="p">()</span>
 
 <span class="c1"># Step 2: Use preprocessed data with different config</span>
 <span class="n">config2</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
-    <span class="n">schema</span><span class="o">=</span><span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">([</span><span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;revenue&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span><span class="p">)]),</span>
-    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;anthropic&quot;</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;claude-3-5-sonnet-20241022&quot;</span><span class="p">,</span>
+    <span class="n">schema</span><span class="o">=</span><span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">([</span><span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"revenue"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">)]),</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"anthropic"</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"claude-3-5-sonnet-20241022"</span><span class="p">,</span>
     <span class="n">use_disk_storage</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">experiment_path</span><span class="o">=</span><span class="s2">&quot;experiments/run2&quot;</span>
+    <span class="n">experiment_path</span><span class="o">=</span><span class="s2">"experiments/run2"</span>
 <span class="p">)</span>
 <span class="c1"># Point to the preprocessed data from run1 (skips preprocessing entirely)</span>
-<span class="n">results2</span> <span class="o">=</span> <span class="n">config2</span><span class="o">.</span><span class="n">process_via_llm</span><span class="p">(</span><span class="s2">&quot;experiments/run1/delm_data/preprocessed.feather&quot;</span><span class="p">)</span>
+<span class="n">results2</span> <span class="o">=</span> <span class="n">config2</span><span class="o">.</span><span class="n">process_via_llm</span><span class="p">(</span><span class="s2">"experiments/run1/delm_data/preprocessed.feather"</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="best-practices">Best Practices<a class="headerlink" href="#best-practices" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1434,13 +1518,13 @@
         
         
           
-          <a href="../../reference/" class="md-footer__link md-footer__link--next" aria-label="Next: API Overview">
+          <a href="../prompt-refinement/" class="md-footer__link md-footer__link--next" aria-label="Next: Recipe: Prompt Refinement for Stability">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                API Overview
+                Recipe: Prompt Refinement for Stability
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -1477,10 +1561,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

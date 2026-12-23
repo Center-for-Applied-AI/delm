@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -565,6 +565,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../user-guide/batch-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenAI Batch API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../user-guide/evaluation/" class="md-nav__link">
         
   
@@ -786,6 +814,17 @@
     <span class="md-ellipsis">
       
         Automatic Resumption
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-can-change-between-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Can Change Between Runs
       
     </span>
   </a>
@@ -1016,6 +1055,34 @@
     
   
     Two-Stage Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prompt-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipe: Prompt Refinement for Stability
   
 
     
@@ -1286,6 +1353,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/post-processing/" class="md-nav__link">
         
   
@@ -1480,6 +1575,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#what-can-change-between-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Can Change Between Runs
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1656,23 +1762,23 @@
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">delm</span><span class="w"> </span><span class="kn">import</span> <span class="n">DELM</span><span class="p">,</span> <span class="n">Schema</span><span class="p">,</span> <span class="n">ExtractionVariable</span>
 
 <span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">([</span>
-    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;company&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">),</span>
-    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;revenue&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span><span class="p">)</span>
+    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"company"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">),</span>
+    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"revenue"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">)</span>
 <span class="p">])</span>
 
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
-    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;openai&quot;</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o-mini&quot;</span><span class="p">,</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">,</span>
 
     <span class="c1"># Enable disk storage for checkpointing</span>
     <span class="n">use_disk_storage</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">experiment_path</span><span class="o">=</span><span class="s2">&quot;experiments/annual_reports_2024&quot;</span><span class="p">,</span>
+    <span class="n">experiment_path</span><span class="o">=</span><span class="s2">"experiments/annual_reports_2024"</span><span class="p">,</span>
     <span class="n">auto_checkpoint_and_resume_experiment</span><span class="o">=</span><span class="kc">True</span>  <span class="c1"># Default is True</span>
 <span class="p">)</span>
 
 <span class="c1"># Run extraction - progress saved automatically after each batch</span>
-<span class="n">results_df</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">&quot;data/reports.csv&quot;</span><span class="p">)</span>
+<span class="n">results_df</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">"data/reports.csv"</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="how-checkpointing-works">How Checkpointing Works<a class="headerlink" href="#how-checkpointing-works" title="Permanent link">&para;</a></h2>
 <h3 id="automatic-progress-saving">Automatic Progress Saving<a class="headerlink" href="#automatic-progress-saving" title="Permanent link">&para;</a></h3>
@@ -1686,14 +1792,26 @@
 2. Load already-processed batch IDs
 3. Skip completed batches and process only remaining chunks</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># First run - crashes at 50%</span>
-<span class="n">results_df</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">&quot;data/reports.csv&quot;</span><span class="p">)</span>
+<span class="n">results_df</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">"data/reports.csv"</span><span class="p">)</span>
 
 <span class="c1"># ... Fix issue (internet, rate limit, etc.) ...</span>
 
 <span class="c1"># Second run - automatically resumes from 50%</span>
-<span class="n">results_df</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">&quot;data/reports.csv&quot;</span><span class="p">)</span>
+<span class="n">results_df</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">"data/reports.csv"</span><span class="p">)</span>
 </code></pre></div>
-<p><strong>Important</strong>: The schema and config must match exactly between runs. If they don't match, DELM will raise an error to prevent data inconsistency.</p>
+<p><strong>Important</strong>: Settings that can change extracted values must match between runs. If they don't, DELM raises an error to prevent data inconsistency. See <a href="#what-can-change-between-runs">What Can Change Between Runs</a>.</p>
+<h3 id="what-can-change-between-runs">What Can Change Between Runs<a class="headerlink" href="#what-can-change-between-runs" title="Permanent link">&para;</a></h3>
+<p>These settings only control how requests are sent and accounted for, so you can change them and resume:</p>
+<ul>
+<li><strong>Endpoint</strong>: <code>base_url</code></li>
+<li><strong>Concurrency and retries</strong>: <code>max_workers</code>, <code>max_retries</code>, <code>base_delay</code></li>
+<li><strong>Rate limits</strong>: <code>rate_limit_tokens</code>, <code>rate_limit_requests</code>, <code>rate_limit_period_seconds</code></li>
+<li><strong>Cost tracking and budget</strong>: <code>track_cost</code>, <code>max_budget</code>, <code>model_input_cost_per_1M_tokens</code>, <code>model_output_cost_per_1M_tokens</code></li>
+<li><strong>Caching</strong>: <code>cache_backend</code>, <code>cache_path</code>, <code>cache_max_size_mb</code>, <code>cache_synchronous</code></li>
+</ul>
+<p>Each change is logged (for example, <code>Resuming with max_workers 4 -&gt; 16</code>), and <code>config.yaml</code> is updated to the values of the latest run. When resuming, <code>max_budget</code> and token prices from the current run apply to all tokens counted so far. Tokens used while <code>track_cost=False</code> are not counted.</p>
+<p>Everything else must match, including <code>provider</code>, <code>model</code>, <code>mode</code>, <code>temperature</code>, <code>prompt_template</code>, <code>system_prompt</code>, <code>max_completion_tokens</code>, <code>api_kwargs</code>, the few-shot settings, the schema, the preprocessing settings (<code>target_column</code>, <code>drop_target_column</code>, <code>splitting_strategy</code>, <code>relevance_scorer</code>, <code>score_filter</code>), and <code>batch_size</code> (checkpoints are indexed by batch).</p>
+<p>DELM cannot tell what is being served at a <code>base_url</code>. Only change it to an endpoint that serves the same model.</p>
 <h2 id="configuration-options">Configuration Options<a class="headerlink" href="#configuration-options" title="Permanent link">&para;</a></h2>
 <h3 id="batch-size">Batch Size<a class="headerlink" href="#batch-size" title="Permanent link">&para;</a></h3>
 <p>Batch size determines how many chunks are processed before a checkpoint:</p>
@@ -1701,7 +1819,7 @@
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="n">batch_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>  <span class="c1"># Checkpoint every 10 chunks</span>
     <span class="n">use_disk_storage</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">experiment_path</span><span class="o">=</span><span class="s2">&quot;experiments/my_experiment&quot;</span>
+    <span class="n">experiment_path</span><span class="o">=</span><span class="s2">"experiments/my_experiment"</span>
 <span class="p">)</span>
 </code></pre></div>
 <p><strong>Trade-offs:</strong>
@@ -1715,7 +1833,7 @@
     <span class="n">batch_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
     <span class="n">max_workers</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>  <span class="c1"># Process 4 chunks in parallel within each batch</span>
     <span class="n">use_disk_storage</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">experiment_path</span><span class="o">=</span><span class="s2">&quot;experiments/my_experiment&quot;</span>
+    <span class="n">experiment_path</span><span class="o">=</span><span class="s2">"experiments/my_experiment"</span>
 <span class="p">)</span>
 </code></pre></div>
 <p><strong>How it works</strong>: All workers process chunks from the <strong>same batch</strong> in parallel. Once all chunks in a batch complete, the checkpoint is saved, and they move to the next batch.</p>
@@ -1726,7 +1844,7 @@
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="n">use_disk_storage</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">experiment_path</span><span class="o">=</span><span class="s2">&quot;experiments/my_experiment&quot;</span><span class="p">,</span>
+    <span class="n">experiment_path</span><span class="o">=</span><span class="s2">"experiments/my_experiment"</span><span class="p">,</span>
     <span class="n">auto_checkpoint_and_resume_experiment</span><span class="o">=</span><span class="kc">True</span>  <span class="c1"># Resume if possible</span>
 <span class="p">)</span>
 
@@ -1734,7 +1852,7 @@
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="n">use_disk_storage</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">experiment_path</span><span class="o">=</span><span class="s2">&quot;experiments/my_experiment&quot;</span><span class="p">,</span>
+    <span class="n">experiment_path</span><span class="o">=</span><span class="s2">"experiments/my_experiment"</span><span class="p">,</span>
     <span class="n">overwrite_experiment</span><span class="o">=</span><span class="kc">True</span>  <span class="c1"># Delete and start over</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -1755,7 +1873,7 @@
         └── state.json               # Cost tracker state
 </code></pre></div>
 <p><strong>File purposes:</strong>
-- <strong><code>config.yaml</code></strong>: Snapshot of your config for verification on resume
+- <strong><code>config.yaml</code></strong>: Config of the latest run, used for verification on resume
 - <strong><code>preprocessed.feather</code></strong>: Processed text chunks ready for LLM extraction
 - <strong><code>extraction_result.feather</code></strong>: Final results after all batches complete
 - <strong><code>batch_*.feather</code></strong>: Individual batch checkpoints (deleted after consolidation)
@@ -1763,30 +1881,26 @@
 <h2 id="retrieving-results">Retrieving Results<a class="headerlink" href="#retrieving-results" title="Permanent link">&para;</a></h2>
 <h3 id="during-extraction">During Extraction<a class="headerlink" href="#during-extraction" title="Permanent link">&para;</a></h3>
 <p>The <code>extract()</code> method returns results directly:</p>
-<div class="highlight"><pre><span></span><code><span class="n">results_df</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">&quot;data/reports.csv&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">results_df</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">"data/reports.csv"</span><span class="p">)</span>
 <span class="c1"># Results available immediately</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">results_df</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 </code></pre></div>
 <h3 id="after-completion">After Completion<a class="headerlink" href="#after-completion" title="Permanent link">&para;</a></h3>
-<p>If you've already run extraction and want to reload results later:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Create DELM instance pointing to the same experiment</span>
-<span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
-    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
-    <span class="n">use_disk_storage</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">experiment_path</span><span class="o">=</span><span class="s2">&quot;experiments/my_experiment&quot;</span>
-<span class="p">)</span>
-
-<span class="c1"># Get saved results</span>
-<span class="n">results_df</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">get_extraction_results</span><span class="p">()</span>
+<p>Results, including your original metadata columns, are saved to the experiment directory. On the instance that ran the extraction:</p>
+<div class="highlight"><pre><span></span><code><span class="n">results_df</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">get_extraction_results</span><span class="p">()</span>
 </code></pre></div>
-<p><strong>Note</strong>: <code>get_extraction_results()</code> only works after extraction has completed. It reads from <code>extraction_result.feather</code>.</p>
+<p>A new instance cannot be pointed at a completed experiment, so in a later session read the file directly:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">results_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_feather</span><span class="p">(</span><span class="s2">"experiments/my_experiment/delm_data/extraction_result.feather"</span><span class="p">)</span>
+</code></pre></div>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
 <h3 id="experiment-directory-already-exists">"Experiment directory already exists"<a class="headerlink" href="#experiment-directory-already-exists" title="Permanent link">&para;</a></h3>
 <p>If you see this error and want to continue from checkpoints:</p>
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="n">use_disk_storage</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">experiment_path</span><span class="o">=</span><span class="s2">&quot;experiments/my_experiment&quot;</span><span class="p">,</span>
+    <span class="n">experiment_path</span><span class="o">=</span><span class="s2">"experiments/my_experiment"</span><span class="p">,</span>
     <span class="n">auto_checkpoint_and_resume_experiment</span><span class="o">=</span><span class="kc">True</span>  <span class="c1"># Enable resumption</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -1794,13 +1908,13 @@
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="n">use_disk_storage</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">experiment_path</span><span class="o">=</span><span class="s2">&quot;experiments/my_experiment&quot;</span><span class="p">,</span>
+    <span class="n">experiment_path</span><span class="o">=</span><span class="s2">"experiments/my_experiment"</span><span class="p">,</span>
     <span class="n">overwrite_experiment</span><span class="o">=</span><span class="kc">True</span>  <span class="c1"># Delete existing experiment</span>
 <span class="p">)</span>
 </code></pre></div>
 <h3 id="config-mismatch-error">"Config mismatch" Error<a class="headerlink" href="#config-mismatch-error" title="Permanent link">&para;</a></h3>
-<p>This happens when trying to resume with a different schema or config. Either:
-- Use the exact same config as the original run, or
+<p>This happens when trying to resume with a different schema or result-defining setting (see <a href="#what-can-change-between-runs">What Can Change Between Runs</a>). The error lists the mismatched fields. Either:
+- Restore those fields to the values of the original run, or
 - Use <code>overwrite_experiment=True</code> to start fresh</p>
 
 
@@ -1891,10 +2005,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

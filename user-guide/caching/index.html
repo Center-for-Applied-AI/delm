@@ -14,14 +14,14 @@
         <link rel="prev" href="../cost-management/">
       
       
-        <link rel="next" href="../evaluation/">
+        <link rel="next" href="../batch-api/">
       
       
         
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -864,6 +864,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../batch-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenAI Batch API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../evaluation/" class="md-nav__link">
         
   
@@ -1066,6 +1094,34 @@
     
   
     Two-Stage Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/prompt-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipe: Prompt Refinement for Stability
   
 
     
@@ -1316,6 +1372,34 @@
     
   
     Performance Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stability
   
 
     
@@ -1772,15 +1856,16 @@
 <p>With caching enabled, chunks A, B, and C from Run 1 are cached, so Run 2 only pays to process chunks D and E.</p>
 <h3 id="important-temperature-and-caching">Important: Temperature and Caching<a class="headerlink" href="#important-temperature-and-caching" title="Permanent link">&para;</a></h3>
 <p><strong>Even with a non-zero temperature</strong>, if you use the same prompt, model, and temperature value, DELM will return the cached result (which was generated with that temperature). The cache does <strong>not</strong> re-generate responses to get different outputs.</p>
+<p>To measure how much outputs vary, use <a href="../../reference/stability/"><code>measure_stability()</code></a>, which bypasses the cache for you.</p>
 <p><strong>To get variable results</strong>: If you want different outputs for the same input (e.g., for testing or exploration), you must <strong>disable caching</strong> for that run.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Same inputs = same cached result (even with temperature &gt; 0)</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="c1"># ...</span>
     <span class="n">temperature</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span>
-    <span class="n">cache_backend</span><span class="o">=</span><span class="s2">&quot;sqlite&quot;</span>  <span class="c1"># Enabled</span>
+    <span class="n">cache_backend</span><span class="o">=</span><span class="s2">"sqlite"</span>  <span class="c1"># Enabled</span>
 <span class="p">)</span>
-<span class="n">results1</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">&quot;data.txt&quot;</span><span class="p">)</span>  <span class="c1"># First call: generates response</span>
-<span class="n">results2</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">&quot;data.txt&quot;</span><span class="p">)</span>  <span class="c1"># Second call: returns cached result</span>
+<span class="n">results1</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">"data.txt"</span><span class="p">)</span>  <span class="c1"># First call: generates response</span>
+<span class="n">results2</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">"data.txt"</span><span class="p">)</span>  <span class="c1"># Second call: returns cached result</span>
 
 <span class="c1"># To get different results, disable cache</span>
 <span class="n">delm_no_cache</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
@@ -1794,18 +1879,18 @@
 <h3 id="sqlite-default">SQLite (Default)<a class="headerlink" href="#sqlite-default" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="c1"># ...</span>
-    <span class="n">cache_backend</span><span class="o">=</span><span class="s2">&quot;sqlite&quot;</span><span class="p">,</span>
-    <span class="n">cache_path</span><span class="o">=</span><span class="s2">&quot;.delm/cache&quot;</span><span class="p">,</span>
+    <span class="n">cache_backend</span><span class="o">=</span><span class="s2">"sqlite"</span><span class="p">,</span>
+    <span class="n">cache_path</span><span class="o">=</span><span class="s2">".delm/cache"</span><span class="p">,</span>
     <span class="n">cache_max_size_mb</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span>
-    <span class="n">cache_synchronous</span><span class="o">=</span><span class="s2">&quot;normal&quot;</span>  <span class="c1"># or &quot;full&quot; for better durability</span>
+    <span class="n">cache_synchronous</span><span class="o">=</span><span class="s2">"normal"</span>  <span class="c1"># or "full" for better durability</span>
 <span class="p">)</span>
 </code></pre></div>
 <p><strong>Best for</strong>: Most use cases, good balance of performance and reliability</p>
 <h3 id="lmdb">LMDB<a class="headerlink" href="#lmdb" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="c1"># ...</span>
-    <span class="n">cache_backend</span><span class="o">=</span><span class="s2">&quot;lmdb&quot;</span><span class="p">,</span>
-    <span class="n">cache_path</span><span class="o">=</span><span class="s2">&quot;.delm/cache&quot;</span><span class="p">,</span>
+    <span class="n">cache_backend</span><span class="o">=</span><span class="s2">"lmdb"</span><span class="p">,</span>
+    <span class="n">cache_path</span><span class="o">=</span><span class="s2">".delm/cache"</span><span class="p">,</span>
     <span class="n">cache_max_size_mb</span><span class="o">=</span><span class="mi">1024</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -1814,8 +1899,8 @@
 <h3 id="filesystem">Filesystem<a class="headerlink" href="#filesystem" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="c1"># ...</span>
-    <span class="n">cache_backend</span><span class="o">=</span><span class="s2">&quot;filesystem&quot;</span><span class="p">,</span>
-    <span class="n">cache_path</span><span class="o">=</span><span class="s2">&quot;.delm/cache&quot;</span><span class="p">,</span>
+    <span class="n">cache_backend</span><span class="o">=</span><span class="s2">"filesystem"</span><span class="p">,</span>
+    <span class="n">cache_path</span><span class="o">=</span><span class="s2">".delm/cache"</span><span class="p">,</span>
     <span class="n">cache_max_size_mb</span><span class="o">=</span><span class="mi">256</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -1824,8 +1909,8 @@
 <h3 id="basic-configuration">Basic Configuration<a class="headerlink" href="#basic-configuration" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="c1"># ...</span>
-    <span class="n">cache_backend</span><span class="o">=</span><span class="s2">&quot;sqlite&quot;</span><span class="p">,</span>
-    <span class="n">cache_path</span><span class="o">=</span><span class="s2">&quot;.delm/cache&quot;</span><span class="p">,</span>
+    <span class="n">cache_backend</span><span class="o">=</span><span class="s2">"sqlite"</span><span class="p">,</span>
+    <span class="n">cache_path</span><span class="o">=</span><span class="s2">".delm/cache"</span><span class="p">,</span>
     <span class="n">cache_max_size_mb</span><span class="o">=</span><span class="mi">512</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -1857,13 +1942,13 @@
 <div class="highlight"><pre><span></span><code><span class="c1"># Relative path (default)</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="c1"># ...</span>
-    <span class="n">cache_path</span><span class="o">=</span><span class="s2">&quot;.delm/cache&quot;</span>
+    <span class="n">cache_path</span><span class="o">=</span><span class="s2">".delm/cache"</span>
 <span class="p">)</span>
 
 <span class="c1"># Absolute path</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="c1"># ...</span>
-    <span class="n">cache_path</span><span class="o">=</span><span class="s2">&quot;/shared/cache/delm_cache&quot;</span>
+    <span class="n">cache_path</span><span class="o">=</span><span class="s2">"/shared/cache/delm_cache"</span>
 <span class="p">)</span>
 </code></pre></div>
 <h3 id="cache-sharing">Cache Sharing<a class="headerlink" href="#cache-sharing" title="Permanent link">&para;</a></h3>
@@ -1871,13 +1956,13 @@
 <div class="highlight"><pre><span></span><code><span class="c1"># Experiment 1</span>
 <span class="n">delm1</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="c1"># ...</span>
-    <span class="n">cache_path</span><span class="o">=</span><span class="s2">&quot;.delm/shared_cache&quot;</span>
+    <span class="n">cache_path</span><span class="o">=</span><span class="s2">".delm/shared_cache"</span>
 <span class="p">)</span>
 
 <span class="c1"># Experiment 2 (shares cache with experiment 1)</span>
 <span class="n">delm2</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="c1"># ...</span>
-    <span class="n">cache_path</span><span class="o">=</span><span class="s2">&quot;.delm/shared_cache&quot;</span>  <span class="c1"># Same path = shared cache</span>
+    <span class="n">cache_path</span><span class="o">=</span><span class="s2">".delm/shared_cache"</span>  <span class="c1"># Same path = shared cache</span>
 <span class="p">)</span>
 </code></pre></div>
 <h2 id="monitoring-cache-performance">Monitoring Cache Performance<a class="headerlink" href="#monitoring-cache-performance" title="Permanent link">&para;</a></h2>
@@ -1886,10 +1971,10 @@
 <div class="highlight"><pre><span></span><code><span class="c1"># Access cache stats through the extraction manager</span>
 <span class="c1"># (Note: This requires accessing internal components)</span>
 <span class="n">cache_stats</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">semantic_cache</span><span class="o">.</span><span class="n">stats</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Cache entries: </span><span class="si">{</span><span class="n">cache_stats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;entries&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Cache size: </span><span class="si">{</span><span class="n">cache_stats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;bytes&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mi">1024</span><span class="o">*</span><span class="mi">1024</span><span class="p">)</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> MB&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Cache hits: </span><span class="si">{</span><span class="n">cache_stats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;hit&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Cache misses: </span><span class="si">{</span><span class="n">cache_stats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;miss&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Cache entries: </span><span class="si">{</span><span class="n">cache_stats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'entries'</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Cache size: </span><span class="si">{</span><span class="n">cache_stats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'bytes'</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mi">1024</span><span class="o">*</span><span class="mi">1024</span><span class="p">)</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> MB"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Cache hits: </span><span class="si">{</span><span class="n">cache_stats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'hit'</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Cache misses: </span><span class="si">{</span><span class="n">cache_stats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'miss'</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="command-line-interface">Command-Line Interface<a class="headerlink" href="#command-line-interface" title="Permanent link">&para;</a></h3>
 <p>DELM includes a CLI tool for inspecting and managing caches. After installing DELM (<code>pip install delm</code>), you can use it directly:</p>
@@ -1953,13 +2038,13 @@ python<span class="w"> </span>-m<span class="w"> </span>delm.utils.semantic_cach
         
         
           
-          <a href="../evaluation/" class="md-footer__link md-footer__link--next" aria-label="Next: Evaluation">
+          <a href="../batch-api/" class="md-footer__link md-footer__link--next" aria-label="Next: OpenAI Batch API">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Evaluation
+                OpenAI Batch API
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -1996,10 +2081,10 @@ python<span class="w"> </span>-m<span class="w"> </span>delm.utils.semantic_cach
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -869,6 +869,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../batch-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenAI Batch API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../evaluation/" class="md-nav__link">
         
   
@@ -1071,6 +1099,34 @@
     
   
     Two-Stage Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/prompt-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipe: Prompt Refinement for Stability
   
 
     
@@ -1321,6 +1377,34 @@
     
   
     Performance Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stability
   
 
     
@@ -1768,14 +1852,14 @@
 
 <span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">([</span>
     <span class="n">ExtractionVariable</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;price&quot;</span><span class="p">,</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;The numeric price value mentioned in the text&quot;</span><span class="p">,</span>
-        <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"The numeric price value mentioned in the text"</span><span class="p">,</span>
+        <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span>
     <span class="p">),</span>
     <span class="n">ExtractionVariable</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;currency&quot;</span><span class="p">,</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;The currency code (USD, EUR, GBP, etc.)&quot;</span><span class="p">,</span>
-        <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"currency"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"The currency code (USD, EUR, GBP, etc.)"</span><span class="p">,</span>
+        <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span>
     <span class="p">)</span>
 <span class="p">])</span>
 </code></pre></div>
@@ -1789,39 +1873,39 @@
 - <strong>Provide examples</strong>
 - <strong>Set extraction rules</strong></p>
 <div class="highlight"><pre><span></span><code><span class="n">ExtractionVariable</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;horizon&quot;</span><span class="p">,</span>
-    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Time horizon for the forecast if mentioned (e.g., &#39;2024&#39;, &#39;Q1 2025&#39;, &#39;next year&#39;). Only extract if explicitly stated.&quot;</span><span class="p">,</span>
-    <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"horizon"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"Time horizon for the forecast if mentioned (e.g., '2024', 'Q1 2025', 'next year'). Only extract if explicitly stated."</span><span class="p">,</span>
+    <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span>
 <span class="p">)</span>
 
 <span class="n">ExtractionVariable</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;commodity_type&quot;</span><span class="p">,</span>
-    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Type of commodity mentioned. Must be one of: oil, gas, gold, silver, copper. Do NOT extract if the commodity is not explicitly mentioned with a price.&quot;</span><span class="p">,</span>
-    <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">,</span>
-    <span class="n">allowed_values</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;oil&quot;</span><span class="p">,</span> <span class="s2">&quot;gas&quot;</span><span class="p">,</span> <span class="s2">&quot;gold&quot;</span><span class="p">,</span> <span class="s2">&quot;silver&quot;</span><span class="p">,</span> <span class="s2">&quot;copper&quot;</span><span class="p">]</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"commodity_type"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"Type of commodity mentioned. Must be one of: oil, gas, gold, silver, copper. Do NOT extract if the commodity is not explicitly mentioned with a price."</span><span class="p">,</span>
+    <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">,</span>
+    <span class="n">allowed_values</span><span class="o">=</span><span class="p">[</span><span class="s2">"oil"</span><span class="p">,</span> <span class="s2">"gas"</span><span class="p">,</span> <span class="s2">"gold"</span><span class="p">,</span> <span class="s2">"silver"</span><span class="p">,</span> <span class="s2">"copper"</span><span class="p">]</span>
 <span class="p">)</span>
 
 <span class="n">ExtractionVariable</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;price_range&quot;</span><span class="p">,</span>
-    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Extract as a list of two numbers [min, max] if a range is given (e.g., &#39;$50-75 per barrel&#39; → [50, 75]). If single price, return empty list.&quot;</span><span class="p">,</span>
-    <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;[number]&quot;</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"price_range"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"Extract as a list of two numbers [min, max] if a range is given (e.g., '$50-75 per barrel' → [50, 75]). If single price, return empty list."</span><span class="p">,</span>
+    <span class="n">data_type</span><span class="o">=</span><span class="s2">"[number]"</span>
 <span class="p">)</span>
 </code></pre></div>
 <h2 id="2-prompt-template">2. Prompt Template<a class="headerlink" href="#2-prompt-template" title="Permanent link">&para;</a></h2>
 <p>The <code>prompt_template</code> controls how your variables and text are presented to the LLM.</p>
 <h3 id="default-template">Default Template<a class="headerlink" href="#default-template" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="n">default_template</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;Extract the following information from the text:</span>
+<div class="highlight"><pre><span></span><code><span class="n">default_template</span> <span class="o">=</span> <span class="s2">"""Extract the following information from the text:</span>
 
 <span class="si">{variables}</span>
 
 <span class="s2">Text to analyze:</span>
-<span class="si">{text}</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="si">{text}</span><span class="s2">"""</span>
 </code></pre></div>
 <h3 id="custom-templates">Custom Templates<a class="headerlink" href="#custom-templates" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1"># Example: Financial analysis focus</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
-    <span class="n">prompt_template</span><span class="o">=</span><span class="s2">&quot;&quot;&quot;You are analyzing a financial earnings report.</span>
+    <span class="n">prompt_template</span><span class="o">=</span><span class="s2">"""You are analyzing a financial earnings report.</span>
 
 <span class="s2">Extract these specific data points:</span>
 <span class="si">{variables}</span>
@@ -1831,13 +1915,13 @@
 <span class="s2">Report text:</span>
 <span class="si">{text}</span>
 
-<span class="s2">Remember: If a field is not mentioned, leave it empty rather than guessing.&quot;&quot;&quot;</span>
+<span class="s2">Remember: If a field is not mentioned, leave it empty rather than guessing."""</span>
 <span class="p">)</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="c1"># Example: Academic research extraction</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
-    <span class="n">prompt_template</span><span class="o">=</span><span class="s2">&quot;&quot;&quot;Task: Extract structured data from an academic paper excerpt.</span>
+    <span class="n">prompt_template</span><span class="o">=</span><span class="s2">"""Task: Extract structured data from an academic paper excerpt.</span>
 
 <span class="s2">Data fields to extract:</span>
 <span class="si">{variables}</span>
@@ -1848,20 +1932,20 @@
 <span class="s2">Extraction guidelines:</span>
 <span class="s2">- Be precise and cite exact phrases when possible</span>
 <span class="s2">- Distinguish between stated facts and author interpretations</span>
-<span class="s2">- Mark uncertainty when information is ambiguous&quot;&quot;&quot;</span>
+<span class="s2">- Mark uncertainty when information is ambiguous"""</span>
 <span class="p">)</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="c1"># Example: Multi-language support</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
-    <span class="n">prompt_template</span><span class="o">=</span><span class="s2">&quot;&quot;&quot;Extract the following information from the text (text may be in English, Spanish, or French):</span>
+    <span class="n">prompt_template</span><span class="o">=</span><span class="s2">"""Extract the following information from the text (text may be in English, Spanish, or French):</span>
 
 <span class="si">{variables}</span>
 
 <span class="s2">Text:</span>
 <span class="si">{text}</span>
 
-<span class="s2">Note: Normalize all extracted values to English.&quot;&quot;&quot;</span>
+<span class="s2">Note: Normalize all extracted values to English."""</span>
 <span class="p">)</span>
 </code></pre></div>
 <h3 id="available-placeholders">Available Placeholders<a class="headerlink" href="#available-placeholders" title="Permanent link">&para;</a></h3>
@@ -1877,12 +1961,12 @@ key (expected extraction result as a dict or JSON string).</p>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
     <span class="n">few_shot_examples</span><span class="o">=</span><span class="p">[</span>
         <span class="p">{</span>
-            <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="s2">&quot;Brent crude is forecast to hit $85 per barrel in Q4.&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;output&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;commodity&quot;</span><span class="p">:</span> <span class="s2">&quot;Brent crude&quot;</span><span class="p">,</span> <span class="s2">&quot;price_value&quot;</span><span class="p">:</span> <span class="mi">85</span><span class="p">},</span>
+            <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Brent crude is forecast to hit $85 per barrel in Q4."</span><span class="p">,</span>
+            <span class="s2">"output"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"commodity"</span><span class="p">:</span> <span class="s2">"Brent crude"</span><span class="p">,</span> <span class="s2">"price_value"</span><span class="p">:</span> <span class="mi">85</span><span class="p">},</span>
         <span class="p">},</span>
         <span class="p">{</span>
-            <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="s2">&quot;Gold remained flat this week.&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;output&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;commodity&quot;</span><span class="p">:</span> <span class="s2">&quot;gold&quot;</span><span class="p">,</span> <span class="s2">&quot;price_value&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">},</span>
+            <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Gold remained flat this week."</span><span class="p">,</span>
+            <span class="s2">"output"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"commodity"</span><span class="p">:</span> <span class="s2">"gold"</span><span class="p">,</span> <span class="s2">"price_value"</span><span class="p">:</span> <span class="kc">None</span><span class="p">},</span>
         <span class="p">},</span>
     <span class="p">],</span>
     <span class="n">few_shot_num_examples</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>        <span class="c1"># examples per prompt</span>
@@ -1903,32 +1987,32 @@ key (expected extraction result as a dict or JSON string).</p>
 <h2 id="3-system-prompt">3. System Prompt<a class="headerlink" href="#3-system-prompt" title="Permanent link">&para;</a></h2>
 <p>The <code>system_prompt</code> sets the LLM's role and behavior. This is sent as the "system" message in the API call.</p>
 <h3 id="default-system-prompt">Default System Prompt<a class="headerlink" href="#default-system-prompt" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="n">default_system_prompt</span> <span class="o">=</span> <span class="s2">&quot;You are a precise data-extraction assistant.&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="n">default_system_prompt</span> <span class="o">=</span> <span class="s2">"You are a precise data-extraction assistant."</span>
 </code></pre></div>
 <h3 id="custom-system-prompts">Custom System Prompts<a class="headerlink" href="#custom-system-prompts" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1"># Example: Strict extraction</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
-    <span class="n">system_prompt</span><span class="o">=</span><span class="s2">&quot;&quot;&quot;You are a meticulous data extraction specialist.</span>
+    <span class="n">system_prompt</span><span class="o">=</span><span class="s2">"""You are a meticulous data extraction specialist.</span>
 <span class="s2">Your core principle: ONLY extract information that is explicitly stated in the text.</span>
 <span class="s2">NEVER infer, guess, or fill in missing information.</span>
-<span class="s2">When uncertain, leave the field empty.&quot;&quot;&quot;</span>
+<span class="s2">When uncertain, leave the field empty."""</span>
 <span class="p">)</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="c1"># Example: Domain expert</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
-    <span class="n">system_prompt</span><span class="o">=</span><span class="s2">&quot;&quot;&quot;You are a finance professor with expertise in commodity markets.</span>
+    <span class="n">system_prompt</span><span class="o">=</span><span class="s2">"""You are a finance professor with expertise in commodity markets.</span>
 <span class="s2">You extract structured data from earnings reports and market analyses with high precision.</span>
-<span class="s2">You understand financial terminology and can distinguish between forecasts, guidance, and reported figures.&quot;&quot;&quot;</span>
+<span class="s2">You understand financial terminology and can distinguish between forecasts, guidance, and reported figures."""</span>
 <span class="p">)</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="c1"># Example: Quality focus</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
-    <span class="n">system_prompt</span><span class="o">=</span><span class="s2">&quot;&quot;&quot;You are a data-extraction assistant optimized for accuracy over coverage.</span>
+    <span class="n">system_prompt</span><span class="o">=</span><span class="s2">"""You are a data-extraction assistant optimized for accuracy over coverage.</span>
 <span class="s2">Better to extract nothing than extract something incorrectly.</span>
-<span class="s2">Only extract data when you are highly confident it matches the field description.&quot;&quot;&quot;</span>
+<span class="s2">Only extract data when you are highly confident it matches the field description."""</span>
 <span class="p">)</span>
 </code></pre></div>
 <h2 id="4-complete-example">4. Complete Example<a class="headerlink" href="#4-complete-example" title="Permanent link">&para;</a></h2>
@@ -1937,32 +2021,32 @@ key (expected extraction result as a dict or JSON string).</p>
 
 <span class="c1"># 1. Define schema with detailed descriptions</span>
 <span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">nested</span><span class="p">(</span>
-    <span class="n">container_name</span><span class="o">=</span><span class="s2">&quot;price_forecasts&quot;</span><span class="p">,</span>
+    <span class="n">container_name</span><span class="o">=</span><span class="s2">"price_forecasts"</span><span class="p">,</span>
     <span class="n">variables_list</span><span class="o">=</span><span class="p">[</span>
         <span class="n">ExtractionVariable</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;commodity&quot;</span><span class="p">,</span>
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Specific commodity mentioned (e.g., &#39;Brent crude oil&#39;, &#39;natural gas&#39;, &#39;gold&#39;). Include the full commodity name as stated.&quot;</span><span class="p">,</span>
-            <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"commodity"</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"Specific commodity mentioned (e.g., 'Brent crude oil', 'natural gas', 'gold'). Include the full commodity name as stated."</span><span class="p">,</span>
+            <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span>
         <span class="p">),</span>
         <span class="n">ExtractionVariable</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;price_value&quot;</span><span class="p">,</span>
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;The forecasted price value as a number. If a range is given, extract the midpoint.&quot;</span><span class="p">,</span>
-            <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"price_value"</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"The forecasted price value as a number. If a range is given, extract the midpoint."</span><span class="p">,</span>
+            <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span>
         <span class="p">),</span>
         <span class="n">ExtractionVariable</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;unit&quot;</span><span class="p">,</span>
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;The unit of measure (e.g., &#39;per barrel&#39;, &#39;per MMBtu&#39;, &#39;per ounce&#39;)&quot;</span><span class="p">,</span>
-            <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"unit"</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"The unit of measure (e.g., 'per barrel', 'per MMBtu', 'per ounce')"</span><span class="p">,</span>
+            <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span>
         <span class="p">),</span>
         <span class="n">ExtractionVariable</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;time_horizon&quot;</span><span class="p">,</span>
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;When this forecast applies (e.g., &#39;Q4 2024&#39;, &#39;2025&#39;, &#39;end of year&#39;). Only extract if explicitly mentioned.&quot;</span><span class="p">,</span>
-            <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"time_horizon"</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"When this forecast applies (e.g., 'Q4 2024', '2025', 'end of year'). Only extract if explicitly mentioned."</span><span class="p">,</span>
+            <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span>
         <span class="p">),</span>
         <span class="n">ExtractionVariable</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;source&quot;</span><span class="p">,</span>
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Who made this forecast (e.g., company name, analyst firm, &#39;management&#39;). Only extract if clearly attributed.&quot;</span><span class="p">,</span>
-            <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"source"</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"Who made this forecast (e.g., company name, analyst firm, 'management'). Only extract if clearly attributed."</span><span class="p">,</span>
+            <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span>
         <span class="p">)</span>
     <span class="p">]</span>
 <span class="p">)</span>
@@ -1970,17 +2054,17 @@ key (expected extraction result as a dict or JSON string).</p>
 <span class="c1"># 2. Create DELM with custom prompts</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
-    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;openai&quot;</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o-mini&quot;</span><span class="p">,</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">,</span>
     <span class="n">temperature</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
 
     <span class="c1"># Custom system prompt</span>
-    <span class="n">system_prompt</span><span class="o">=</span><span class="s2">&quot;&quot;&quot;You are a financial data extraction specialist with expertise in commodity markets and earnings reports.</span>
+    <span class="n">system_prompt</span><span class="o">=</span><span class="s2">"""You are a financial data extraction specialist with expertise in commodity markets and earnings reports.</span>
 <span class="s2">Your goal is to extract price forecasts with high accuracy.</span>
-<span class="s2">Only extract information that is explicitly stated - never infer or estimate.&quot;&quot;&quot;</span><span class="p">,</span>
+<span class="s2">Only extract information that is explicitly stated - never infer or estimate."""</span><span class="p">,</span>
 
     <span class="c1"># Custom prompt template</span>
-    <span class="n">prompt_template</span><span class="o">=</span><span class="s2">&quot;&quot;&quot;Extract price forecast information from this earnings report excerpt.</span>
+    <span class="n">prompt_template</span><span class="o">=</span><span class="s2">"""Extract price forecast information from this earnings report excerpt.</span>
 
 <span class="s2">For each distinct price forecast mentioned, extract:</span>
 <span class="si">{variables}</span>
@@ -1992,11 +2076,11 @@ key (expected extraction result as a dict or JSON string).</p>
 <span class="s2">4. Distinguish between forecasts and historical/current prices</span>
 
 <span class="s2">Text to analyze:</span>
-<span class="si">{text}</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="si">{text}</span><span class="s2">"""</span>
 <span class="p">)</span>
 
 <span class="c1"># 3. Run extraction</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">&quot;data/earnings_reports.csv&quot;</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">"data/earnings_reports.csv"</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="how-instructor-wraps-your-prompts">How Instructor Wraps Your Prompts<a class="headerlink" href="#how-instructor-wraps-your-prompts" title="Permanent link">&para;</a></h2>
 <p>DELM uses the <a href="https://python.useinstructor.com/">Instructor library</a> for structured output. Instructor automatically:</p>
@@ -2004,8 +2088,8 @@ key (expected extraction result as a dict or JSON string).</p>
 <li><strong>Adds JSON schema instructions</strong> to ensure the LLM returns valid structured data</li>
 <li><strong>Wraps your prompts</strong> in a messages array:
    <div class="highlight"><pre><span></span><code><span class="n">messages</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;system&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">your_system_prompt</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">your_prompt_template_filled</span><span class="p">}</span>
+    <span class="p">{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"system"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">your_system_prompt</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">your_prompt_template_filled</span><span class="p">}</span>
 <span class="p">]</span>
 </code></pre></div></li>
 <li><strong>Validates responses</strong> against your schema and retries if needed</li>
@@ -2013,10 +2097,10 @@ key (expected extraction result as a dict or JSON string).</p>
 <p>You don't need to worry about JSON formatting instructions - Instructor handles this automatically.</p>
 <h2 id="preview-your-prompts">Preview Your Prompts<a class="headerlink" href="#preview-your-prompts" title="Permanent link">&para;</a></h2>
 <p>Use <code>preview_prompt()</code> to see the DELM-built prompt after variable substitution:</p>
-<div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span><span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span> <span class="n">prompt_template</span><span class="o">=</span><span class="s2">&quot;...&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span><span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span> <span class="n">prompt_template</span><span class="o">=</span><span class="s2">"..."</span><span class="p">)</span>
 
 <span class="c1"># Preview with sample text</span>
-<span class="n">prompt</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">preview_prompt</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">&quot;Oil prices are expected to reach $80 per barrel by Q4 2024.&quot;</span><span class="p">)</span>
+<span class="n">prompt</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">preview_prompt</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"Oil prices are expected to reach $80 per barrel by Q4 2024."</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>Important</strong>: This shows only the user prompt that DELM builds (your <code>prompt_template</code> with <code>{text}</code> and <code>{variables}</code> filled in). It does <strong>not</strong> include:
@@ -2028,23 +2112,23 @@ key (expected extraction result as a dict or JSON string).</p>
 <p>Begin with clear variable descriptions before customizing the template:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Good: Clear, specific description</span>
 <span class="n">ExtractionVariable</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;price&quot;</span><span class="p">,</span>
-    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;The numeric price value mentioned (without currency symbol)&quot;</span><span class="p">,</span>
-    <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"The numeric price value mentioned (without currency symbol)"</span><span class="p">,</span>
+    <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span>
 <span class="p">)</span>
 
 <span class="c1"># Less effective: Vague description</span>
 <span class="n">ExtractionVariable</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;price&quot;</span><span class="p">,</span>
-    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;price&quot;</span><span class="p">,</span>
-    <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span>
+    <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span>
 <span class="p">)</span>
 </code></pre></div>
 <h3 id="2-be-explicit-about-edge-cases">2. Be Explicit About Edge Cases<a class="headerlink" href="#2-be-explicit-about-edge-cases" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="n">ExtractionVariable</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;revenue&quot;</span><span class="p">,</span>
-    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Quarterly revenue in millions. If revenue is stated in billions, convert to millions. If &#39;year-to-date&#39; or &#39;annual&#39; revenue is mentioned, do NOT extract.&quot;</span><span class="p">,</span>
-    <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"revenue"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"Quarterly revenue in millions. If revenue is stated in billions, convert to millions. If 'year-to-date' or 'annual' revenue is mentioned, do NOT extract."</span><span class="p">,</span>
+    <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span>
 <span class="p">)</span>
 </code></pre></div>
 <h3 id="3-test-incrementally">3. Test Incrementally<a class="headerlink" href="#3-test-incrementally" title="Permanent link">&para;</a></h3>
@@ -2059,29 +2143,29 @@ key (expected extraction result as a dict or JSON string).</p>
 <p>Don't repeat the same instructions in multiple places. If all variables need the same rule, put it in the prompt template or system prompt:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Less efficient: Repeating in every variable</span>
 <span class="n">ExtractionVariable</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;price&quot;</span><span class="p">,</span>
-    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Price value. Only extract if explicitly mentioned.&quot;</span><span class="p">,</span>
-    <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"Price value. Only extract if explicitly mentioned."</span><span class="p">,</span>
+    <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span>
 <span class="p">)</span>
 <span class="n">ExtractionVariable</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;volume&quot;</span><span class="p">,</span>
-    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Volume value. Only extract if explicitly mentioned.&quot;</span><span class="p">,</span>
-    <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"volume"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"Volume value. Only extract if explicitly mentioned."</span><span class="p">,</span>
+    <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span>
 <span class="p">)</span>
 
 <span class="c1"># Better: Put general rule in prompt template</span>
-<span class="n">prompt_template</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;Extract the following (ONLY if explicitly mentioned):</span>
+<span class="n">prompt_template</span> <span class="o">=</span> <span class="s2">"""Extract the following (ONLY if explicitly mentioned):</span>
 <span class="si">{variables}</span>
 
-<span class="s2">Text: </span><span class="si">{text}</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">Text: </span><span class="si">{text}</span><span class="s2">"""</span>
 </code></pre></div>
 <h3 id="5-consider-token-cost">5. Consider Token Cost<a class="headerlink" href="#5-consider-token-cost" title="Permanent link">&para;</a></h3>
 <p>Longer prompts cost more. Find the balance between clarity and conciseness:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Verbose (higher cost)</span>
-<span class="n">description</span><span class="o">=</span><span class="s2">&quot;This field should contain the price value mentioned in the text. The price should be a numeric value without any currency symbols or units. If a price range is given, extract the midpoint. If multiple prices are mentioned, extract all of them as a list.&quot;</span>
+<span class="n">description</span><span class="o">=</span><span class="s2">"This field should contain the price value mentioned in the text. The price should be a numeric value without any currency symbols or units. If a price range is given, extract the midpoint. If multiple prices are mentioned, extract all of them as a list."</span>
 
 <span class="c1"># Concise (lower cost, equally clear)</span>
-<span class="n">description</span><span class="o">=</span><span class="s2">&quot;Numeric price value without symbols. For ranges, use midpoint. Extract all if multiple.&quot;</span>
+<span class="n">description</span><span class="o">=</span><span class="s2">"Numeric price value without symbols. For ranges, use midpoint. Extract all if multiple."</span>
 </code></pre></div>
 
 
@@ -2172,10 +2256,10 @@ key (expected extraction result as a dict or JSON string).</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

@@ -11,7 +11,7 @@
       
       
       
-        <link rel="prev" href="../caching/">
+        <link rel="prev" href="../batch-api/">
       
       
         <link rel="next" href="../output-data/">
@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -564,6 +564,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../batch-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenAI Batch API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -979,6 +1007,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/prompt-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipe: Prompt Refinement for Stability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1216,6 +1272,34 @@
     
   
     Performance Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stability
   
 
     
@@ -1568,16 +1652,16 @@
 <p>The expected results must match your schema structure:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># For a simple schema</span>
 <span class="n">expected_dict</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;price&quot;</span><span class="p">:</span> <span class="mf">75.0</span><span class="p">,</span>
-    <span class="s2">&quot;currency&quot;</span><span class="p">:</span> <span class="s2">&quot;USD&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;commodity&quot;</span><span class="p">:</span> <span class="s2">&quot;oil&quot;</span>
+    <span class="s2">"price"</span><span class="p">:</span> <span class="mf">75.0</span><span class="p">,</span>
+    <span class="s2">"currency"</span><span class="p">:</span> <span class="s2">"USD"</span><span class="p">,</span>
+    <span class="s2">"commodity"</span><span class="p">:</span> <span class="s2">"oil"</span>
 <span class="p">}</span>
 
 <span class="c1"># For a nested schema</span>
 <span class="n">expected_dict</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;prices&quot;</span><span class="p">:</span> <span class="p">[</span>
-        <span class="p">{</span><span class="s2">&quot;price&quot;</span><span class="p">:</span> <span class="mf">75.0</span><span class="p">,</span> <span class="s2">&quot;currency&quot;</span><span class="p">:</span> <span class="s2">&quot;USD&quot;</span><span class="p">},</span>
-        <span class="p">{</span><span class="s2">&quot;price&quot;</span><span class="p">:</span> <span class="mf">80.0</span><span class="p">,</span> <span class="s2">&quot;currency&quot;</span><span class="p">:</span> <span class="s2">&quot;EUR&quot;</span><span class="p">}</span>
+    <span class="s2">"prices"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mf">75.0</span><span class="p">,</span> <span class="s2">"currency"</span><span class="p">:</span> <span class="s2">"USD"</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mf">80.0</span><span class="p">,</span> <span class="s2">"currency"</span><span class="p">:</span> <span class="s2">"EUR"</span><span class="p">}</span>
     <span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -1588,37 +1672,37 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">delm.utils.performance_estimation</span><span class="w"> </span><span class="kn">import</span> <span class="n">estimate_performance</span>
 
 <span class="c1"># 1. Load input data (raw text)</span>
-<span class="n">input_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;data/raw_texts.csv&quot;</span><span class="p">)</span>
+<span class="n">input_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"data/raw_texts.csv"</span><span class="p">)</span>
 <span class="c1"># Columns: id, text</span>
 
 <span class="c1"># 2. Load expected output data (human labels)</span>
-<span class="n">expected_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;data/human_labels.csv&quot;</span><span class="p">)</span>
+<span class="n">expected_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"data/human_labels.csv"</span><span class="p">)</span>
 <span class="c1"># Columns: id, expected_extraction (as JSON string or dict)</span>
 
 <span class="c1"># 3. Define your schema</span>
 <span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">([</span>
     <span class="n">ExtractionVariable</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;price&quot;</span><span class="p">,</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Price value mentioned&quot;</span><span class="p">,</span>
-        <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Price value mentioned"</span><span class="p">,</span>
+        <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span>
     <span class="p">),</span>
     <span class="n">ExtractionVariable</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;currency&quot;</span><span class="p">,</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Currency (USD, EUR, etc.)&quot;</span><span class="p">,</span>
-        <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"currency"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Currency (USD, EUR, etc.)"</span><span class="p">,</span>
+        <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span>
     <span class="p">),</span>
     <span class="n">ExtractionVariable</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;commodity&quot;</span><span class="p">,</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Commodity type (oil, gold, etc.)&quot;</span><span class="p">,</span>
-        <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"commodity"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Commodity type (oil, gold, etc.)"</span><span class="p">,</span>
+        <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span>
     <span class="p">)</span>
 <span class="p">])</span>
 
 <span class="c1"># 4. Create DELM configuration</span>
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
-    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;openai&quot;</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o-mini&quot;</span><span class="p">,</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">,</span>
     <span class="n">temperature</span><span class="o">=</span><span class="mf">0.0</span>
 <span class="p">)</span>
 
@@ -1627,16 +1711,16 @@
     <span class="n">config</span><span class="o">=</span><span class="n">delm</span><span class="p">,</span>  <span class="c1"># Can also pass DELMConfig, dict, or YAML path</span>
     <span class="n">data_source</span><span class="o">=</span><span class="n">input_df</span><span class="p">,</span>
     <span class="n">expected_extraction_output_df</span><span class="o">=</span><span class="n">expected_df</span><span class="p">,</span>
-    <span class="n">true_json_column</span><span class="o">=</span><span class="s2">&quot;expected_extraction&quot;</span><span class="p">,</span>
-    <span class="n">matching_id_column</span><span class="o">=</span><span class="s2">&quot;id&quot;</span><span class="p">,</span>
+    <span class="n">true_json_column</span><span class="o">=</span><span class="s2">"expected_extraction"</span><span class="p">,</span>
+    <span class="n">matching_id_column</span><span class="o">=</span><span class="s2">"id"</span><span class="p">,</span>
     <span class="n">record_sample_size</span><span class="o">=</span><span class="mi">50</span>  <span class="c1"># Process 50 records (-1 for all)</span>
 <span class="p">)</span>
 
 <span class="c1"># 6. Display results</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;Field&#39;</span><span class="si">:</span><span class="s2">&lt;20</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;Precision&#39;</span><span class="si">:</span><span class="s2">&gt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;Recall&#39;</span><span class="si">:</span><span class="s2">&gt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;F1&#39;</span><span class="si">:</span><span class="s2">&gt;10</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">52</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'Field'</span><span class="si">:</span><span class="s2">&lt;20</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'Precision'</span><span class="si">:</span><span class="s2">&gt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'Recall'</span><span class="si">:</span><span class="s2">&gt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'F1'</span><span class="si">:</span><span class="s2">&gt;10</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">52</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">field</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">metrics</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">field</span><span class="si">:</span><span class="s2">&lt;20</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">m</span><span class="p">[</span><span class="s1">&#39;precision&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">10.3f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">m</span><span class="p">[</span><span class="s1">&#39;recall&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">10.3f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">m</span><span class="p">[</span><span class="s1">&#39;f1&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">10.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">field</span><span class="si">:</span><span class="s2">&lt;20</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">m</span><span class="p">[</span><span class="s1">'precision'</span><span class="p">]</span><span class="si">:</span><span class="s2">10.3f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">m</span><span class="p">[</span><span class="s1">'recall'</span><span class="p">]</span><span class="si">:</span><span class="s2">10.3f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">m</span><span class="p">[</span><span class="s1">'f1'</span><span class="p">]</span><span class="si">:</span><span class="s2">10.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="example-2-directory-of-pdfs">Example 2: Directory of PDFs<a class="headerlink" href="#example-2-directory-of-pdfs" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -1646,37 +1730,37 @@
 <span class="c1"># 1. Prepare expected output data with filenames</span>
 <span class="c1"># Your expected_df must have a column with the filename for matching</span>
 <span class="n">expected_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
-    <span class="s1">&#39;filename&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;report1.pdf&#39;</span><span class="p">,</span> <span class="s1">&#39;report2.pdf&#39;</span><span class="p">,</span> <span class="s1">&#39;report3.pdf&#39;</span><span class="p">],</span>
-    <span class="s1">&#39;expected_extraction&#39;</span><span class="p">:</span> <span class="p">[</span>
-        <span class="p">{</span><span class="s2">&quot;price&quot;</span><span class="p">:</span> <span class="mf">75.0</span><span class="p">,</span> <span class="s2">&quot;currency&quot;</span><span class="p">:</span> <span class="s2">&quot;USD&quot;</span><span class="p">,</span> <span class="s2">&quot;commodity&quot;</span><span class="p">:</span> <span class="s2">&quot;oil&quot;</span><span class="p">},</span>
-        <span class="p">{</span><span class="s2">&quot;price&quot;</span><span class="p">:</span> <span class="mf">1950.0</span><span class="p">,</span> <span class="s2">&quot;currency&quot;</span><span class="p">:</span> <span class="s2">&quot;USD&quot;</span><span class="p">,</span> <span class="s2">&quot;commodity&quot;</span><span class="p">:</span> <span class="s2">&quot;gold&quot;</span><span class="p">},</span>
-        <span class="p">{</span><span class="s2">&quot;price&quot;</span><span class="p">:</span> <span class="mf">3.50</span><span class="p">,</span> <span class="s2">&quot;currency&quot;</span><span class="p">:</span> <span class="s2">&quot;USD&quot;</span><span class="p">,</span> <span class="s2">&quot;commodity&quot;</span><span class="p">:</span> <span class="s2">&quot;gas&quot;</span><span class="p">}</span>
+    <span class="s1">'filename'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'report1.pdf'</span><span class="p">,</span> <span class="s1">'report2.pdf'</span><span class="p">,</span> <span class="s1">'report3.pdf'</span><span class="p">],</span>
+    <span class="s1">'expected_extraction'</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mf">75.0</span><span class="p">,</span> <span class="s2">"currency"</span><span class="p">:</span> <span class="s2">"USD"</span><span class="p">,</span> <span class="s2">"commodity"</span><span class="p">:</span> <span class="s2">"oil"</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mf">1950.0</span><span class="p">,</span> <span class="s2">"currency"</span><span class="p">:</span> <span class="s2">"USD"</span><span class="p">,</span> <span class="s2">"commodity"</span><span class="p">:</span> <span class="s2">"gold"</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mf">3.50</span><span class="p">,</span> <span class="s2">"currency"</span><span class="p">:</span> <span class="s2">"USD"</span><span class="p">,</span> <span class="s2">"commodity"</span><span class="p">:</span> <span class="s2">"gas"</span><span class="p">}</span>
     <span class="p">]</span>
 <span class="p">})</span>
 
 <span class="c1"># 2. Define schema and DELM config</span>
 <span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">([</span>
-    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;price&quot;</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Price value&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span><span class="p">),</span>
-    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;currency&quot;</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Currency&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">),</span>
-    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;commodity&quot;</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Commodity type&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">)</span>
+    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Price value"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">),</span>
+    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"currency"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Currency"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">),</span>
+    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"commodity"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Commodity type"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">)</span>
 <span class="p">])</span>
 
-<span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span><span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span> <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;openai&quot;</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o-mini&quot;</span><span class="p">,</span> <span class="n">temperature</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span><span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span> <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">,</span> <span class="n">temperature</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
 
 <span class="c1"># 3. Run evaluation on directory</span>
-<span class="c1"># The system creates a &#39;delm_file_name&#39; column automatically for each PDF</span>
+<span class="c1"># The system creates a 'delm_file_name' column automatically for each PDF</span>
 <span class="n">metrics</span><span class="p">,</span> <span class="n">comparison_df</span> <span class="o">=</span> <span class="n">estimate_performance</span><span class="p">(</span>
     <span class="n">config</span><span class="o">=</span><span class="n">delm</span><span class="p">,</span>
-    <span class="n">data_source</span><span class="o">=</span><span class="s2">&quot;data/pdfs/&quot;</span><span class="p">,</span>  <span class="c1"># Directory of PDF files</span>
+    <span class="n">data_source</span><span class="o">=</span><span class="s2">"data/pdfs/"</span><span class="p">,</span>  <span class="c1"># Directory of PDF files</span>
     <span class="n">expected_extraction_output_df</span><span class="o">=</span><span class="n">expected_df</span><span class="p">,</span>
-    <span class="n">true_json_column</span><span class="o">=</span><span class="s2">&quot;expected_extraction&quot;</span><span class="p">,</span>
-    <span class="n">matching_id_column</span><span class="o">=</span><span class="s2">&quot;delm_file_name&quot;</span><span class="p">,</span>  <span class="c1"># Use the auto-generated filename column</span>
+    <span class="n">true_json_column</span><span class="o">=</span><span class="s2">"expected_extraction"</span><span class="p">,</span>
+    <span class="n">matching_id_column</span><span class="o">=</span><span class="s2">"delm_file_name"</span><span class="p">,</span>  <span class="c1"># Use the auto-generated filename column</span>
     <span class="n">record_sample_size</span><span class="o">=-</span><span class="mi">1</span>  <span class="c1"># Process all files</span>
 <span class="p">)</span>
 
 <span class="c1"># 4. Display results</span>
 <span class="k">for</span> <span class="n">field</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">metrics</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">field</span><span class="si">:</span><span class="s2">&lt;20</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">m</span><span class="p">[</span><span class="s1">&#39;precision&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">10.3f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">m</span><span class="p">[</span><span class="s1">&#39;recall&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">10.3f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">m</span><span class="p">[</span><span class="s1">&#39;f1&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">10.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">field</span><span class="si">:</span><span class="s2">&lt;20</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">m</span><span class="p">[</span><span class="s1">'precision'</span><span class="p">]</span><span class="si">:</span><span class="s2">10.3f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">m</span><span class="p">[</span><span class="s1">'recall'</span><span class="p">]</span><span class="si">:</span><span class="s2">10.3f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">m</span><span class="p">[</span><span class="s1">'f1'</span><span class="p">]</span><span class="si">:</span><span class="s2">10.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>Important</strong>: When using a directory of files, your <code>expected_extraction_output_df</code> must have a column that matches the filenames in the directory. Use <code>delm_file_name</code> as the <code>matching_id_column</code>.</p>
 <h3 id="output-example">Output Example<a class="headerlink" href="#output-example" title="Permanent link">&para;</a></h3>
@@ -1701,37 +1785,37 @@ commodity                1.000      0.850      0.919
 <p>The <code>comparison_df</code> returned by <code>estimate_performance()</code> contains the expected vs. extracted results for each record:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># View columns</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">comparison_df</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
-<span class="c1"># Output: [&#39;id&#39;, &#39;expected_dict&#39;, &#39;extracted_dict&#39;]</span>
+<span class="c1"># Output: ['id', 'expected_dict', 'extracted_dict']</span>
 
 <span class="c1"># Examine first few results</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">comparison_df</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 
 <span class="c1"># Find discrepancies</span>
 <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">comparison_df</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
-    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s1">&#39;expected_dict&#39;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">row</span><span class="p">[</span><span class="s1">&#39;extracted_dict&#39;</span><span class="p">]:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Record </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">:&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Expected: </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;expected_dict&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Extracted: </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;extracted_dict&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s1">'expected_dict'</span><span class="p">]</span> <span class="o">!=</span> <span class="n">row</span><span class="p">[</span><span class="s1">'extracted_dict'</span><span class="p">]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Record </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="si">}</span><span class="s2">:"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Expected: </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'expected_dict'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Extracted: </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'extracted_dict'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="metrics-dictionary-structure">Metrics Dictionary Structure<a class="headerlink" href="#metrics-dictionary-structure" title="Permanent link">&para;</a></h3>
 <p>Each field in your schema has its own metrics:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Example metrics structure</span>
 <span class="p">{</span>
-    <span class="s2">&quot;price&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">&quot;precision&quot;</span><span class="p">:</span> <span class="mf">0.95</span><span class="p">,</span>
-        <span class="s2">&quot;recall&quot;</span><span class="p">:</span> <span class="mf">0.90</span><span class="p">,</span>
-        <span class="s2">&quot;f1&quot;</span><span class="p">:</span> <span class="mf">0.924</span><span class="p">,</span>
-        <span class="s2">&quot;tp&quot;</span><span class="p">:</span> <span class="mi">45</span><span class="p">,</span>   <span class="c1"># True positives</span>
-        <span class="s2">&quot;fp&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>    <span class="c1"># False positives</span>
-        <span class="s2">&quot;fn&quot;</span><span class="p">:</span> <span class="mi">5</span>     <span class="c1"># False negatives</span>
+    <span class="s2">"price"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"precision"</span><span class="p">:</span> <span class="mf">0.95</span><span class="p">,</span>
+        <span class="s2">"recall"</span><span class="p">:</span> <span class="mf">0.90</span><span class="p">,</span>
+        <span class="s2">"f1"</span><span class="p">:</span> <span class="mf">0.924</span><span class="p">,</span>
+        <span class="s2">"tp"</span><span class="p">:</span> <span class="mi">45</span><span class="p">,</span>   <span class="c1"># True positives</span>
+        <span class="s2">"fp"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>    <span class="c1"># False positives</span>
+        <span class="s2">"fn"</span><span class="p">:</span> <span class="mi">5</span>     <span class="c1"># False negatives</span>
     <span class="p">},</span>
-    <span class="s2">&quot;currency&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">&quot;precision&quot;</span><span class="p">:</span> <span class="mf">0.875</span><span class="p">,</span>
-        <span class="s2">&quot;recall&quot;</span><span class="p">:</span> <span class="mf">0.933</span><span class="p">,</span>
-        <span class="s2">&quot;f1&quot;</span><span class="p">:</span> <span class="mf">0.903</span><span class="p">,</span>
-        <span class="s2">&quot;tp&quot;</span><span class="p">:</span> <span class="mi">42</span><span class="p">,</span>
-        <span class="s2">&quot;fp&quot;</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span>
-        <span class="s2">&quot;fn&quot;</span><span class="p">:</span> <span class="mi">3</span>
+    <span class="s2">"currency"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"precision"</span><span class="p">:</span> <span class="mf">0.875</span><span class="p">,</span>
+        <span class="s2">"recall"</span><span class="p">:</span> <span class="mf">0.933</span><span class="p">,</span>
+        <span class="s2">"f1"</span><span class="p">:</span> <span class="mf">0.903</span><span class="p">,</span>
+        <span class="s2">"tp"</span><span class="p">:</span> <span class="mi">42</span><span class="p">,</span>
+        <span class="s2">"fp"</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span>
+        <span class="s2">"fn"</span><span class="p">:</span> <span class="mi">3</span>
     <span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -1764,7 +1848,7 @@ commodity                1.000      0.850      0.919
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../caching/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Caching">
+          <a href="../batch-api/" class="md-footer__link md-footer__link--prev" aria-label="Previous: OpenAI Batch API">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1774,7 +1858,7 @@ commodity                1.000      0.850      0.919
                 Previous
               </span>
               <div class="md-ellipsis">
-                Caching
+                OpenAI Batch API
               </div>
             </div>
           </a>
@@ -1824,10 +1908,10 @@ commodity                1.000      0.850      0.919
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

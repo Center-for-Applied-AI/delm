@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -565,6 +565,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../user-guide/batch-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenAI Batch API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../user-guide/evaluation/" class="md-nav__link">
         
   
@@ -862,6 +890,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prompt-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipe: Prompt Refinement for Stability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1119,6 +1175,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/post-processing/" class="md-nav__link">
         
   
@@ -1313,21 +1397,21 @@
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">delm</span><span class="w"> </span><span class="kn">import</span> <span class="n">DELM</span><span class="p">,</span> <span class="n">Schema</span><span class="p">,</span> <span class="n">ExtractionVariable</span>
 
 <span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">([</span>
-    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;price&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span><span class="p">)</span>
+    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">)</span>
 <span class="p">])</span>
 
 <span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
     <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
-    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;openai&quot;</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o-mini&quot;</span><span class="p">,</span>
-    <span class="n">console_log_level</span><span class="o">=</span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span>      <span class="c1"># &quot;DEBUG&quot;, &quot;INFO&quot;, &quot;WARNING&quot;, &quot;ERROR&quot;</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">,</span>
+    <span class="n">console_log_level</span><span class="o">=</span><span class="s2">"INFO"</span><span class="p">,</span>      <span class="c1"># "DEBUG", "INFO", "WARNING", "ERROR"</span>
     <span class="n">save_log_file</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>             <span class="c1"># Save logs to disk</span>
-    <span class="n">log_dir</span><span class="o">=</span><span class="s2">&quot;.delm/logs&quot;</span><span class="p">,</span>           <span class="c1"># Log directory</span>
-    <span class="n">log_file_prefix</span><span class="o">=</span><span class="s2">&quot;extraction_&quot;</span><span class="p">,</span>  <span class="c1"># Log filename prefix</span>
-    <span class="n">file_log_level</span><span class="o">=</span><span class="s2">&quot;DEBUG&quot;</span>          <span class="c1"># File verbosity (usually more detailed)</span>
+    <span class="n">log_dir</span><span class="o">=</span><span class="s2">".delm/logs"</span><span class="p">,</span>           <span class="c1"># Log directory</span>
+    <span class="n">log_file_prefix</span><span class="o">=</span><span class="s2">"extraction_"</span><span class="p">,</span>  <span class="c1"># Log filename prefix</span>
+    <span class="n">file_log_level</span><span class="o">=</span><span class="s2">"DEBUG"</span>          <span class="c1"># File verbosity (usually more detailed)</span>
 <span class="p">)</span>
 
-<span class="n">results</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">&quot;data.csv&quot;</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">"data.csv"</span><span class="p">)</span>
 <span class="c1"># Log file: .delm/logs/extraction_YYYY-MM-DD_HH-MM-SS.log</span>
 </code></pre></div>
 <h2 id="cost-estimation">Cost Estimation<a class="headerlink" href="#cost-estimation" title="Permanent link">&para;</a></h2>
@@ -1336,11 +1420,11 @@
 <span class="c1"># Both functions support the same logging parameters</span>
 <span class="n">input_cost</span> <span class="o">=</span> <span class="n">estimate_input_token_cost</span><span class="p">(</span>
     <span class="n">config</span><span class="o">=</span><span class="n">delm</span><span class="p">,</span>
-    <span class="n">data_source</span><span class="o">=</span><span class="s2">&quot;data.csv&quot;</span><span class="p">,</span>
+    <span class="n">data_source</span><span class="o">=</span><span class="s2">"data.csv"</span><span class="p">,</span>
     <span class="n">save_file_log</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">log_dir</span><span class="o">=</span><span class="s2">&quot;.delm/logs/cost_estimation&quot;</span><span class="p">,</span>  <span class="c1"># Default</span>
-    <span class="n">console_log_level</span><span class="o">=</span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span>
-    <span class="n">file_log_level</span><span class="o">=</span><span class="s2">&quot;DEBUG&quot;</span>
+    <span class="n">log_dir</span><span class="o">=</span><span class="s2">".delm/logs/cost_estimation"</span><span class="p">,</span>  <span class="c1"># Default</span>
+    <span class="n">console_log_level</span><span class="o">=</span><span class="s2">"INFO"</span><span class="p">,</span>
+    <span class="n">file_log_level</span><span class="o">=</span><span class="s2">"DEBUG"</span>
 <span class="p">)</span>
 <span class="c1"># Log file: delm_cost_estimation_YYYY-MM-DD_HH-MM-SS.log</span>
 </code></pre></div>
@@ -1349,14 +1433,14 @@
 
 <span class="n">metrics</span><span class="p">,</span> <span class="n">comparison_df</span> <span class="o">=</span> <span class="n">estimate_performance</span><span class="p">(</span>
     <span class="n">config</span><span class="o">=</span><span class="n">delm</span><span class="p">,</span>
-    <span class="n">data_source</span><span class="o">=</span><span class="s2">&quot;data.csv&quot;</span><span class="p">,</span>
+    <span class="n">data_source</span><span class="o">=</span><span class="s2">"data.csv"</span><span class="p">,</span>
     <span class="n">expected_extraction_output_df</span><span class="o">=</span><span class="n">expected_df</span><span class="p">,</span>
-    <span class="n">true_json_column</span><span class="o">=</span><span class="s2">&quot;expected_extraction&quot;</span><span class="p">,</span>
-    <span class="n">matching_id_column</span><span class="o">=</span><span class="s2">&quot;id&quot;</span><span class="p">,</span>
+    <span class="n">true_json_column</span><span class="o">=</span><span class="s2">"expected_extraction"</span><span class="p">,</span>
+    <span class="n">matching_id_column</span><span class="o">=</span><span class="s2">"id"</span><span class="p">,</span>
     <span class="n">save_file_log</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">log_dir</span><span class="o">=</span><span class="s2">&quot;.delm/logs/performance_estimation&quot;</span><span class="p">,</span>  <span class="c1"># Default</span>
-    <span class="n">console_log_level</span><span class="o">=</span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span>
-    <span class="n">file_log_level</span><span class="o">=</span><span class="s2">&quot;DEBUG&quot;</span>
+    <span class="n">log_dir</span><span class="o">=</span><span class="s2">".delm/logs/performance_estimation"</span><span class="p">,</span>  <span class="c1"># Default</span>
+    <span class="n">console_log_level</span><span class="o">=</span><span class="s2">"INFO"</span><span class="p">,</span>
+    <span class="n">file_log_level</span><span class="o">=</span><span class="s2">"DEBUG"</span>
 <span class="p">)</span>
 <span class="c1"># Log file: delm_performance_estimation_YYYY-MM-DD_HH-MM-SS.log</span>
 </code></pre></div>
@@ -1449,10 +1533,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

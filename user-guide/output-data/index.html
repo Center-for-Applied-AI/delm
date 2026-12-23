@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -567,6 +567,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../batch-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenAI Batch API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../evaluation/" class="md-nav__link">
         
   
@@ -667,10 +695,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#from-delmextract" class="md-nav__link">
+  <a href="#reserved-column-names" class="md-nav__link">
     <span class="md-ellipsis">
       
-        From delm.extract()
+        Reserved column names
       
     </span>
   </a>
@@ -678,10 +706,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#from-delmget_extraction_results" class="md-nav__link">
+  <a href="#reloading-saved-results" class="md-nav__link">
     <span class="md-ellipsis">
       
-        From delm.get_extraction_results()
+        Reloading saved results
       
     </span>
   </a>
@@ -690,6 +718,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#post-filtered-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post-filtered Values
+      
+    </span>
+  </a>
   
 </li>
       
@@ -905,6 +944,34 @@
     
   
     Two-Stage Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/prompt-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipe: Prompt Refinement for Stability
   
 
     
@@ -1175,6 +1242,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/post-processing/" class="md-nav__link">
         
   
@@ -1326,10 +1421,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#from-delmextract" class="md-nav__link">
+  <a href="#reserved-column-names" class="md-nav__link">
     <span class="md-ellipsis">
       
-        From delm.extract()
+        Reserved column names
       
     </span>
   </a>
@@ -1337,10 +1432,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#from-delmget_extraction_results" class="md-nav__link">
+  <a href="#reloading-saved-results" class="md-nav__link">
     <span class="md-ellipsis">
       
-        From delm.get_extraction_results()
+        Reloading saved results
       
     </span>
   </a>
@@ -1349,6 +1444,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#post-filtered-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post-filtered Values
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1422,10 +1528,9 @@
 <h1 id="output-data">Output Data<a class="headerlink" href="#output-data" title="Permanent link">&para;</a></h1>
 <p>Understand the structure of DELM's extraction results and how to transform them for analysis.</p>
 <h2 id="output-columns">Output Columns<a class="headerlink" href="#output-columns" title="Permanent link">&para;</a></h2>
-<h3 id="from-delmextract">From <code>delm.extract()</code><a class="headerlink" href="#from-delmextract" title="Permanent link">&para;</a></h3>
-<p>When you call <code>delm.extract()</code>, you get a DataFrame with:</p>
+<p><code>delm.extract()</code>, <code>delm.process_via_llm()</code> and <code>delm.get_extraction_results()</code> return the same DataFrame, with one row per processed chunk:</p>
 <ol>
-<li><strong>Your original columns</strong> (from input data)</li>
+<li><strong>Your original columns</strong> (from input data), repeated on every chunk of the same record</li>
 <li><strong>DELM system columns</strong> (added during processing):</li>
 </ol>
 <table>
@@ -1461,41 +1566,41 @@
 <td>Error messages (if extraction failed)</td>
 </tr>
 <tr>
+<td><code>delm_dropped_values</code></td>
+<td>JSON list of values removed by the post-filter (empty if none)</td>
+</tr>
+<tr>
 <td><code>delm_extracted_data_json</code></td>
 <td>JSON string of extracted data</td>
 </tr>
 </tbody>
 </table>
+<p><strong>Without a splitting strategy</strong>, your target column is renamed to <code>delm_text_chunk</code> rather than duplicated. With one, the target column is kept unless <code>drop_target_column=True</code>.</p>
+<p><strong>File and directory inputs</strong>: text, HTML, Markdown, Word and PDF files have no columns of their own, so their metadata is <code>delm_file_name</code> (and <code>delm_raw_data</code>, the full text, when splitting).</p>
+<p>Records with no chunks left after score filtering have no rows. The DataFrame index of your input is not preserved.</p>
 <p><strong>Example:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="n">results_df</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">&quot;data.csv&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">results_df</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">"data.csv"</span><span class="p">)</span>  <span class="c1"># columns: id, company, text</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">results_df</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
-<span class="c1"># Output: [&#39;id&#39;, &#39;company&#39;, &#39;text&#39;, &#39;delm_chunk_id&#39;, &#39;delm_record_id&#39;, </span>
-<span class="c1">#          &#39;delm_text_chunk&#39;, &#39;delm_score&#39;, &#39;delm_batch_id&#39;, &#39;delm_errors&#39;,</span>
-<span class="c1">#          &#39;delm_extracted_data_json&#39;]</span>
+<span class="c1"># Output: ['delm_chunk_id', 'delm_batch_id', 'delm_text_chunk',</span>
+<span class="c1">#          'delm_extracted_data_json', 'delm_errors', 'delm_dropped_values',</span>
+<span class="c1">#          'id', 'company', 'delm_record_id']</span>
 </code></pre></div>
-<h3 id="from-delmget_extraction_results">From <code>delm.get_extraction_results()</code><a class="headerlink" href="#from-delmget_extraction_results" title="Permanent link">&para;</a></h3>
-<p>This method only returns the <strong>core extraction columns</strong> (no original data, no <code>delm_record_id</code>, no <code>delm_score</code>):</p>
-<ul>
-<li><code>delm_chunk_id</code></li>
-<li><code>delm_batch_id</code></li>
-<li><code>delm_text_chunk</code></li>
-<li><code>delm_errors</code></li>
-<li><code>delm_extracted_data_json</code></li>
-</ul>
-<p><strong>Use case</strong>: When you've saved results to disk with <code>use_disk_storage=True</code> and want to reload just the extraction data later.</p>
-<p><strong>Note</strong>: <code>delm_record_id</code> and <code>delm_score</code> are metadata that are merged in after loading, so they're only available from <code>extract()</code>, not from <code>get_extraction_results()</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span>
-    <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
-    <span class="n">use_disk_storage</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">experiment_path</span><span class="o">=</span><span class="s2">&quot;experiments/my_run&quot;</span>
-<span class="p">)</span>
-
-<span class="c1"># Run extraction</span>
-<span class="n">results_df</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">&quot;data.csv&quot;</span><span class="p">)</span>  <span class="c1"># Returns all columns</span>
-
-<span class="c1"># Later, reload just extraction data</span>
-<span class="n">extraction_only</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">get_extraction_results</span><span class="p">()</span>  <span class="c1"># Returns only DELM columns</span>
+<h3 id="reserved-column-names">Reserved column names<a class="headerlink" href="#reserved-column-names" title="Permanent link">&para;</a></h3>
+<p>Input data must not contain <code>delm_record_id</code>, <code>delm_chunk_id</code>, <code>delm_text_chunk</code>, <code>delm_batch_id</code>, <code>delm_errors</code>, <code>delm_dropped_values</code> or <code>delm_extracted_data_json</code>, nor <code>delm_score</code> when a relevance scorer is configured. DELM raises a <code>ValueError</code> instead of overwriting them. To re-run extraction on an earlier result, drop these columns first.</p>
+<h3 id="reloading-saved-results">Reloading saved results<a class="headerlink" href="#reloading-saved-results" title="Permanent link">&para;</a></h3>
+<p>With <code>use_disk_storage=True</code>, results (including your metadata columns) are saved in the experiment directory. <code>get_extraction_results()</code> reads them on the instance that ran the extraction; a new instance cannot be pointed at a completed experiment, so read the file directly in a later session:</p>
+<div class="highlight"><pre><span></span><code><span class="n">results_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_feather</span><span class="p">(</span><span class="s2">"experiments/my_run/delm_data/extraction_result.feather"</span><span class="p">)</span>
 </code></pre></div>
+<h2 id="post-filtered-values">Post-filtered Values<a class="headerlink" href="#post-filtered-values" title="Permanent link">&para;</a></h2>
+<p>After the model responds, DELM removes null-like words (<code>"none"</code>, <code>"null"</code>, <code>"unknown"</code>, <code>"n/a"</code>, <code>""</code>) from text fields that have no <code>allowed_values</code>, and values that fail <code>validate_in_text</code>. If that leaves a <code>required</code> field empty, or the model returns an empty list for a required list field, the whole record (or nested item) is discarded.</p>
+<p>Each removal is recorded in <code>delm_dropped_values</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"company"</span><span class="p">,</span><span class="w"> </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"null_word"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unknown"</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"company"</span><span class="p">,</span><span class="w"> </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"missing_required"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+<p><code>reason</code> is <code>null_word</code>, <code>validate_in_text</code>, or <code>missing_required</code>. In multiple schemas, <code>field</code> is prefixed with the sub-schema name (e.g. <code>products.name</code>). Totals are logged per batch and in the run summary.</p>
+<p>A value outside <code>allowed_values</code> is not post-filtered: the response fails validation and the error appears in <code>delm_errors</code>.</p>
 <h2 id="transforming-results-with-explode_json_results">Transforming Results with <code>explode_json_results()</code><a class="headerlink" href="#transforming-results-with-explode_json_results" title="Permanent link">&para;</a></h2>
 <p>The <code>explode_json_results()</code> function converts nested JSON into flat, tabular format for analysis. How it works depends on your schema type.</p>
 <h3 id="simple-schema">Simple Schema<a class="headerlink" href="#simple-schema" title="Permanent link">&para;</a></h3>
@@ -1505,19 +1610,19 @@
 
 <span class="c1"># Define simple schema</span>
 <span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">simple</span><span class="p">([</span>
-    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;company&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">),</span>
-    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;price&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span><span class="p">),</span>
-    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;currency&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">)</span>
+    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"company"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">),</span>
+    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">),</span>
+    <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"currency"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">)</span>
 <span class="p">])</span>
 
-<span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span><span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span> <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;openai&quot;</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o-mini&quot;</span><span class="p">)</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">&quot;data.csv&quot;</span><span class="p">)</span>
+<span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span><span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span> <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">"data.csv"</span><span class="p">)</span>
 
 <span class="c1"># Explode JSON</span>
 <span class="n">exploded</span> <span class="o">=</span> <span class="n">explode_json_results</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">schema</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>Input JSON</strong> (in <code>delm_extracted_data_json</code>):
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;company&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Apple&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;price&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">150</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;currency&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;USD&quot;</span><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"company"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Apple"</span><span class="p">,</span><span class="w"> </span><span class="nt">"price"</span><span class="p">:</span><span class="w"> </span><span class="mi">150</span><span class="p">,</span><span class="w"> </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"USD"</span><span class="p">}</span>
 </code></pre></div></p>
 <p><strong>Output Table:</strong></p>
 <table>
@@ -1547,25 +1652,25 @@
 <h3 id="nested-schema">Nested Schema<a class="headerlink" href="#nested-schema" title="Permanent link">&para;</a></h3>
 <p>For nested schemas, each item in the list becomes its own row. Multiple items from the same chunk will create multiple rows.</p>
 <div class="highlight"><pre><span></span><code><span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">nested</span><span class="p">(</span>
-    <span class="n">container_name</span><span class="o">=</span><span class="s2">&quot;commodities&quot;</span><span class="p">,</span>
+    <span class="n">container_name</span><span class="o">=</span><span class="s2">"commodities"</span><span class="p">,</span>
     <span class="n">variables_list</span><span class="o">=</span><span class="p">[</span>
-        <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;commodity&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">),</span>
-        <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;price&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span><span class="p">),</span>
-        <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;unit&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">)</span>
+        <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"commodity"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">),</span>
+        <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">),</span>
+        <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"unit"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">)</span>
     <span class="p">]</span>
 <span class="p">)</span>
 
-<span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span><span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span> <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;openai&quot;</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o-mini&quot;</span><span class="p">)</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">&quot;data.csv&quot;</span><span class="p">)</span>
+<span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span><span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span> <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">"data.csv"</span><span class="p">)</span>
 
 <span class="c1"># Explode JSON</span>
 <span class="n">exploded</span> <span class="o">=</span> <span class="n">explode_json_results</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">schema</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>Input JSON</strong> (in <code>delm_extracted_data_json</code>):
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;commodities&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="p">{</span><span class="nt">&quot;commodity&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;oil&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;price&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">75</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;unit&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;barrel&quot;</span><span class="p">},</span>
-<span class="w">    </span><span class="p">{</span><span class="nt">&quot;commodity&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;gold&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;price&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1950</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;unit&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ounce&quot;</span><span class="p">}</span>
+<span class="w">  </span><span class="nt">"commodities"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"commodity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"oil"</span><span class="p">,</span><span class="w"> </span><span class="nt">"price"</span><span class="p">:</span><span class="w"> </span><span class="mi">75</span><span class="p">,</span><span class="w"> </span><span class="nt">"unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"barrel"</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"commodity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gold"</span><span class="p">,</span><span class="w"> </span><span class="nt">"price"</span><span class="p">:</span><span class="w"> </span><span class="mi">1950</span><span class="p">,</span><span class="w"> </span><span class="nt">"unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ounce"</span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div></p>
@@ -1604,32 +1709,32 @@
 <h3 id="multiple-schema">Multiple Schema<a class="headerlink" href="#multiple-schema" title="Permanent link">&para;</a></h3>
 <p>For multiple schemas, each sub-schema is exploded separately, and a <code>schema_name</code> column identifies which schema each row belongs to.</p>
 <div class="highlight"><pre><span></span><code><span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">multiple</span><span class="p">({</span>
-    <span class="s2">&quot;commodities&quot;</span><span class="p">:</span> <span class="n">Schema</span><span class="o">.</span><span class="n">nested</span><span class="p">(</span>
-        <span class="n">container_name</span><span class="o">=</span><span class="s2">&quot;items&quot;</span><span class="p">,</span>
+    <span class="s2">"commodities"</span><span class="p">:</span> <span class="n">Schema</span><span class="o">.</span><span class="n">nested</span><span class="p">(</span>
+        <span class="n">container_name</span><span class="o">=</span><span class="s2">"items"</span><span class="p">,</span>
         <span class="n">variables_list</span><span class="o">=</span><span class="p">[</span>
-            <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">),</span>
-            <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;price&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;number&quot;</span><span class="p">)</span>
+            <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"name"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">),</span>
+            <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">)</span>
         <span class="p">]</span>
     <span class="p">),</span>
-    <span class="s2">&quot;companies&quot;</span><span class="p">:</span> <span class="n">Schema</span><span class="o">.</span><span class="n">nested</span><span class="p">(</span>
-        <span class="n">container_name</span><span class="o">=</span><span class="s2">&quot;items&quot;</span><span class="p">,</span>
+    <span class="s2">"companies"</span><span class="p">:</span> <span class="n">Schema</span><span class="o">.</span><span class="n">nested</span><span class="p">(</span>
+        <span class="n">container_name</span><span class="o">=</span><span class="s2">"items"</span><span class="p">,</span>
         <span class="n">variables_list</span><span class="o">=</span><span class="p">[</span>
-            <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">),</span>
-            <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;sector&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">)</span>
+            <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"name"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">),</span>
+            <span class="n">ExtractionVariable</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"sector"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">)</span>
         <span class="p">]</span>
     <span class="p">)</span>
 <span class="p">})</span>
 
-<span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span><span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span> <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;openai&quot;</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o-mini&quot;</span><span class="p">)</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">&quot;data.csv&quot;</span><span class="p">)</span>
+<span class="n">delm</span> <span class="o">=</span> <span class="n">DELM</span><span class="p">(</span><span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span> <span class="n">provider</span><span class="o">=</span><span class="s2">"openai"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">delm</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s2">"data.csv"</span><span class="p">)</span>
 
 <span class="c1"># Explode JSON</span>
 <span class="n">exploded</span> <span class="o">=</span> <span class="n">explode_json_results</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">schema</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>Input JSON</strong> (in <code>delm_extracted_data_json</code>):
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;commodities&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;oil&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;price&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">75</span><span class="p">}],</span>
-<span class="w">  </span><span class="nt">&quot;companies&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Exxon&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;sector&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;energy&quot;</span><span class="p">}]</span>
+<span class="w">  </span><span class="nt">"commodities"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"oil"</span><span class="p">,</span><span class="w"> </span><span class="nt">"price"</span><span class="p">:</span><span class="w"> </span><span class="mi">75</span><span class="p">}],</span>
+<span class="w">  </span><span class="nt">"companies"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Exxon"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sector"</span><span class="p">:</span><span class="w"> </span><span class="s2">"energy"</span><span class="p">}]</span>
 <span class="p">}</span>
 </code></pre></div></p>
 <p><strong>Output Table:</strong></p>
@@ -1764,10 +1869,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
