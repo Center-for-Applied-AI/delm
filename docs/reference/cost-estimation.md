@@ -42,7 +42,9 @@ input_price * input_tokens
 + output_price * min(max_completion_tokens, context_window - input_tokens)
 ```
 
-summed over all chunks. Context window and max output tokens are looked up
+summed over all requests (one per chunk, or more with
+[independent variables](../user-guide/schemas.md#independent-variables), which
+all estimators account for). Context window and max output tokens are looked up
 from the tokencost database; when unavailable (custom models with manual price
 overrides), only `max_completion_tokens` bounds the output.
 

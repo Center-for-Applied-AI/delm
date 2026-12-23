@@ -5,7 +5,7 @@ ExtractionManager - Handles LLM extraction and result parsing.
 import logging
 import json
 import os
-from typing import Any, Optional, Dict, List
+from typing import Any, Optional, Dict, List, Type
 
 import pandas as pd
 import instructor
@@ -31,6 +31,7 @@ from delm.utils.cost_tracker import CostTracker, get_tokenizer_for_model
 from delm.core.experiment_manager import BaseExperimentManager
 from delm.utils.few_shot import FewShotExampleSelector
 from delm.utils.type_checks import is_pydantic_model
+from delm.utils.request_builder import build_requests
 from delm.utils.semantic_cache import SemanticCache, make_cache_key
 
 
@@ -436,7 +437,10 @@ class ExtractionManager:
             return {"extracted_data": None, "errors": str(llm_error)}
 
     def _instructor_extract_with_retry(self, text_chunk: str) -> BaseModel:
-        """Use Instructor + Pydantic schema for structured output.
+        """Extract the full schema from a text chunk.
+
+        Sends one request per group of the schema's ``request_schemas`` and merges
+        the responses. Any failed request fails the whole chunk.
 
         Args:
             text_chunk: The text chunk to extract data from.
@@ -449,10 +453,26 @@ class ExtractionManager:
             ValueError: If the response is not a Pydantic model.
         """
         # Hot path - minimal logging. Schema is cached internally.
-        schema = self.extraction_schema.create_pydantic_schema()
-        prompt = self.extraction_schema.create_prompt(text_chunk, self.prompt_template)
-        if self.few_shot_selector is not None:
-            prompt = self.few_shot_selector.prepend_to_prompt(prompt)
+        requests = build_requests(
+            self.extraction_schema,
+            text_chunk,
+            self.prompt_template,
+            self.few_shot_selector,
+        )
+        return self.extraction_schema.merge_responses(
+            [self._extract_request(prompt, schema) for prompt, schema in requests]
+        )
+
+    def _extract_request(self, prompt: str, schema: Type[BaseModel]) -> BaseModel:
+        """Run one LLM request through the cache, budget, rate limit and retries.
+
+        Args:
+            prompt: The user prompt.
+            schema: The Pydantic response model.
+
+        Returns:
+            The extracted data as a Pydantic model.
+        """
         system_prompt = self.system_prompt
 
         estimated_input_tokens = self._estimate_input_tokens(

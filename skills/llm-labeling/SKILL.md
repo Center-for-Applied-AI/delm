@@ -16,6 +16,10 @@ How to define a schema, run an extraction, estimate cost, or evaluate
 against labels is in the docs. Read them and use what DELM already
 provides.
 
+If one field's label must not influence another's, set
+`independent=True` on that `ExtractionVariable` instead of running
+separate extractions.
+
 - Docs: <https://center-for-applied-ai.github.io/delm/>
 - Getting started: <https://center-for-applied-ai.github.io/delm/getting-started/>
 - GitHub: <https://github.com/Center-for-Applied-AI/delm>

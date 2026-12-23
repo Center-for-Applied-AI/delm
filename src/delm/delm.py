@@ -32,6 +32,7 @@ from delm.constants import (
 from delm.strategies import SplitStrategy, RelevanceScorer
 from delm.utils.cost_tracker import CostTracker
 from delm.utils.few_shot import FewShotExampleSelector
+from delm.utils.request_builder import build_requests
 from delm.utils.semantic_cache import SemanticCacheFactory
 from typing import Any, Dict, List, Union, Optional
 
@@ -475,25 +476,32 @@ class DELM:
         """Preview the compiled prompt for the extraction schema.
 
         Returns:
-            A string containing the compiled prompt.
+            A string containing the compiled prompt. When the schema has
+            independent variables, the prompt of every request, each under a
+            ``=== Request i of n ===`` header.
         """
         target_column_name = self.config.data_preprocessing_cfg.target_column
         if text is None:
             text = f"<{target_column_name}>"
         llm_cfg = self.config.llm_extraction_cfg
-        prompt = self.config.schema.schema.create_prompt(
-            text=text,
-            prompt_template=llm_cfg.prompt_template,
-        )
         few_shot_selector = FewShotExampleSelector.from_optional(
             examples=llm_cfg.few_shot_examples,
             num_examples=llm_cfg.few_shot_num_examples,
             truncate_length=llm_cfg.few_shot_truncate_length,
             random_sample=llm_cfg.few_shot_random_sample,
         )
-        if few_shot_selector is not None:
-            prompt = few_shot_selector.prepend_to_prompt(prompt)
-        return prompt
+        requests = build_requests(
+            self.config.schema.schema,
+            text,
+            llm_cfg.prompt_template,
+            few_shot_selector,
+        )
+        if len(requests) == 1:
+            return requests[0][0]
+        return "\n\n".join(
+            f"=== Request {i} of {len(requests)} ===\n{prompt}"
+            for i, (prompt, _) in enumerate(requests, start=1)
+        )
 
     ## ------------------------------ Private API ------------------------------- ##
 

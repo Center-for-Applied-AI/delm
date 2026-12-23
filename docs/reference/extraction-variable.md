@@ -13,7 +13,8 @@ variable = ExtractionVariable(
     data_type="number",
     required=False,
     allowed_values=None,
-    validate_in_text=False
+    validate_in_text=False,
+    independent=False
 )
 ```
 
@@ -27,6 +28,7 @@ variable = ExtractionVariable(
 | `required` | `bool` | `False` | If `True`, extraction fails if field is missing |
 | `allowed_values` | `List[str] \| None` | `None` | Restrict to specific values |
 | `validate_in_text` | `bool` | `False` | If `True`, extracted value must appear in text |
+| `independent` | `bool` | `False` | If `True`, extract in a separate LLM request (see [Independent Variables](../user-guide/schemas.md#independent-variables)) |
 
 ## Data Types
 

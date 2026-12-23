@@ -21,6 +21,7 @@ from delm.strategies import RelevanceScorer
 from delm.strategies import SplitStrategy
 from delm.schemas import Schema
 from delm.utils.few_shot import validate_few_shot_params
+from delm.utils.request_builder import validate_independent_inputs
 
 
 class BaseConfig:
@@ -585,6 +586,11 @@ class DELMConfig:
         self.llm_extraction_cfg.validate()
         self.data_preprocessing_cfg.validate()
         self.semantic_cache_cfg.validate()
+        validate_independent_inputs(
+            self.schema.schema,
+            self.llm_extraction_cfg.prompt_template,
+            self.llm_extraction_cfg.few_shot_examples,
+        )
 
     def to_dict(self) -> dict:
         """Return a dictionary suitable for saving as pipeline config YAML."""

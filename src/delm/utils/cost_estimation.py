@@ -26,6 +26,7 @@ from delm.constants import (
 from delm.config import DELMConfig
 from delm.logging import configure as configure_logging
 from delm.utils.few_shot import FewShotExampleSelector
+from delm.utils.request_builder import build_requests
 from delm.utils.model_price_database import get_model_token_limits
 
 # Module-level logger
@@ -84,8 +85,8 @@ def _build_estimation_delm(
 
 def _compute_chunk_input_tokens(
     delm: DELM, chunks: Optional[List[str]] = None
-) -> List[int]:
-    """Compute per-chunk input token counts (system + user prompt + schema JSON).
+) -> List[List[int]]:
+    """Compute input token counts (system + user prompt + schema JSON) per request.
 
     Args:
         delm: DELM instance with a cost tracker.
@@ -93,32 +94,20 @@ def _compute_chunk_input_tokens(
             from the experiment manager's preprocessed data.
 
     Returns:
-        Per-chunk token counts of the complete prompt.
+        For each chunk, the token count of each complete request prompt. A chunk
+        has several requests when the schema has independent variables.
     """
     extraction_schema = delm.config.schema.schema
     log.debug("Extraction schema loaded: %s", type(extraction_schema).__name__)
 
     llm_cfg = delm.config.llm_extraction_cfg
     system_prompt = llm_cfg.system_prompt
-    user_prompt_template = llm_cfg.prompt_template
     few_shot_selector = FewShotExampleSelector.from_optional(
         examples=llm_cfg.few_shot_examples,
         num_examples=llm_cfg.few_shot_num_examples,
         truncate_length=llm_cfg.few_shot_truncate_length,
         random_sample=llm_cfg.few_shot_random_sample,
     )
-    variables_text = extraction_schema.get_variables_text()
-    log.debug(
-        "Prompt setup: system_length=%d, template_length=%d, variables_length=%d",
-        len(system_prompt),
-        len(user_prompt_template),
-        len(variables_text),
-    )
-
-    # Precompute the schema overhead once (counts toward prompt tokens)
-    SchemaType = extraction_schema.create_pydantic_schema()
-    schema_text = json.dumps(SchemaType.model_json_schema())
-    log.debug("Computed schema overhead for estimation: %d chars", len(schema_text))
 
     if chunks is None:
         chunks = delm.experiment_manager.load_preprocessed_data()[
@@ -126,22 +115,27 @@ def _compute_chunk_input_tokens(
         ].tolist()
     log.debug("Processing %d chunks for token estimation", len(chunks))
 
-    chunk_input_tokens: List[int] = []
+    chunk_input_tokens: List[List[int]] = []
     for i, chunk in enumerate(chunks):
-        formatted_prompt = user_prompt_template.format(
-            variables=variables_text, text=chunk
+        requests = build_requests(
+            extraction_schema, chunk, llm_cfg.prompt_template, few_shot_selector
         )
-        if few_shot_selector is not None:
-            formatted_prompt = few_shot_selector.prepend_to_prompt(formatted_prompt)
         # Include schema JSON for estimation alongside system + user prompt
-        complete_prompt = f"{system_prompt}\n\n{formatted_prompt}\n{schema_text}"
-        chunk_input_tokens.append(delm.cost_tracker.count_tokens(complete_prompt))
+        chunk_input_tokens.append(
+            [
+                delm.cost_tracker.count_tokens(
+                    f"{system_prompt}\n\n{prompt}\n"
+                    f"{json.dumps(schema.model_json_schema())}"
+                )
+                for prompt, schema in requests
+            ]
+        )
         if i % 100 == 0:  # Log progress every 100 chunks
             log.debug(
                 "Processed %d/%d chunks, total tokens so far: %d",
                 i + 1,
                 len(chunks),
-                sum(chunk_input_tokens),
+                sum(map(sum, chunk_input_tokens)),
             )
     return chunk_input_tokens
 
@@ -180,7 +174,7 @@ def estimate_input_token_cost(
     delm = _build_estimation_delm(config, data_source)
     chunk_input_tokens = _compute_chunk_input_tokens(delm)
 
-    total_input_tokens = sum(chunk_input_tokens)
+    total_input_tokens = sum(map(sum, chunk_input_tokens))
     input_price_per_1M = delm.cost_tracker.model_input_cost_per_1M_tokens
     total_cost = total_input_tokens * input_price_per_1M / 1_000_000
 
@@ -202,7 +196,8 @@ def estimate_max_total_cost(
 ) -> float:
     """Estimate an upper bound on the total cost without API calls.
 
-    For each chunk the output tokens are bounded by
+    For each request (one per chunk, or more when the schema has independent
+    variables) the output tokens are bounded by
     ``min(max_completion_tokens, context_window - input_tokens)``, so the
     upper bound of the cost is::
 
@@ -257,7 +252,7 @@ def estimate_max_total_cost(
 
     total_input_tokens = 0
     total_max_output_tokens = 0
-    for input_tokens in chunk_input_tokens:
+    for input_tokens in (t for chunk in chunk_input_tokens for t in chunk):
         chunk_output_bound = output_token_cap
         if context_window is not None:
             chunk_output_bound = min(
@@ -364,11 +359,19 @@ def estimate_total_cost(
     )
 
     total_input_tokens = sum(
-        _compute_chunk_input_tokens(delm, all_chunks_df[SYSTEM_CHUNK_COLUMN].tolist())
+        map(
+            sum,
+            _compute_chunk_input_tokens(
+                delm, all_chunks_df[SYSTEM_CHUNK_COLUMN].tolist()
+            ),
+        )
     )
     sample_input_tokens = sum(
-        _compute_chunk_input_tokens(
-            delm, sample_chunks_df[SYSTEM_CHUNK_COLUMN].tolist()
+        map(
+            sum,
+            _compute_chunk_input_tokens(
+                delm, sample_chunks_df[SYSTEM_CHUNK_COLUMN].tolist()
+            ),
         )
     )
     if sample_input_tokens == 0:

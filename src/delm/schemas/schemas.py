@@ -14,7 +14,7 @@ from __future__ import annotations
 ###############################################################################
 # Imports
 ###############################################################################
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import logging
 from abc import ABC, abstractmethod
 from enum import Enum
@@ -180,6 +180,30 @@ class ExtractionSchema(ABC):
     def schemas(self) -> Dict[str, "ExtractionSchema"]:
         return getattr(self, "_schemas", {})
 
+    @property
+    def request_schemas(self) -> List["ExtractionSchema"]:
+        """The schemas to send as separate LLM requests for each text chunk.
+
+        A schema without independent variables is sent as a single request.
+        """
+        return getattr(self, "_request_schemas", None) or [self]
+
+    def merge_responses(self, responses: List[BaseModel]) -> BaseModel:
+        """Combine one response per request schema into a full-schema response.
+
+        Args:
+            responses: Responses in the same order as ``request_schemas``.
+
+        Returns:
+            An instance of this schema's Pydantic model.
+        """
+        if len(self.request_schemas) == 1:
+            return responses[0]
+        merged: Dict[str, Any] = {}
+        for response in responses:
+            merged.update(response.model_dump())
+        return self.create_pydantic_schema()(**merged)
+
     # ---------------------------------------------------------------------
     def get_variables_text(self) -> str:
         """Get the variables text for the schema.
@@ -207,6 +231,17 @@ class SimpleSchema(ExtractionSchema):
         log.debug("Initializing SimpleSchema")
         self._variables = variables
         self._pydantic_schema: Optional[Type[BaseModel]] = None
+
+        # Built once so each request's Pydantic model is cached across chunks.
+        independent = [v for v in variables if v.independent]
+        shared = [v for v in variables if not v.independent]
+        groups = ([shared] if shared else []) + [[v] for v in independent]
+        self._request_schemas: Optional[List[ExtractionSchema]] = None
+        if independent and len(groups) > 1:
+            self._request_schemas = [
+                SimpleSchema([replace(v, independent=False) for v in group])
+                for group in groups
+            ]
 
     # ---- interface impl ----------------------------------------------------
     @property
@@ -336,6 +371,13 @@ class SimpleSchema(ExtractionSchema):
 class NestedSchema(ExtractionSchema):
     def __init__(self, container_name: str, variables: List[ExtractionVariable]):
         log.debug("Initializing NestedSchema")
+        independent = [v.name for v in variables if v.independent]
+        if independent:
+            # Items from separate requests cannot be reliably matched to each other.
+            raise ValueError(
+                f"independent variables are not supported in a nested schema. "
+                f"container_name: {container_name}, variables: {independent}"
+            )
         self._container_name = container_name
         self._variables = variables
         self._item_schema_cached: Optional[Type[BaseModel]] = None
@@ -536,6 +578,40 @@ class MultipleSchema(ExtractionSchema):
                 raise ValueError(f"Cannot nest MultipleSchema")
         self._schemas = schemas
         self._pydantic_schema: Optional[Type[BaseModel]] = None
+        self._request_schemas = self._split_requests(schemas)
+
+    @staticmethod
+    def _split_requests(
+        schemas: Dict[str, ExtractionSchema],
+    ) -> Optional[List[ExtractionSchema]]:
+        """Group sub-schemas into requests, or None when one request suffices."""
+        shared: Dict[str, ExtractionSchema] = {}
+        isolated: List[Dict[str, ExtractionSchema]] = []
+        for name, sch in schemas.items():
+            independent = [v for v in sch.variables if v.independent]
+            if not independent:
+                shared[name] = sch
+                continue
+            rest = [v for v in sch.variables if not v.independent]
+            if rest:
+                shared[name] = SimpleSchema(rest)
+            isolated.extend(
+                {name: SimpleSchema([replace(v, independent=False)])}
+                for v in independent
+            )
+        groups = ([shared] if shared else []) + isolated
+        if not isolated or len(groups) == 1:
+            return None
+        return [MultipleSchema(group) for group in groups]
+
+    def merge_responses(self, responses: List[BaseModel]) -> BaseModel:
+        if len(self.request_schemas) == 1:
+            return responses[0]
+        merged: Dict[str, Dict[str, Any]] = {}
+        for response in responses:
+            for name, sub_response in response.model_dump().items():
+                merged.setdefault(name, {}).update(sub_response)
+        return self.create_pydantic_schema()(**merged)
 
     # ---- interface ---------------------------------------------------------
     @property

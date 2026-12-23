@@ -207,6 +207,30 @@ Each `ExtractionVariable` can be configured with these arguments.
 | `required` | boolean | `False` | Whether field must be present |
 | `allowed_values` | list | `None` | List of valid string values (enums) |
 | `validate_in_text` | boolean | `False` | Only extract if value literally appears in text |
+| `independent` | boolean | `False` | Extract in a separate LLM request |
+
+## Independent Variables
+
+By default all variables are labeled in one request, so the model's answer for one field can influence its answer for another. Mark a variable `independent=True` to label it in its own request.
+
+```python
+schema = Schema.simple(
+    ExtractionVariable("company", "Company name", "string"),
+    ExtractionVariable("sector", "Company sector", "string"),
+    ExtractionVariable("sentiment", "Tone of the text", "string", independent=True),
+)
+```
+
+Each text chunk is now sent twice: once for `company` and `sector` together, and once for `sentiment` alone. In YAML, add `independent: true` to the variable.
+
+- Each independent variable gets its own request; all other variables share one. The shared request is sent first, and requests for a chunk run one after another within a worker.
+- Output has the same shape and field order as without the flag.
+- Cost, rate limit usage, and runtime grow with the number of requests, because each one resends the system prompt and text. `max_completion_tokens` applies per request.
+- If any request for a chunk fails (including for budget), the whole chunk is recorded as an error. Successful requests are in the semantic cache, so a later run with caching enabled does not pay for them again.
+- Each request's prompt and response format list only its own variables. Text you write into `system_prompt`, `prompt_template`, or a variable's `description` is not filtered, so do not mention other fields there.
+- `prompt_template` must contain `{variables}`.
+- [Few-shot example](prompt-customization.md#few-shot-examples) outputs are trimmed to the fields of each request. They must be dicts (or JSON strings) using only names from the schema.
+- In a multiple schema, the flag works on variables of simple sub-schemas. It is not supported in nested schemas, because items returned by separate requests cannot be reliably matched.
 
 ### Supported Data Types
 
