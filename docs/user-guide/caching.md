@@ -45,6 +45,8 @@ With caching enabled, chunks A, B, and C from Run 1 are cached, so Run 2 only pa
 
 **Even with a non-zero temperature**, if you use the same prompt, model, and temperature value, DELM will return the cached result (which was generated with that temperature). The cache does **not** re-generate responses to get different outputs.
 
+To measure how much outputs vary, use [`measure_stability()`](../reference/stability.md), which bypasses the cache for you.
+
 **To get variable results**: If you want different outputs for the same input (e.g., for testing or exploration), you must **disable caching** for that run.
 
 ```python

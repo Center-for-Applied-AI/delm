@@ -691,8 +691,13 @@ class DELM:
             log.debug("Checking for existing state to resume")
             loaded_cost_tracker = self.experiment_manager.load_state()
             if loaded_cost_tracker is not None:
-                self.cost_tracker.input_tokens = loaded_cost_tracker.input_tokens
-                self.cost_tracker.output_tokens = loaded_cost_tracker.output_tokens
+                for name in (
+                    "input_tokens",
+                    "output_tokens",
+                    "batch_input_tokens",
+                    "batch_output_tokens",
+                ):
+                    setattr(self.cost_tracker, name, getattr(loaded_cost_tracker, name))
                 log.debug("Resumed token counts from saved state")
             else:
                 log.debug("No saved state found, using fresh cost tracker")

@@ -78,6 +78,7 @@ nav:
       - Configuration Files: advanced/config-files.md
       - Logging & Debugging: advanced/logging.md
       - Two-Stage Processing: advanced/two-stage.md
+      - "Recipe: Prompt Refinement for Stability": advanced/prompt-refinement.md
 
   - Reference:
       - API Overview: reference/index.md
@@ -87,6 +88,7 @@ nav:
       - DELMConfig: reference/config.md
       - Cost Estimation: reference/cost-estimation.md
       - Performance Evaluation: reference/performance-evaluation.md
+      - Stability: reference/stability.md
       - Post-Processing: reference/post-processing.md
       - Splitting Strategies: reference/splitting-strategies.md
       - Relevance Scorers: reference/relevance-scorers.md

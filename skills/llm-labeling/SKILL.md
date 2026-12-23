@@ -31,4 +31,11 @@ Never set `overwrite_experiment=True` in a script that will be re-run to
 collect a batch; it deletes the job's batch IDs. See
 <https://center-for-applied-ai.github.io/delm/user-guide/batch-api/>.
 
+To check whether a prompt labels the same text consistently, use
+`measure_stability` from `delm.utils.stability`. Do not rerun `extract`
+yourself to compare: the semantic cache returns identical answers.
+
+- Stability: <https://center-for-applied-ai.github.io/delm/reference/stability/>
+- Prompt refinement recipe: <https://center-for-applied-ai.github.io/delm/advanced/prompt-refinement/>
+
 Don't rewrite an llm labeling pipeline with DELM unless explicitly asked.
