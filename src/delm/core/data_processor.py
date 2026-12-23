@@ -20,6 +20,7 @@ from delm.constants import (
     SYSTEM_CHUNK_ID_COLUMN,
     SYSTEM_RECORD_ID_COLUMN,
     SYSTEM_RAW_DATA_COLUMN,
+    SYSTEM_EXTRACTION_COLUMNS,
 )
 
 
@@ -45,7 +46,7 @@ class DataProcessor:
 
         Raises:
             FileNotFoundError: If the data source path does not exist.
-            ValueError: If the target column is not found in the data source or if the data source is a directory and contains multiple file types.
+            ValueError: If the target column is not found in the data source, if the data source is a directory and contains multiple file types, or if the data uses a column name reserved by DELM.
         """
 
         if isinstance(data_source, (str, Path)):
@@ -100,9 +101,26 @@ class DataProcessor:
                 )
 
             loaded_df = data_source.copy()
+        self._check_reserved_columns(loaded_df)
         loaded_df[SYSTEM_RECORD_ID_COLUMN] = range(len(loaded_df))
         log.debug("Data loading completed. Total records: %d", len(loaded_df))
         return loaded_df
+
+    def _check_reserved_columns(self, df: pd.DataFrame) -> None:
+        """Raise if the input has columns that DELM would overwrite or duplicate."""
+        reserved = {
+            SYSTEM_RECORD_ID_COLUMN,
+            SYSTEM_CHUNK_ID_COLUMN,
+            SYSTEM_CHUNK_COLUMN,
+            *SYSTEM_EXTRACTION_COLUMNS,
+        }
+        if self.scorer is not None:
+            reserved.add(SYSTEM_SCORE_COLUMN)
+        collisions = [column for column in df.columns if column in reserved]
+        if collisions:
+            raise ValueError(
+                f"Input data uses column names reserved by DELM: {collisions}, suggestion: Rename or drop these columns before extraction"
+            )
 
     def process_dataframe(self, df: pd.DataFrame) -> pd.DataFrame:
         """Apply chunking and scoring to DataFrame.

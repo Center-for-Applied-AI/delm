@@ -32,6 +32,14 @@ SYSTEM_EXTRACTED_DATA_JSON_COLUMN = (
     "delm_extracted_data_json"  # Column for extracted JSON data
 )
 
+# Columns added to the results by the extraction step itself
+SYSTEM_EXTRACTION_COLUMNS = (
+    SYSTEM_BATCH_ID_COLUMN,
+    SYSTEM_ERRORS_COLUMN,
+    SYSTEM_EXTRACTED_DATA_JSON_COLUMN,
+    SYSTEM_DROPPED_VALUES_COLUMN,
+)
+
 # System Behavior Constants
 SYSTEM_RANDOM_SEED = 42  # Random seed for reproducibility
 

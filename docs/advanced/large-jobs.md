@@ -170,21 +170,19 @@ print(results_df.head())
 
 ### After Completion
 
-If you've already run extraction and want to reload results later:
+Results, including your original metadata columns, are saved to the experiment directory. On the instance that ran the extraction:
 
 ```python
-# Create DELM instance pointing to the same experiment
-delm = DELM(
-    schema=schema,
-    use_disk_storage=True,
-    experiment_path="experiments/my_experiment"
-)
-
-# Get saved results
 results_df = delm.get_extraction_results()
 ```
 
-**Note**: `get_extraction_results()` only works after extraction has completed. It reads from `extraction_result.feather`.
+A new instance cannot be pointed at a completed experiment, so in a later session read the file directly:
+
+```python
+import pandas as pd
+
+results_df = pd.read_feather("experiments/my_experiment/delm_data/extraction_result.feather")
+```
 
 ## Troubleshooting
 
